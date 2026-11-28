@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V3.6 | 28 November 2026
+## Blueprint pengembangan | V3.7 | 28 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -54,3 +54,7 @@ Upgrade schema 3→4 menjaga transaksi IndexedDB dan pemeriksaan revisi yang sam
 Cakupan dari 3.064: IPA AS terkonversi 2.833; IPA UK 0; satu synset OEWN yang tidak ambigu 936; sinonim 595; antonim langsung 122; derivasi langsung 428; kolokasi OANC/Lingevo 1.456. Baris tanpa hasil menyimpan status kosong/ambiguous/no-match. Kolokasi otomatis dari pola POS/dependency dan belum ditinjau manual. Definisi, contoh, dan terjemahan lama tidak dinilai ulang. Audit penuh, aturan, source hashes, dan record-level coverage ada di `docs/LEXICAL_ENRICHMENT_AUDIT.json`.
 
 Runtime menampilkan relasi, kolokasi, IPA AS dengan label konversi, provenance, lisensi/metode, dan status. Pencarian prefix/substr mencakup medan leksikal. CSV/JSON bulk import/export mempertahankan array dan objek melalui sel JSON; backup JSON penuh tetap kompatibel. IndexedDB schema 3 membuat ulang token pencarian. Pada user state versi 3, migrasi menyalin medan leksikal hanya ke record dengan ID, kata, dan POS yang sama, tidak menimpa field/progres/favorit yang ada. Smoke migration, round-trip, search, dan app checks dirangkum di `docs/QA.md`. Native IndexedDB dan browser produksi tetap perlu dicek di origin target.
+
+
+## V3.7 — Daily Challenge
+Tantangan lokal harian terdiri dari lima soal pilihan ganda bahasa Inggris–Indonesia (atau seluruh kosakata yang tersedia bila jumlahnya kurang dari lima). Pemilihan stabil untuk hari tersebut, memprioritaskan maksimal dua kata jatuh tempo dan menghindari kata dari tantangan tujuh hari terakhir bila pilihan cukup. ID soal, jawaban selesai, skor benar, dan waktu selesai disimpan pada record aktivitas tanggal lokal. Pengguna dapat melanjutkan setelah keluar atau reload; tantangan tidak dapat dimainkan ulang untuk mengulang XP. Jawaban tetap memperbarui progres latihan dan jadwal pengulangan biasa. Tantangan yang selesai mendapat bonus 25 XP satu kali, ditambahkan terpisah pada hitungan XP aktivitas. Data tantangan berada di cadangan lokal yang sama dan tidak disinkronkan antar perangkat. Lihat docs/DAILY_CHALLENGE.md.
