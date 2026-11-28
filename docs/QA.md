@@ -39,3 +39,10 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - node --check passed for the current inline runtime. node tests/daily_challenge_smoke.js passed due-word priority, stable daily selection, seven-day repeat avoidance, saved challenge progress, resume from saved answers, review/activity scoring, the one-time 25 XP bonus, and replay protection.
 - Regression checks node tests/category_manager_smoke.js and node tests/v35_data_smoke.js passed.
 - Limitation: challenge persistence/resume was exercised through the saved activity record in the smoke harness, not by reloading a live browser database. Browser UI, production-origin IndexedDB, mobile, offline, and cross-browser behavior remain unverified.
+
+## V3.8 — Crossword Puzzle
+- `node --check` lulus untuk runtime inline setelah fitur crossword ditambahkan.
+- Smoke check `node tests/crossword_smoke.js` mencakup generator kisi fixture/data bawaan, huruf perpotongan, kata unik, submit/penilaian melalui record latihan normal, pengungkapan kata terjawab, dan kotak input.
+- Regresi daily challenge, Category Manager, serta V3.5 tetap dijalankan pada rilis ini.
+- Batas: smoke test adalah simulasi fungsi, bukan verifikasi UI/native IndexedDB. Kisi crossword tidak dipertahankan setelah reload; catatannya per kata tetap tersimpan. Perangkat seluler, keyboard assistive technology, browser lain, dan origin produksi belum diuji.
+- Local browser UI preview was attempted; this environment denied binding the local HTTP server socket, so no browser UI result is claimed.
