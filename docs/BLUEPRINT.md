@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V3.7 | 28 November 2026
+## Blueprint pengembangan | V3.8 | 28 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -58,3 +58,7 @@ Runtime menampilkan relasi, kolokasi, IPA AS dengan label konversi, provenance, 
 
 ## V3.7 — Daily Challenge
 Tantangan lokal harian terdiri dari lima soal pilihan ganda bahasa Inggris–Indonesia (atau seluruh kosakata yang tersedia bila jumlahnya kurang dari lima). Pemilihan stabil untuk hari tersebut, memprioritaskan maksimal dua kata jatuh tempo dan menghindari kata dari tantangan tujuh hari terakhir bila pilihan cukup. ID soal, jawaban selesai, skor benar, dan waktu selesai disimpan pada record aktivitas tanggal lokal. Pengguna dapat melanjutkan setelah keluar atau reload; tantangan tidak dapat dimainkan ulang untuk mengulang XP. Jawaban tetap memperbarui progres latihan dan jadwal pengulangan biasa. Tantangan yang selesai mendapat bonus 25 XP satu kali, ditambahkan terpisah pada hitungan XP aktivitas. Data tantangan berada di cadangan lokal yang sama dan tidak disinkronkan antar perangkat. Lihat docs/DAILY_CHALLENGE.md.
+
+
+## V3.8 — Crossword Puzzle
+Crossword Puzzle menjadi mode ketujuh di menu Permainan. Generator mengambil kata satu token dari kumpulan yang dipilih, mencari huruf perpotongan yang konsisten, dan membentuk satu kisi berisi satu jawaban mendatar serta tiga sampai lima jawaban menurun. Petunjuk memakai arti Indonesia tanpa membocorkan lema. Pengguna mengisi huruf satu per satu, memeriksa atau melewati kata, dan melihat huruf jawaban sesudah penilaian. Setiap jawaban memakai transaksi/progres review yang sama seperti permainan lain; tidak ada data kata atau progres lain yang direset. Kisi berlangsung selama sesi tab dan tidak disimpan untuk dilanjutkan setelah reload. Batas kelayakan dan QA: `docs/CROSSWORD_PUZZLE.md` dan `docs/QA.md`.

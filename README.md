@@ -1,6 +1,6 @@
-# VocabNesia V3.7 — Learn. Play. Remember.
+# VocabNesia V3.8 — Learn. Play. Remember.
 
-Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 3.064 entri bawaan, enam permainan, progres lokal, pencarian berindeks, bulk import, dan data leksikal bersumber. Aplikasi tersedia di https://vocabnesia.github.io/.
+Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 3.064 entri bawaan, tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan data leksikal bersumber. Aplikasi tersedia di https://vocabnesia.github.io/.
 
 ## Pengayaan leksikal V3.5
 
@@ -24,7 +24,7 @@ Data kosong tetap ditandai statusnya; pipeline tidak memilih sense secara tebak-
 - CMUdict: BSD-3-Clause; notice lengkap disertakan di `sources/cmudict/LICENSE`. Bentuk IPA adalah hasil konversi deterministik dari ARPAbet CMUdict, bukan IPA asli dan bukan pelafalan UK.
 - Lingevo Word Partners dari Open American National Corpus: izin OANC mengizinkan redistribusi termasuk komersial dengan kredit kepada Lingevo dan OANC. Data diperoleh dari `https://lingevo.com/resources/`; pola POS/dependency otomatis, sehingga kolokasi perlu tinjauan editorial sebelum dipakai sebagai rekomendasi normatif.
 
-Arsip proyek V3.7 menyertakan `sources/README.md`, license notices, dataset snapshot, pipeline, dan audit. Lihat `docs/LEXICAL_ENRICHMENT_AUDIT.json` untuk atribusi, hash file, metode, dan batasan. Sumber kata lama tetap berstatus seperti di data asal; pengayaan ini tidak memverifikasi ulang definisi, terjemahan, atau hak atas contoh yang sudah ada.
+Arsip proyek V3.8 menyertakan `sources/README.md`, license notices, dataset snapshot, pipeline, dan audit. Lihat `docs/LEXICAL_ENRICHMENT_AUDIT.json` untuk atribusi, hash file, metode, dan batasan. Sumber kata lama tetap berstatus seperti di data asal; pengayaan ini tidak memverifikasi ulang definisi, terjemahan, atau hak atas contoh yang sudah ada.
 
 ## Data lokal dan kompatibilitas
 
@@ -36,10 +36,13 @@ Category Manager mendukung kategori kosong yang tersimpan, tambah/rename, piliha
 
 Daily Challenge menyajikan lima soal pilihan ganda dari kosakata yang tersedia, memprioritaskan kata yang jatuh tempo, menghindari soal tujuh hari terakhir bila pilihan cukup, dan menyimpan tantangan serta jawaban agar sesi dapat dilanjutkan. Penyelesaian memberi bonus 25 XP satu kali per hari. Lihat docs/DAILY_CHALLENGE.md.
 
+Crossword Puzzle membuat satu kisi dari satu kata mendatar dan hingga lima kata menurun yang benar-benar berpotongan. Petunjuk menampilkan arti Indonesia; jawaban memperbarui progres dan SRS biasa. Kisi hanya memakai kata satu kata berhuruf Latin yang dapat disilangkan dan terdiri atas minimal empat entri. Lihat docs/CROSSWORD_PUZZLE.md.
+
 ## Proyek dan pemeriksaan
 
 - Blueprint: `docs/BLUEPRINT.md`
 - Daily Challenge: `docs/DAILY_CHALLENGE.md`
+- Crossword Puzzle: `docs/CROSSWORD_PUZZLE.md`
 - Kebijakan kategori dan migrasi: `docs/CATEGORY_MANAGER.md`
 - Audit data: `docs/LEXICAL_ENRICHMENT_AUDIT.json`
 - Pipeline pengayaan: `tools/enrich_v35.py`
