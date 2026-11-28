@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V3.8 | 28 November 2026
+## Blueprint pengembangan | V3.9 | 28 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -62,3 +62,7 @@ Tantangan lokal harian terdiri dari lima soal pilihan ganda bahasa Inggris–Ind
 
 ## V3.8 — Crossword Puzzle
 Crossword Puzzle menjadi mode ketujuh di menu Permainan. Generator mengambil kata satu token dari kumpulan yang dipilih, mencari huruf perpotongan yang konsisten, dan membentuk satu kisi berisi satu jawaban mendatar serta tiga sampai lima jawaban menurun. Petunjuk memakai arti Indonesia tanpa membocorkan lema. Pengguna mengisi huruf satu per satu, memeriksa atau melewati kata, dan melihat huruf jawaban sesudah penilaian. Setiap jawaban memakai transaksi/progres review yang sama seperti permainan lain; tidak ada data kata atau progres lain yang direset. Kisi berlangsung selama sesi tab dan tidak disimpan untuk dilanjutkan setelah reload. Batas kelayakan dan QA: `docs/CROSSWORD_PUZZLE.md` dan `docs/QA.md`.
+
+
+## V3.9 — Learning Statistics Dashboard
+Halaman Progres menjadi dashboard lokal dengan empat KPI (kosakata dikuasai, dalam proses, waktu aktif minggu ini dibanding minggu lalu, streak/rekor), ringkasan target dan akurasi, serta detail bertahap. Filter 7 hari/30 hari/semua waktu berlaku ke metrik akurasi dan analisis jam belajar. Distribusi mastery mengikuti streak jawaban benar saat ini (0, 1, 2, 3+), jadwal review menampilkan tujuh hari mendatang, heatmap menampilkan sekitar enam bulan, kelompok kategori/POS dan daftar maksimal sepuluh kata yang paling sering salah menyediakan akses latihan cepat. Activity record memperoleh `studyMs` dan `timeBuckets` tanpa upgrade IndexedDB atau perubahan record kata; timer menghitung waktu halaman terlihat ketika ada interaksi baru-baru ini, membatasi waktu idle, dan menyimpan berkala. Data waktu dan jam jawab hanya mulai terkumpul setelah rilis, tidak ada inferensi historis. Detail dan kebijakan hitung: `docs/STATISTICS_DASHBOARD.md`; pengujian: `docs/QA.md`.

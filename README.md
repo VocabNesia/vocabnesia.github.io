@@ -1,4 +1,4 @@
-# VocabNesia V3.8 — Learn. Play. Remember.
+# VocabNesia V3.9 — Learn. Play. Remember.
 
 Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 3.064 entri bawaan, tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan data leksikal bersumber. Aplikasi tersedia di https://vocabnesia.github.io/.
 
@@ -24,7 +24,7 @@ Data kosong tetap ditandai statusnya; pipeline tidak memilih sense secara tebak-
 - CMUdict: BSD-3-Clause; notice lengkap disertakan di `sources/cmudict/LICENSE`. Bentuk IPA adalah hasil konversi deterministik dari ARPAbet CMUdict, bukan IPA asli dan bukan pelafalan UK.
 - Lingevo Word Partners dari Open American National Corpus: izin OANC mengizinkan redistribusi termasuk komersial dengan kredit kepada Lingevo dan OANC. Data diperoleh dari `https://lingevo.com/resources/`; pola POS/dependency otomatis, sehingga kolokasi perlu tinjauan editorial sebelum dipakai sebagai rekomendasi normatif.
 
-Arsip proyek V3.8 menyertakan `sources/README.md`, license notices, dataset snapshot, pipeline, dan audit. Lihat `docs/LEXICAL_ENRICHMENT_AUDIT.json` untuk atribusi, hash file, metode, dan batasan. Sumber kata lama tetap berstatus seperti di data asal; pengayaan ini tidak memverifikasi ulang definisi, terjemahan, atau hak atas contoh yang sudah ada.
+Arsip proyek V3.9 menyertakan `sources/README.md`, license notices, dataset snapshot, pipeline, dan audit. Lihat `docs/LEXICAL_ENRICHMENT_AUDIT.json` untuk atribusi, hash file, metode, dan batasan. Sumber kata lama tetap berstatus seperti di data asal; pengayaan ini tidak memverifikasi ulang definisi, terjemahan, atau hak atas contoh yang sudah ada.
 
 ## Data lokal dan kompatibilitas
 
@@ -38,11 +38,14 @@ Daily Challenge menyajikan lima soal pilihan ganda dari kosakata yang tersedia, 
 
 Crossword Puzzle membuat satu kisi dari satu kata mendatar dan hingga lima kata menurun yang benar-benar berpotongan. Petunjuk menampilkan arti Indonesia; jawaban memperbarui progres dan SRS biasa. Kisi hanya memakai kata satu kata berhuruf Latin yang dapat disilangkan dan terdiri atas minimal empat entri. Lihat docs/CROSSWORD_PUZZLE.md.
 
+Dashboard statistik menampilkan kosakata dikuasai/dipelajari, streak, waktu aktif mingguan, akurasi dengan filter 7/30 hari atau semua waktu, level penguasaan berbasis streak, forecast SRS, heatmap enam bulan, target harian, kategori/POS, dan kata sulit untuk latihan cepat. Waktu aktif dan jam akurasi mulai dikumpulkan pada versi ini; riwayat sebelumnya tidak direka ulang. Lihat docs/STATISTICS_DASHBOARD.md.
+
 ## Proyek dan pemeriksaan
 
 - Blueprint: `docs/BLUEPRINT.md`
 - Daily Challenge: `docs/DAILY_CHALLENGE.md`
 - Crossword Puzzle: `docs/CROSSWORD_PUZZLE.md`
+- Dashboard statistik: `docs/STATISTICS_DASHBOARD.md`
 - Kebijakan kategori dan migrasi: `docs/CATEGORY_MANAGER.md`
 - Audit data: `docs/LEXICAL_ENRICHMENT_AUDIT.json`
 - Pipeline pengayaan: `tools/enrich_v35.py`

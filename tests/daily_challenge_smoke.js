@@ -25,6 +25,7 @@ const setup = [
   "const dueIds=new Set();",
   "let data,session=null,storageBusy=false,storageReadOnly=false,screen='home';",
   "const isDue=w=>dueIds.has(w.id);",
+  "const statsTimeBucket=()=> 'morning';",
   "const review=w=>data.reviews[w.id]||{attempts:0,correct:0,streak:0,due:day(),last:day()};",
   "const save=async()=>true,notify=()=>{},render=()=>{},prepare=()=>{};",
   "const window={scrollTo:()=>{}};",

@@ -46,3 +46,9 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Regresi daily challenge, Category Manager, serta V3.5 tetap dijalankan pada rilis ini.
 - Batas: smoke test adalah simulasi fungsi, bukan verifikasi UI/native IndexedDB. Kisi crossword tidak dipertahankan setelah reload; catatannya per kata tetap tersimpan. Perangkat seluler, keyboard assistive technology, browser lain, dan origin produksi belum diuji.
 - Local browser UI preview was attempted; this environment denied binding the local HTTP server socket, so no browser UI result is claimed.
+
+
+## V3.9 — Learning Statistics Dashboard
+- `node --check` lulus untuk runtime inline; `node tests/analytics_dashboard_smoke.js` memeriksa agregasi range 7/30/semua, pembanding akurasi, tahapan mastery, streak kini/terpanjang, forecast review, kategori/POS, ranking kata sulit, dan bucket jam lokal.
+- Regresi `node tests/crossword_smoke.js`, `node tests/daily_challenge_smoke.js`, `node tests/category_manager_smoke.js`, dan `node tests/v35_data_smoke.js` dijalankan lagi.
+- Batas: waktu aktif berbasis halaman foreground dan aktivitas pengguna, bukan pencatatan presisi stopwatch; data study time dan jam jawab mulai setelah rilis dan disimpan lokal. UI browser pada lingkungan ini tidak dapat diverifikasi bila localhost socket bind masih diblokir. Heatmap dan tren seluruh waktu bergantung pada riwayat aktivitas lokal yang tersedia.
