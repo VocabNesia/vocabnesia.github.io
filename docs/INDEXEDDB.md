@@ -12,16 +12,16 @@
 |---|---|---|---|
 | words | ID kosakata stabil | Kata, arti, kategori, definisi, provenance leksikal, personal, favorit | word, category, added, sortKey, categorySort, tokens |
 | reviews | ID kosakata | attempts, correct, streak, due, last | due |
-| activity | tanggal lokal | attempts, correct, ids | — |
-| meta | state | versi, seedVersion, goal, importHistory, urutan ID, rev | — |
+| activity | tanggal lokal | attempts, correct, ids, challenge, studyMs, timeBuckets | — |
+| meta | state | versi, seedVersion, kategori, goal, importHistory, urutan ID, rev | — |
 
-Database master SQLite/CSV/JSON disertakan dalam paket proyek dan arsip Drive. Web memakai seed 3.064 entri untuk inisialisasi dan IndexedDB untuk data pengguna. Tidak ada backend atau akun. Tema masih disimpan dalam localStorage yang kecil.
+Database master SQLite/CSV/JSON disertakan dalam paket proyek dan arsip Drive. Web memakai seed 3.064 entri untuk inisialisasi dan IndexedDB untuk data pengguna. Tema masih disimpan dalam localStorage yang kecil. Akun/sinkronisasi opsional V4.0 dijelaskan di `docs/CLOUD_SYNC.md`; local-first IndexedDB tetap berfungsi tanpa konfigurasi cloud.
 
 ## Konsistensi dan pemulihan
 Satu transaksi readwrite untuk perubahan kosakata, review, aktivitas dan metadata. Snapshot dibandingkan dalam memori; hanya record yang berubah ditulis. UI menunggu hasil transaksi, bukan menjanjikan keberhasilan sebelum commit. Pada kegagalan transaksi, state dikembalikan ke snapshot terakhir yang diketahui berhasil. Revisi diperiksa di dalam transaksi untuk mencegah penimpaan oleh tab yang kedaluwarsa; muat ulang tab tersebut. Data rusak atau database tidak dapat diakses: mode hanya baca, ekspor cadangan yang dapat dipulihkan, tidak melakukan overwrite otomatis. Salinan localStorage lama dipertahankan. Simpan backup JSON teratur; IndexedDB bukan cloud backup dan dapat dihapus oleh browser/pengguna.
 
 ## Pengembangan selanjutnya
-V3.2 adalah fondasi, bukan sertifikasi 50.000 entri. Masih ada pembacaan semua record saat startup, pencarian/filter di memori, perbandingan linear saat menyimpan, batas 10.000 baris per batch dan 20 MB per file import/restore. Uji kapasitas nyata pada Chrome, Safari, Firefox dan mobile; lanjutkan dengan cursor/query index, paginasi database, pemrosesan worker, estimasi kuota, dan persistent storage setelah persetujuan pengguna. Jangan menghapus penyimpanan lama sebelum validasi produksi. Cloud sync, autentikasi dan SRS adaptif tetap di roadmap.
+V3.2 adalah fondasi, bukan sertifikasi 50.000 entri. Masih ada pembacaan semua record saat startup, pencarian/filter di memori, perbandingan linear saat menyimpan, batas 10.000 baris per batch dan 20 MB per file import/restore. Uji kapasitas nyata pada Chrome, Safari, Firefox dan mobile; lanjutkan dengan cursor/query index, paginasi database, pemrosesan worker, estimasi kuota, dan persistent storage setelah persetujuan pengguna. Jangan menghapus penyimpanan lama sebelum validasi produksi. SRS adaptif tetap berada di roadmap.
 
 ## V3.2.1
 Storage Manager dan benchmark terisolasi tersedia di menu Data. Skema database utama tetap 1; tidak ada migrasi tambahan. Lihat `docs/STORAGE_MANAGER.md` untuk cara pakai dan batasan.

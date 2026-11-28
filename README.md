@@ -1,4 +1,4 @@
-# VocabNesia V3.9 — Learn. Play. Remember.
+# VocabNesia V4.0 — Learn. Play. Remember.
 
 Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 3.064 entri bawaan, tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan data leksikal bersumber. Aplikasi tersedia di https://vocabnesia.github.io/.
 
@@ -24,11 +24,11 @@ Data kosong tetap ditandai statusnya; pipeline tidak memilih sense secara tebak-
 - CMUdict: BSD-3-Clause; notice lengkap disertakan di `sources/cmudict/LICENSE`. Bentuk IPA adalah hasil konversi deterministik dari ARPAbet CMUdict, bukan IPA asli dan bukan pelafalan UK.
 - Lingevo Word Partners dari Open American National Corpus: izin OANC mengizinkan redistribusi termasuk komersial dengan kredit kepada Lingevo dan OANC. Data diperoleh dari `https://lingevo.com/resources/`; pola POS/dependency otomatis, sehingga kolokasi perlu tinjauan editorial sebelum dipakai sebagai rekomendasi normatif.
 
-Arsip proyek V3.9 menyertakan `sources/README.md`, license notices, dataset snapshot, pipeline, dan audit. Lihat `docs/LEXICAL_ENRICHMENT_AUDIT.json` untuk atribusi, hash file, metode, dan batasan. Sumber kata lama tetap berstatus seperti di data asal; pengayaan ini tidak memverifikasi ulang definisi, terjemahan, atau hak atas contoh yang sudah ada.
+Arsip proyek V4.0 menyertakan `sources/README.md`, license notices, dataset snapshot, pipeline, dan audit. Lihat `docs/LEXICAL_ENRICHMENT_AUDIT.json` untuk atribusi, hash file, metode, dan batasan. Sumber kata lama tetap berstatus seperti di data asal; pengayaan ini tidak memverifikasi ulang definisi, terjemahan, atau hak atas contoh yang sudah ada.
 
 ## Data lokal dan kompatibilitas
 
-Data pengguna disimpan di IndexedDB pada perangkat ini; tidak ada akun, API key, atau backend. V3.5 menaikkan IndexedDB ke schema 3 untuk membangun ulang token pencarian dengan medan leksikal baru. V3.6 memakai schema 4 dan menambahkan Category Manager. Ketiga ribu enam puluh empat ID seed bawaan memakai kategori koleksi `IELTS`; kategori tematik sebelumnya tetap tersimpan sebagai metadata lama/tag. Migrasi hanya menyentuh kata seed dengan ID dan lema yang cocok, tidak menambahkan ulang kata yang pernah dihapus, serta mempertahankan progres, favorit, XP, riwayat, sumber, dan pengayaan. Perubahan kategori pribadi yang dapat dibedakan dari kategori seed lama dipertahankan; nilai kategori yang sama persis dengan sumber lama dianggap kategori warisan dan dipindahkan ke IELTS. JSON backup V3.4/V3.5 tetap dapat dipulihkan. Lihat `docs/CATEGORY_MANAGER.md` untuk kebijakan lengkap.
+Data pengguna tetap tersimpan di IndexedDB pada perangkat ini. V4.0 menambahkan akun email opsional dan sinkronisasi snapshot terenkripsi saat transit melalui proyek Supabase pilihan pemilik. Browser hanya memakai publishable key dengan RLS dan hak minimum; jangan pernah menempelkan secret/service_role key. Konflik antara perangkat dan cloud memerlukan pilihan eksplisit, sementara salinan lokal diunduh sebelum pemulihan atau penggantian. Konfigurasi tidak disediakan oleh VocabNesia; siapkan proyek Supabase dan jalankan `supabase/schema.sql` sesuai `docs/CLOUD_SYNC.md`. Tanpa langkah tersebut aplikasi tetap berfungsi lokal. V3.5 menaikkan IndexedDB ke schema 3 untuk membangun ulang token pencarian dengan medan leksikal baru. V3.6 memakai schema 4 dan menambahkan Category Manager. Ketiga ribu enam puluh empat ID seed bawaan memakai kategori koleksi `IELTS`; kategori tematik sebelumnya tetap tersimpan sebagai metadata lama/tag. Migrasi hanya menyentuh kata seed dengan ID dan lema yang cocok, tidak menambahkan ulang kata yang pernah dihapus, serta mempertahankan progres, favorit, XP, riwayat, sumber, dan pengayaan. Perubahan kategori pribadi yang dapat dibedakan dari kategori seed lama dipertahankan; nilai kategori yang sama persis dengan sumber lama dianggap kategori warisan dan dipindahkan ke IELTS. JSON backup V3.4/V3.5 tetap dapat dipulihkan. Lihat `docs/CATEGORY_MANAGER.md` untuk kebijakan lengkap.
 
 Bulk import menerima CSV, TSV, TXT, JSON, Excel, dan teks tempel dengan preview, validasi, deduplikasi, riwayat, dan undo aman. Ekspor JSON penuh berbeda dari bulk import: pemulihan cadangan mengganti seluruh state setelah konfirmasi.
 
@@ -46,6 +46,7 @@ Dashboard statistik menampilkan kosakata dikuasai/dipelajari, streak, waktu akti
 - Daily Challenge: `docs/DAILY_CHALLENGE.md`
 - Crossword Puzzle: `docs/CROSSWORD_PUZZLE.md`
 - Dashboard statistik: `docs/STATISTICS_DASHBOARD.md`
+- Akun & sinkronisasi cloud: `docs/CLOUD_SYNC.md` dan `supabase/schema.sql`
 - Kebijakan kategori dan migrasi: `docs/CATEGORY_MANAGER.md`
 - Audit data: `docs/LEXICAL_ENRICHMENT_AUDIT.json`
 - Pipeline pengayaan: `tools/enrich_v35.py`
