@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V4.0 | 28 November 2026
+## Blueprint pengembangan | V4.1 | 28 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -69,3 +69,6 @@ Halaman Progres menjadi dashboard lokal dengan empat KPI (kosakata dikuasai, dal
 
 ## V4.0 — Optional Accounts & Cloud Sync
 VocabNesia tetap local-first, dengan akun email/sandi dan sync snapshot opsional melalui proyek Supabase yang dikonfigurasi pemilik aplikasi. Browser hanya memakai publishable key/anon key; schema SQL menyediakan RLS per `auth.uid()` untuk baca dan fungsi `SECURITY DEFINER` ber-search-path kosong untuk tulis compare-and-swap berdasarkan revisi. Client menyimpan baseline hash lokal per akun, mengunggah perubahan lokal saja, mengambil cloud bila lokal tidak berubah, dan meminta pilihan eksplisit bila dua salinan sama-sama berubah. Pilihan pemulihan/penggantian mengunduh salinan cadangan dahulu. Snapshot memakai format backup V1 yang sama agar semua medan kamus dan progres tetap utuh. Kredensial proyek tidak disertakan dan sinkronisasi belum aktif sampai pemilik membuat proyek, menjalankan `supabase/schema.sql`, mengatur URL email Auth, serta memasukkan URL dan publishable key pada pengaturan. Implementasi dan batasan: `docs/CLOUD_SYNC.md`; sinkronisasi langsung ke proyek nyata memerlukan konfigurasi itu.
+
+## V4.1 — Category-scoped data tools
+Category Manager now supports CSV, JSON, and Excel export scoped to the selected category, plus imports that lock the destination to that category while reusing existing preview, duplicate detection, and validation. The populated Excel bulk-update form contains stable IDs and a separate instructions sheet. Blank cells mean no change; __CLEAR__ clears optional values. Updates are previewed and committed as one revision-checked IndexedDB transaction; only editable vocabulary fields can change. IDs, favorites, reviews, activity, XP, streaks, history, source/provenance, and enrichment-status metadata are preserved. See docs/CATEGORY_DATA_TOOLS.md.

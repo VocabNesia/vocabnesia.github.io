@@ -25,3 +25,8 @@ Category migration and registration are written with the upgraded state under it
 ## Verification
 
 See `docs/QA.md` for the V3.6 checks and limitations. Automated coverage is in `tests/category_manager_smoke.js`; existing V3.5 preservation coverage remains in `tests/v35_data_smoke.js`.
+
+
+## Category-scoped data tools
+
+CSV, JSON, and Excel exports are scoped to the selected category. Category imports reuse the validated add-only importer with a locked destination. The populated Excel update workbook uses stable IDs, blank-as-no-change semantics, an explicit __CLEAR__ marker, full-batch validation, and the existing revision-checked atomic save. Learning state and source/provenance fields are protected. See docs/CATEGORY_DATA_TOOLS.md.

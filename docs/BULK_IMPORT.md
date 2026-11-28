@@ -21,3 +21,8 @@ Benchmark 10.000 baris sintetis dalam database sementara, dan tes upload CSV UI 
 
 ## V3.4
 Parser teks/JSON dan validator bulk (termasuk validasi ulang sebelum commit) menggunakan dedicated Worker dengan fallback lokal. Excel XML masih memakai thread utama, validasi hasil Excel di worker. Persiapan diff dan token pada snapshot ≥10.000 dikerjakan di worker; transaksi atomik dan cek revisi tetap dipertahankan. Batas 10.000 entri dan 20 MB per batch tetap. Lihat `WEB_WORKERS.md`.
+
+## Import/export and bulk update by category (V4.1)
+From **Kategori → Impor, ekspor & pembaruan per kategori**, export the selected collection as CSV, JSON, or Excel. The category-scoped import button reuses the normal validated importer and locks the destination category, so an input category column cannot redirect those new records. Duplicates remain skipped rather than overwritten.
+
+The Excel bulk-update form is a populated XLSX workbook with stable IDs. Keep IDs unchanged. Blank cells mean no change; __CLEAR__ clears an optional field. Uploads are matched only to words currently in the selected category. The app previews all rows and refuses the whole batch if there are conflicts or invalid values. Updates use the existing atomic IndexedDB save/revision guard and preserve learning state, source/provenance, and enrichment metadata. Full details and writable field list: docs/CATEGORY_DATA_TOOLS.md.
