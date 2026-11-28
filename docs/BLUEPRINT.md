@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V3.5 | 28 November 2026
+## Blueprint pengembangan | V3.6 | 28 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -45,6 +45,11 @@ Dua dedicated Blob Web Workers (search/data) dengan lazy initialization, snapsho
 
 ## V3.5 — Enrichment & Safe Migration
 Sumber V3.4 mempertahankan 3.064 ID, urutan, arti Indonesia, contoh, kategori, POS, penggunaan, dan provenance lama. Pipeline `tools/enrich_v35.py` menggabungkan Open English WordNet 2025 (CC BY 4.0), CMUdict (BSD-3-Clause, ARPAbet→IPA hasil konversi), dan Lingevo word partners dari OANC (atribusi Lingevo/OANC). Cocokkan WordNet hanya bila lema/ejaan dan POS menghasilkan satu synset; sinonim berasal dari synset itu, antonim dan keluarga kata hanya dari relasi langsung. Tidak ada sense guessing atau antonim paksa.
+
+## V3.6 — Category Manager
+Kategori utama adalah koleksi yang dapat dikelola pengguna, terpisah dari tema lama dan merek aplikasi. Seluruh 3.064 ID seed lama memakai kategori koleksi `IELTS`; kategori tematik lama tetap pada `category_en`/`category_idn`, `category_legacy`, dan `category_tags`. Nama kategori disimpan sebagai registry pada state IndexedDB sehingga kategori kosong bertahan setelah reload. Pengguna dapat menambah dan mengganti nama kategori, memilih default untuk kata baru, mengedit kategori pada form kata, memfilter kamus, dan memindahkan seleksi dari halaman atau seluruh hasil pencarian. Bulk import menerima kategori yang telah terdaftar dan pembuatan kategori bebas saat impor. Penghapusan kategori dikonfirmasi dan memindahkan record ke kategori lain atau tanpa kategori; kata tidak dihapus.
+
+Upgrade schema 3→4 menjaga transaksi IndexedDB dan pemeriksaan revisi yang sama. Migrasi seed hanya berlaku untuk ID dan lema yang cocok di perangkat yang sudah ada; tidak menjalankan sinkronisasi seed yang memulihkan kata terhapus. Record seed yang masih memakai ID kategori sumber lama dipindahkan ke IELTS dan label tematiknya disimpan. Kategori yang telah diubah ke ID berbeda dipertahankan. Jika nilai kategori tersimpan sama persis dengan sumber seed lama, sistem tidak dapat membedakan pengubahan yang disengaja dari kategori warisan; kebijakan migrasi memperlakukannya sebagai kategori warisan. Kata pengguna serta kategori pribadi tanpa konflik dipertahankan. Perubahan kategori dan registry disimpan dalam satu revisi; revisi tab yang usang ditolak. Lihat `docs/CATEGORY_MANAGER.md` dan `docs/QA.md`.
 
 Cakupan dari 3.064: IPA AS terkonversi 2.833; IPA UK 0; satu synset OEWN yang tidak ambigu 936; sinonim 595; antonim langsung 122; derivasi langsung 428; kolokasi OANC/Lingevo 1.456. Baris tanpa hasil menyimpan status kosong/ambiguous/no-match. Kolokasi otomatis dari pola POS/dependency dan belum ditinjau manual. Definisi, contoh, dan terjemahan lama tidak dinilai ulang. Audit penuh, aturan, source hashes, dan record-level coverage ada di `docs/LEXICAL_ENRICHMENT_AUDIT.json`.
 

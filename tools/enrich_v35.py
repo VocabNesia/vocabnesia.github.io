@@ -31,7 +31,7 @@ OANC_FILE = ROOT / 'sources/lingevo/oanc_collocations.json'
 
 BASE_COLUMNS = [
     'id', 'word', 'part_of_speech', 'meaning_id', 'category_id', 'category_en',
-    'category_idn', 'usage_en', 'spelling_variants', 'definition_en',
+    'category_idn', 'category_tags', 'category_legacy', 'usage_en', 'spelling_variants', 'definition_en',
     'example_en', 'example_id', 'source', 'source_status',
     'legacy_meaning_id', 'legacy_pos',
 ]
@@ -404,6 +404,7 @@ def update_sqlite(words: list[dict]) -> None:
     with sqlite3.connect(VOCAB_DB) as db:
         columns = {row[1] for row in db.execute('PRAGMA table_info(vocabulary)')}
         definitions = {
+            'category_tags': "TEXT NOT NULL DEFAULT '[]'", 'category_legacy': "TEXT NOT NULL DEFAULT '{}'",
             'ipa_us': "TEXT NOT NULL DEFAULT ''", 'ipa_us_variants': "TEXT NOT NULL DEFAULT '[]'",
             'ipa_uk': "TEXT NOT NULL DEFAULT ''", 'synonyms_wn': "TEXT NOT NULL DEFAULT '[]'",
             'antonyms_wn': "TEXT NOT NULL DEFAULT '[]'", 'word_family': "TEXT NOT NULL DEFAULT '[]'",
@@ -415,9 +416,9 @@ def update_sqlite(words: list[dict]) -> None:
                 db.execute(f'ALTER TABLE vocabulary ADD COLUMN {column} {definition}')
         for word in words:
             db.execute(
-                'UPDATE vocabulary SET ipa_us=?, ipa_us_variants=?, ipa_uk=?, synonyms_wn=?, '
+                'UPDATE vocabulary SET category_id=?, category_tags=?, category_legacy=?, ipa_us=?, ipa_us_variants=?, ipa_uk=?, synonyms_wn=?, '
                 'antonyms_wn=?, word_family=?, collocations=?, lexical_provenance=?, lexical_status=? WHERE id=?',
-                tuple(json_cell(word[key]) for key in NEW_COLUMNS) + (word['id'],),
+                (word['category_id'], json_cell(word['category_tags']), json_cell(word['category_legacy'])) + tuple(json_cell(word[key]) for key in NEW_COLUMNS) + (word['id'],),
             )
         integrity = db.execute('PRAGMA integrity_check').fetchone()[0]
         if integrity != 'ok':
