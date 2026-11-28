@@ -12,6 +12,6 @@ Daily Challenge is a local, five-question multiple-choice session that asks for 
 
 ## Reward and data
 
-Completing all questions once that day adds 25 XP to the existing activity-derived XP total. The bonus is recorded in the challenge data so refreshes and backups do not award it again. Challenge state is included in the regular JSON backup because it is part of the activity record. It remains local to the current browser and is not synchronized across devices.
+Completing all questions once that day adds 25 XP to the existing activity-derived XP total. The bonus is recorded in the challenge data so refreshes and backups do not award it again. Challenge state is included in the regular JSON backup because it is part of the activity record. It remains local when cloud sync is disabled; when the user enables V4.0 account sync, it travels inside the full activity snapshot. Sync conflict behavior and setup are described in `docs/CLOUD_SYNC.md`.
 
 This feature does not change the IndexedDB schema version or the built-in vocabulary data. See docs/QA.md for the current verification status.

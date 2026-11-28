@@ -1,4 +1,4 @@
-# Quality assurance — V3.0 beta
+# Quality assurance — V4.0
 - Data: CSV vs Anki exact match all fields, 2,840 rows each; 3,064 unique combined; no blank required source fields; SQLite integrity_check ok.
 - JavaScript: node --check passed.
 - Browser: Chromium rendered desktop (1440px) and mobile (390px); no horizontal overflow at 390px. Smoke test passed: search enhance, display definition, add unique personal word, use it in flashcard, XP +10, streak 1, serialization of saved state, MC/reverse/typing/scramble/match each exercised with correct answer. No JS runtime errors observed in smoke test.
@@ -52,3 +52,9 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - `node --check` lulus untuk runtime inline; `node tests/analytics_dashboard_smoke.js` memeriksa agregasi range 7/30/semua, pembanding akurasi, tahapan mastery, streak kini/terpanjang, forecast review, kategori/POS, ranking kata sulit, dan bucket jam lokal.
 - Regresi `node tests/crossword_smoke.js`, `node tests/daily_challenge_smoke.js`, `node tests/category_manager_smoke.js`, dan `node tests/v35_data_smoke.js` dijalankan lagi.
 - Batas: waktu aktif berbasis halaman foreground dan aktivitas pengguna, bukan pencatatan presisi stopwatch; data study time dan jam jawab mulai setelah rilis dan disimpan lokal. UI browser pada lingkungan ini tidak dapat diverifikasi bila localhost socket bind masih diblokir. Heatmap dan tren seluruh waktu bergantung pada riwayat aktivitas lokal yang tersedia.
+
+## V4.0 — Account & Cloud Sync
+- Implementasi mencakup form akun email/sandi, konfirmasi email, reset dan update sandi, sign-out lokal-aman, konfigurasi URL/publishable key per browser, sinkronisasi otomatis setelah penyimpanan lokal, pemeriksaan hash/revisi, pilihan konflik, dan unduhan backup sebelum replace.
+- `supabase/schema.sql` menetapkan tabel per pengguna, RLS baca sendiri, izin minimum, batas snapshot, dan compare-and-swap atomik. Service worker menyimpan client cloud lokal, sementara SDK Supabase hanya dimuat ketika konfigurasi cloud dipakai.
+- Uji terhadap proyek Supabase nyata belum dilakukan: tidak ada URL proyek, key publishable, database, atau setelan Auth proyek yang terhubung pada workspace. Jadi pendaftaran, email, RLS, RPC, sinkronisasi perangkat ganda, pengiriman email, dan performa untuk snapshot maksimum belum diklaim terverifikasi. Pemilik proyek perlu menjalankan langkah `docs/CLOUD_SYNC.md` untuk mengaktifkannya.
+- Batas: sinkronisasi memakai satu snapshot penuh per pengguna (maksimum 20 MB), bukan merge per kata; konflik simultan perlu dipilih pengguna. Snapshot cloud dihapus saat akun Auth dihapus. VocabNesia belum menyediakan tombol hapus akun sendiri; pengelolaan dilakukan lewat Supabase dashboard.

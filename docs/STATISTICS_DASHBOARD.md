@@ -25,4 +25,4 @@ Filter diterapkan pada akurasi dan analisis waktu produktif. Kartu waktu aktif s
 
 Mulai V3.9, waktu aktif dicatat saat tab VocabNesia terlihat dan ada interaksi pengguna dalam 60 detik terakhir. Idle panjang tidak dihitung. Durasi disimpan berkala ke record aktivitas harian lokal; penutupan mendadak dapat kehilangan sebagian waktu sejak simpan terakhir. Distribusi waktu menjawab dicatat bersama jawaban baru. Versi lama tidak memiliki data stopwatch atau cap waktu jawaban, jadi dashboard tidak membuat angka minggu sebelumnya atau jam belajar historis. Rekor streak dihitung dari hari belajar dan waktu aktif yang masih tersimpan di perangkat ini.
 
-Tidak ada data statistik yang dikirim ke server; statistik tersedia di browser/perangkat yang sama dan ikut dalam backup data aplikasi.
+Statistik disimpan lokal dan ikut dalam backup. Jika pengguna mengaktifkan sinkronisasi V4.0, record aktivitas yang sama—termasuk statistik, streak, waktu, dan target—ikut tersalin sebagai bagian dari snapshot akun. Lihat `docs/CLOUD_SYNC.md` untuk pengaturan serta pilihan konflik.

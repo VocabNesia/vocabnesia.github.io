@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V3.9 | 28 November 2026
+## Blueprint pengembangan | V4.0 | 28 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -57,7 +57,7 @@ Runtime menampilkan relasi, kolokasi, IPA AS dengan label konversi, provenance, 
 
 
 ## V3.7 — Daily Challenge
-Tantangan lokal harian terdiri dari lima soal pilihan ganda bahasa Inggris–Indonesia (atau seluruh kosakata yang tersedia bila jumlahnya kurang dari lima). Pemilihan stabil untuk hari tersebut, memprioritaskan maksimal dua kata jatuh tempo dan menghindari kata dari tantangan tujuh hari terakhir bila pilihan cukup. ID soal, jawaban selesai, skor benar, dan waktu selesai disimpan pada record aktivitas tanggal lokal. Pengguna dapat melanjutkan setelah keluar atau reload; tantangan tidak dapat dimainkan ulang untuk mengulang XP. Jawaban tetap memperbarui progres latihan dan jadwal pengulangan biasa. Tantangan yang selesai mendapat bonus 25 XP satu kali, ditambahkan terpisah pada hitungan XP aktivitas. Data tantangan berada di cadangan lokal yang sama dan tidak disinkronkan antar perangkat. Lihat docs/DAILY_CHALLENGE.md.
+Tantangan lokal harian terdiri dari lima soal pilihan ganda bahasa Inggris–Indonesia (atau seluruh kosakata yang tersedia bila jumlahnya kurang dari lima). Pemilihan stabil untuk hari tersebut, memprioritaskan maksimal dua kata jatuh tempo dan menghindari kata dari tantangan tujuh hari terakhir bila pilihan cukup. ID soal, jawaban selesai, skor benar, dan waktu selesai disimpan pada record aktivitas tanggal lokal. Pengguna dapat melanjutkan setelah keluar atau reload; tantangan tidak dapat dimainkan ulang untuk mengulang XP. Jawaban tetap memperbarui progres latihan dan jadwal pengulangan biasa. Tantangan yang selesai mendapat bonus 25 XP satu kali, ditambahkan terpisah pada hitungan XP aktivitas. Data tantangan berada di cadangan lokal yang sama dan ikut tersalin saat sinkronisasi akun V4.0 diaktifkan. Lihat docs/DAILY_CHALLENGE.md.
 
 
 ## V3.8 — Crossword Puzzle
@@ -66,3 +66,6 @@ Crossword Puzzle menjadi mode ketujuh di menu Permainan. Generator mengambil kat
 
 ## V3.9 — Learning Statistics Dashboard
 Halaman Progres menjadi dashboard lokal dengan empat KPI (kosakata dikuasai, dalam proses, waktu aktif minggu ini dibanding minggu lalu, streak/rekor), ringkasan target dan akurasi, serta detail bertahap. Filter 7 hari/30 hari/semua waktu berlaku ke metrik akurasi dan analisis jam belajar. Distribusi mastery mengikuti streak jawaban benar saat ini (0, 1, 2, 3+), jadwal review menampilkan tujuh hari mendatang, heatmap menampilkan sekitar enam bulan, kelompok kategori/POS dan daftar maksimal sepuluh kata yang paling sering salah menyediakan akses latihan cepat. Activity record memperoleh `studyMs` dan `timeBuckets` tanpa upgrade IndexedDB atau perubahan record kata; timer menghitung waktu halaman terlihat ketika ada interaksi baru-baru ini, membatasi waktu idle, dan menyimpan berkala. Data waktu dan jam jawab hanya mulai terkumpul setelah rilis, tidak ada inferensi historis. Detail dan kebijakan hitung: `docs/STATISTICS_DASHBOARD.md`; pengujian: `docs/QA.md`.
+
+## V4.0 — Optional Accounts & Cloud Sync
+VocabNesia tetap local-first, dengan akun email/sandi dan sync snapshot opsional melalui proyek Supabase yang dikonfigurasi pemilik aplikasi. Browser hanya memakai publishable key/anon key; schema SQL menyediakan RLS per `auth.uid()` untuk baca dan fungsi `SECURITY DEFINER` ber-search-path kosong untuk tulis compare-and-swap berdasarkan revisi. Client menyimpan baseline hash lokal per akun, mengunggah perubahan lokal saja, mengambil cloud bila lokal tidak berubah, dan meminta pilihan eksplisit bila dua salinan sama-sama berubah. Pilihan pemulihan/penggantian mengunduh salinan cadangan dahulu. Snapshot memakai format backup V1 yang sama agar semua medan kamus dan progres tetap utuh. Kredensial proyek tidak disertakan dan sinkronisasi belum aktif sampai pemilik membuat proyek, menjalankan `supabase/schema.sql`, mengatur URL email Auth, serta memasukkan URL dan publishable key pada pengaturan. Implementasi dan batasan: `docs/CLOUD_SYNC.md`; sinkronisasi langsung ke proyek nyata memerlukan konfigurasi itu.
