@@ -14,6 +14,7 @@ function extract(startText, endText) {
 const context = vm.createContext({ console, structuredClone });
 vm.runInContext(`
 const statsRange='7d';
+const translationPending=w=>/^subject_candidate_(?:pending|translation_pending)$/.test(w?.source_status||'')&&!String(w?.meaning_id||'').trim();
 const today='2026-11-28';
 const day=d=>{if(!d)return today;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase();

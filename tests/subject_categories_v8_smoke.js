@@ -1,0 +1,112 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+function extract(startText, endText) {
+  const start = executable.indexOf(startText);
+  const end = executable.indexOf(endText, start);
+  assert(start >= 0 && end > start, `extract ${startText}`);
+  return executable.slice(start, end).trim();
+}
+
+const functions = [
+  extract('function syncMaster(d)', 'function mergeSeed'),
+  extract('function translationPending(w)', 'function sourceLabel(w)'),
+  extract('function categoryEnsure', 'function mergeSeed'),
+  extract('function validBackup(d)', 'function speak'),
+  extract('function pool(s)', 'function scopeOptions'),
+  extract('function gamePool(', 'function gameCategoryOptions'),
+  extract('function challengeRank(id)', 'function dailyChallengeIds'),
+  extract('function dailyChallengeIds()', 'function dailyChallengeCard'),
+  extract('function statsMastery(', 'function statsForecast('),
+  extract('function statsForecast(', 'function statsGroupRows('),
+  extract('function statsGroupRows(', 'function statsHardWords('),
+];
+const context = vm.createContext({ seed, structuredClone, console });
+vm.runInContext(`
+const MASTER_VERSION=8;
+const seedById=new Map(seed.map(w=>[w.id,w]));
+const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
+const day=()=> '2026-11-30';
+const later=n=>{const d=new Date(2026,10,30);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const review=w=>data.reviews[w.id]||{attempts:0,correct:0,streak:0,due:'',last:''};
+const isDue=w=>false;
+const statsShift=(d,n)=>d;
+let data;
+${functions.join('\n')}
+globalThis.api={
+  syncMaster,categoryMigrate,validBackup,translationPending,
+  setData:x=>{data=x},getData:()=>data,
+  gamePool:(s='all',c='all',l='all')=>gamePool(s,c,l),
+  dailyChallengeIds,
+  mastery:words=>statsMastery(words),forecast:words=>statsForecast(words,'2026-11-30'),
+  grouped:words=>statsGroupRows(w=>w.category_id,x=>x,words)
+};
+`, context);
+const api = context.api;
+const norm = s => String(s ?? '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+const prefixes = ['TEC','ENG','MAT','HUM','ART','SOC'];
+const subject = seed.filter(w => prefixes.some(prefix => w.id.startsWith(prefix + '-')));
+assert.equal(seed.length, 24064);
+assert.equal(subject.length, 18000);
+assert.equal(new Set(seed.map(w=>w.id)).size, 24064);
+assert.equal(new Set(seed.map(w=>norm(w.word))).size, 24064);
+for (const [id,category] of [['TEC','technology'],['ENG','engineering'],['MAT','mathematics'],['HUM','humanities'],['ART','arts'],['SOC','social_sciences']]) {
+  const rows=subject.filter(w=>w.id.startsWith(id+'-'));
+  assert.equal(rows.length,3000,`${category} has 3,000 seed candidates`);
+  assert(rows.every(w=>w.category_id===category&&w.source_status==='subject_candidate_pending'&&!w.meaning_id&&w.definition_en&&w.source_synset_id));
+}
+assert(!/IELTS/i.test(html.slice(0,html.indexOf('<script id="seed"'))),'general app branding stays IELTS-free');
+assert(html.includes('Kandidat · perlu ditinjau')&&html.includes('Terjemahan belum tersedia'));
+assert(html.includes('Open English WordNet 2025 · ')&&html.includes('CC BY 4.0'),'compact seed entries still display OEWN attribution');
+
+const legacySeed=seed.filter(w=>w.id.startsWith('IELTS-')||w.id.startsWith('VN-')||w.id.startsWith('SCI-'));
+const removed=legacySeed.find(w=>w.id.startsWith('IELTS-')).id;
+const overridden={...legacySeed.find(w=>w.id.startsWith('IELTS-')&&w.id!==removed),category_id:'custom-my-course',category_en:'My Course',category_idn:'Kursus saya',favorite:true};
+const words=legacySeed.filter(w=>w.id!==removed&&w.id!==overridden.id).map(w=>({...w,added:'',favorite:false,example_en:w.example_en||'',example_id:w.example_id||''}));
+words.push({...overridden,added:'',example_en:overridden.example_en||'',example_id:overridden.example_id||''});
+const sameAsCandidate=subject[0];
+const collision={id:'U-collision',word:sameAsCandidate.word,meaning_id:'arti milik pengguna',part_of_speech:'noun',category_id:'personal',category_en:'Kosakata pribadi',category_idn:'Kosakata pribadi',usage_en:'',added:'2026-11-29',favorite:true,spelling_variants:[],example_en:'',example_id:'',personal:true};
+const personal={id:'U-private',word:'my private word',meaning_id:'arti pribadi',part_of_speech:'noun',category_id:'personal',category_en:'Kosakata pribadi',category_idn:'Kosakata pribadi',usage_en:'',added:'2026-11-29',favorite:true,spelling_variants:[],example_en:'',example_id:'',personal:true};
+words.push(collision,personal);
+const state={version:1,seedVersion:7,categoryVersion:1,categories:[{id:'ielts',name:'IELTS'},{id:'science',name:'Sains'},{id:'personal',name:'Kosakata pribadi'}],defaultCategory:'personal',words,reviews:{'U-private':{attempts:9,correct:7,streak:3,due:'2026-12-01',last:'2026-11-29'},[overridden.id]:{attempts:4,correct:3,streak:2,due:'2026-12-02',last:'2026-11-29'}},activity:{'2026-11-29':{attempts:13,correct:10,ids:['U-private',overridden.id]}},goal:20,xp_marker:128};
+const preserved=JSON.stringify({private:personal,favorite:overridden.favorite,category:overridden.category_id,reviews:state.reviews,activity:state.activity,goal:state.goal,xp:state.xp_marker});
+api.syncMaster(state);
+api.categoryMigrate(state);
+assert.equal(state.seedVersion,8);
+assert.equal(state.words.length,24064,'V8 is additive and lets an existing same-spelling personal word win');
+assert.equal(state.words.some(w=>w.id===removed),false,'removed IELTS words are not restored');
+assert.equal(state.words.find(w=>w.id==='U-collision').meaning_id,'arti milik pengguna');
+assert.equal(state.words.filter(w=>prefixes.some(p=>w.id.startsWith(p+'-'))).length,17999,'one seed collision is skipped without replacing the personal entry');
+assert.equal(state.categories.find(c=>c.id==='technology')?.name,'Teknologi');
+assert.equal(state.categories.find(c=>c.id==='social_sciences')?.name,'Ilmu Sosial');
+assert.equal(state.words.find(w=>w.id===overridden.id).category_id,"custom-my-course","a user's explicit category remains intact");
+assert.equal(JSON.stringify({private:state.words.find(w=>w.id==='U-private'),favorite:state.words.find(w=>w.id===overridden.id).favorite,category:state.words.find(w=>w.id===overridden.id).category_id,reviews:state.reviews,activity:state.activity,goal:state.goal,xp:state.xp_marker}),preserved,'favorites, category choices, review history, activity, goal and XP remain intact');
+
+const retired=state.words.find(w=>w.id==='TEC-0002');
+state.words=state.words.filter(w=>w.id!==retired.id);
+api.syncMaster(state);
+assert(!state.words.some(w=>w.id===retired.id),'a V8 user deletion stays deleted on later reloads');
+
+const blank=state.words.find(w=>w.id==='TEC-0003');
+assert(api.translationPending(blank));
+api.setData(state);
+assert(!api.gamePool('all','all','all').some(w=>w.id===blank.id),'untranslated candidates stay out of games');
+assert(!api.dailyChallengeIds().includes(blank.id),'untranslated candidates stay out of Daily Challenge');
+assert.equal(api.mastery(state.words).total,state.words.length-17998,'mastery counts only translated learning-ready words');
+assert(api.grouped(state.words).every(row=>row.key!=='technology'),'pending candidates do not inflate mastery by category');
+blank.meaning_id='terjemahan ditinjau';
+assert(!api.translationPending(blank),'a supplied Indonesian meaning unlocks learning eligibility');
+assert(api.gamePool('all','all','all').some(w=>w.id===blank.id));
+assert.equal(api.mastery(state.words).total,state.words.length-17997);
+
+const fresh={version:1,seedVersion:8,categoryVersion:0,categories:[],defaultCategory:'personal',words:seed.map(w=>{const x={...w,added:'',favorite:false};if(!/^subject_candidate_/.test(w.source_status||'')){x.example_en=w.example_en||'';x.example_id=w.example_id||''}return x}),reviews:{},activity:{},goal:10};
+api.categoryMigrate(fresh);
+assert(api.validBackup(fresh),'a full backup with pending candidates remains valid');
+const bytes=Buffer.byteLength(JSON.stringify(fresh));
+assert(bytes<20*1024*1024,`fresh full state fits 20 MiB cloud sync limit (${bytes} bytes)`);
+console.log(`PASS: 24,064 unique seed entries; 18,000 candidates; additive V8 migration; user-state/deletion/collision safety; category registration; practice gating; backup validation; ${bytes} byte default snapshot`);

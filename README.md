@@ -1,6 +1,6 @@
-# VocabNesia V4.6 — Learn. Play. Remember.
+# VocabNesia V4.7 — Learn. Play. Remember.
 
-Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 6.064 entri bawaan: 3.064 kosakata seed lama dalam koleksi IELTS dan 3.000 kandidat Science berstatus draf tinjauan. Aplikasi memiliki tujuh permainan, progres lokal, pencarian berindeks, bulk import, serta data leksikal bersumber. Aplikasi tersedia di https://vocabnesia.github.io/.
+Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 24.064 entri seed: 3.064 entri lama di koleksi IELTS, 3.000 kandidat Science, dan 18.000 kandidat di enam koleksi STEM/Humaniora. Entri yang belum memiliki arti Indonesia ditampilkan dan dapat dicari, tetapi belum masuk latihan, tantangan harian, atau metrik mastery. Aplikasi memiliki tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan pengelola kategori. Aplikasi tersedia di https://vocabnesia.github.io/.
 
 ## Pengayaan leksikal V3.5
 
@@ -47,6 +47,10 @@ Dashboard statistik menampilkan kosakata dikuasai/dipelajari, streak, waktu akti
 ## Koleksi Science — V4.6
 
 Aplikasi memuat 3.000 istilah kandidat Science baru (`SCI-0001`–`SCI-3000`) dengan arti Indonesia, POS, tag subtopik, definisi Inggris, sumber/provenance, dan level CEFR perkiraan. Kata-kata lama tidak berubah; versi seed 6 menambahkan entri secara aditif, melewati ID/kata yang sudah ada, mempertahankan data lokal dan tidak menghidupkan kembali kata yang dihapus. Semua arti, definisi, dan CEFR Science masih berstatus tinjauan; 3.000 contoh dan usage belum tersedia. Jangan perlakukan bank ini sebagai materi editorial final. Detail, distribusi subtopik, sumber, lisensi, dan batasan di `docs/SCIENCE_3000_RESEARCH.md`; hitungan/migrasi di `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`.
+
+## Koleksi Technology, Engineering, Mathematics, Humanities, Arts, Social Sciences — V4.7
+
+Kamus aktif memuat 3.000 kandidat untuk setiap koleksi: Technology (`TEC-0001`–`TEC-3000`), Engineering (`ENG-0001`–`ENG-3000`), Mathematics (`MAT-0001`–`MAT-3000`), Humanities (`HUM-0001`–`HUM-3000`), Arts (`ART-0001`–`ART-3000`), dan Social Sciences (`SOC-0001`–`SOC-3000`). Seed V8 memasukkannya secara aditif dan mempertahankan kata, kategori pribadi, progres, favorit, XP, aktivitas, serta pengayaan yang sudah ada. Kandidat memiliki definisi Inggris dan ID synset Open English WordNet 2025; arti Indonesia, contoh, dan CEFR sengaja belum diterbitkan. Label review tampil di kamus; kata-kata ini tidak dipakai dalam permainan atau metrik penguasaan sampai arti Indonesia diisi. Penugasan kategori otomatis belum ditinjau ahli; 11.202/18.000 kandidat menggunakan kecocokan konteks definisi yang perlu diprioritaskan untuk review. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md`, `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`, dan enam pasang CSV/JSON di `data/category_drafts/`.
 
 ## Proyek dan pemeriksaan
 

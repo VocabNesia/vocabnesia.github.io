@@ -1,0 +1,159 @@
+{
+  "generated_from": "Open English WordNet 2025",
+  "target_per_category": 3000,
+  "seed_words_excluded": 3064,
+  "science_draft_words_excluded": 3000,
+  "total_new_words": 18000,
+  "unique_across_new_categories": 18000,
+  "translation": "pending; Indonesian meaning is intentionally blank until translated and reviewed",
+  "categories": {
+    "mathematics": {
+      "category_en": "Mathematics",
+      "category_idn": "Matematika",
+      "count": 3000,
+      "unique_words": 3000,
+      "subtopics": {
+        "Aljabar dan teori bilangan": 400,
+        "Geometri dan topologi": 350,
+        "Kalkulus dan analisis": 206,
+        "Probabilitas dan statistika": 146,
+        "Logika dan fondasi matematika": 250,
+        "Matematika terapan dan komputasi": 29,
+        "Matematika diskret dan kombinatorika": 73,
+        "Kuantitas, ukuran, dan operasi matematika": 1546
+      },
+      "json": "data/category_drafts/mathematics/mathematics-3000-draft.json",
+      "csv": "data/category_drafts/mathematics/mathematics-3000-draft.csv",
+      "meaning_translated": 0,
+      "examples_filled": 0,
+      "candidate_match_counts": {
+        "lemma_match": 994,
+        "synset_synonym": 465,
+        "definition_match": 1541
+      }
+    },
+    "engineering": {
+      "category_en": "Engineering",
+      "category_idn": "Rekayasa",
+      "count": 3000,
+      "unique_words": 3000,
+      "subtopics": {
+        "Rekayasa sipil dan struktur": 667,
+        "Rekayasa mesin dan manufaktur": 1074,
+        "Rekayasa listrik dan elektronika": 450,
+        "Rekayasa kimia dan proses": 88,
+        "Rekayasa material": 350,
+        "Rekayasa kedirgantaraan dan otomotif": 350,
+        "Rekayasa sistem, lingkungan, dan biomedis": 21
+      },
+      "json": "data/category_drafts/engineering/engineering-3000-draft.json",
+      "csv": "data/category_drafts/engineering/engineering-3000-draft.csv",
+      "meaning_translated": 0,
+      "examples_filled": 0,
+      "candidate_match_counts": {
+        "lemma_match": 662,
+        "synset_synonym": 369,
+        "definition_match": 1969
+      }
+    },
+    "humanities": {
+      "category_en": "Humanities",
+      "category_idn": "Humaniora",
+      "count": 3000,
+      "unique_words": 3000,
+      "subtopics": {
+        "Sejarah dan arkeologi": 194,
+        "Bahasa dan linguistik": 500,
+        "Sastra dan retorika": 366,
+        "Filsafat dan etika": 400,
+        "Agama dan mitologi": 350,
+        "Kajian klasik dan budaya": 216,
+        "Kajian budaya dan kemanusiaan": 974
+      },
+      "json": "data/category_drafts/humanities/humanities-3000-draft.json",
+      "csv": "data/category_drafts/humanities/humanities-3000-draft.csv",
+      "meaning_translated": 0,
+      "examples_filled": 0,
+      "candidate_match_counts": {
+        "lemma_match": 698,
+        "synset_synonym": 320,
+        "definition_match": 1982
+      }
+    },
+    "technology": {
+      "category_en": "Technology",
+      "category_idn": "Teknologi",
+      "count": 3000,
+      "unique_words": 3000,
+      "subtopics": {
+        "Software dan komputasi": 400,
+        "Jaringan dan internet": 56,
+        "Perangkat dan komponen digital": 113,
+        "Data dan kecerdasan buatan": 39,
+        "Keamanan dan privasi digital": 6,
+        "Media digital dan antarmuka": 169,
+        "Telekomunikasi dan otomasi": 257,
+        "Teknologi umum dan sistem teknis": 1960
+      },
+      "json": "data/category_drafts/technology/technology-3000-draft.json",
+      "csv": "data/category_drafts/technology/technology-3000-draft.csv",
+      "meaning_translated": 0,
+      "examples_filled": 0,
+      "candidate_match_counts": {
+        "lemma_match": 721,
+        "synset_synonym": 237,
+        "definition_match": 2042
+      }
+    },
+    "arts": {
+      "category_en": "Arts",
+      "category_idn": "Seni",
+      "count": 3000,
+      "unique_words": 3000,
+      "subtopics": {
+        "Seni rupa dan sejarah seni": 380,
+        "Musik": 902,
+        "Teater dan tari": 400,
+        "Film dan fotografi": 390,
+        "Desain dan arsitektur": 553,
+        "Kerajinan dan praktik artistik": 375
+      },
+      "json": "data/category_drafts/arts/arts-3000-draft.json",
+      "csv": "data/category_drafts/arts/arts-3000-draft.csv",
+      "meaning_translated": 0,
+      "examples_filled": 0,
+      "candidate_match_counts": {
+        "lemma_match": 585,
+        "synset_synonym": 237,
+        "definition_match": 2178
+      }
+    },
+    "social_sciences": {
+      "category_en": "Social Sciences",
+      "category_idn": "Ilmu Sosial",
+      "count": 3000,
+      "unique_words": 3000,
+      "subtopics": {
+        "Psikologi dan ilmu kognitif": 500,
+        "Sosiologi dan antropologi": 450,
+        "Ekonomi dan bisnis": 500,
+        "Ilmu politik dan hukum": 500,
+        "Geografi sosial dan perkotaan": 350,
+        "Pendidikan dan pembelajaran": 350,
+        "Media dan komunikasi": 350
+      },
+      "json": "data/category_drafts/social_sciences/social_sciences-3000-draft.json",
+      "csv": "data/category_drafts/social_sciences/social_sciences-3000-draft.csv",
+      "meaning_translated": 0,
+      "examples_filled": 0,
+      "candidate_match_counts": {
+        "lemma_match": 1100,
+        "synset_synonym": 410,
+        "definition_match": 1490
+      }
+    }
+  },
+  "generated_on": "2026-11-30",
+  "status": "active dictionary candidate collections; Indonesian translations/editorial review remain pending; practice is gated until a meaning is supplied",
+  "source_license": "CC BY 4.0; retain attribution and upstream license notices"
+}

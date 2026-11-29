@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-assert.equal(seed.length, 6064);
+assert.equal(seed.length, 24064);
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
   const start = executable.indexOf(startText);
@@ -34,7 +34,7 @@ const funcs = [
 ];
 const context = vm.createContext({ seed, structuredClone, console });
 vm.runInContext(`
-const MASTER_VERSION=7, BI_MAX=10000, BI_BYTES=20*1024*1024;
+const MASTER_VERSION=8, BI_MAX=10000, BI_BYTES=20*1024*1024;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const day=()=>'2026-11-28';
@@ -111,7 +111,7 @@ const allIds = api.ixMemory(oldState,{q:'',category:'all',cefr:'all',scope:'all'
 assert.equal(allIds.length, oldState.words.length);
 assert.equal(api.ixPage(allIds,1,24).keys.length, 24);
 assert.equal(api.ixPage(allIds,2,24).page, 2);
-assert.equal(api.ixPage(allIds,999,24).page, Math.ceil(allIds.length/24), 'pagination clamps to the last page');
+assert.equal(api.ixPage(allIds,99999,24).page, Math.ceil(allIds.length/24), 'pagination clamps to the last page');
 
 const fields = api.BI_FIELDS;
 const row = fields.map(k=>k==='word'?'imported word':k==='meaning_id'?'arti impor':k==='category'?'IELTS':'');

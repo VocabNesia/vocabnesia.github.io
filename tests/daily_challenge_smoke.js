@@ -20,6 +20,7 @@ const functions = [
 const context = vm.createContext({ seed, structuredClone, console });
 const setup = [
   "const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\\\s+/g,' ');",
+  "const translationPending=w=>/^subject_candidate_(?:pending|translation_pending)$/.test(w?.source_status||'')&&!String(w?.meaning_id||'').trim();",
   "const day=(d=new Date(2026,10,28))=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');",
   "const later=n=>{let d=new Date(2026,10,28);d.setDate(d.getDate()+n);return day(d)};",
   "const dueIds=new Set();",

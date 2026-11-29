@@ -1,0 +1,100 @@
+{
+  "app_version": "4.7",
+  "master_version": 8,
+  "base_seed_count": 6064,
+  "new_subject_count": 18000,
+  "total_seed_count": 24064,
+  "unique_normalized_words": 24064,
+  "categories": {
+    "technology": {
+      "count": 3000,
+      "ids": [
+        "TEC-0001",
+        "TEC-3000"
+      ],
+      "meanings_translated": 0,
+      "examples_written": 0,
+      "candidate_match_counts": {
+        "lemma_match": 721,
+        "synset_synonym": 237,
+        "definition_match": 2042
+      }
+    },
+    "engineering": {
+      "count": 3000,
+      "ids": [
+        "ENG-0001",
+        "ENG-3000"
+      ],
+      "meanings_translated": 0,
+      "examples_written": 0,
+      "candidate_match_counts": {
+        "lemma_match": 662,
+        "synset_synonym": 369,
+        "definition_match": 1969
+      }
+    },
+    "mathematics": {
+      "count": 3000,
+      "ids": [
+        "MAT-0001",
+        "MAT-3000"
+      ],
+      "meanings_translated": 0,
+      "examples_written": 0,
+      "candidate_match_counts": {
+        "lemma_match": 994,
+        "synset_synonym": 465,
+        "definition_match": 1541
+      }
+    },
+    "humanities": {
+      "count": 3000,
+      "ids": [
+        "HUM-0001",
+        "HUM-3000"
+      ],
+      "meanings_translated": 0,
+      "examples_written": 0,
+      "candidate_match_counts": {
+        "lemma_match": 698,
+        "synset_synonym": 320,
+        "definition_match": 1982
+      }
+    },
+    "arts": {
+      "count": 3000,
+      "ids": [
+        "ART-0001",
+        "ART-3000"
+      ],
+      "meanings_translated": 0,
+      "examples_written": 0,
+      "candidate_match_counts": {
+        "lemma_match": 585,
+        "synset_synonym": 237,
+        "definition_match": 2178
+      }
+    },
+    "social_sciences": {
+      "count": 3000,
+      "ids": [
+        "SOC-0001",
+        "SOC-3000"
+      ],
+      "meanings_translated": 0,
+      "examples_written": 0,
+      "candidate_match_counts": {
+        "lemma_match": 1100,
+        "synset_synonym": 410,
+        "definition_match": 1490
+      }
+    }
+  },
+  "migration_policy": "Introduced once at seedVersion 8. Existing deleted or same-spelling personal records are never replaced; matching user entries remain untouched. Existing reviews/favorites/activity/XP/default category/other seed enrichment remain intact. Category registry auto-registers the new subject collections.",
+  "practice_policy": "Entries without Indonesian meanings are visible/searchable in the active dictionary but excluded from Daily Challenge, other games, and learning mastery/forecast metrics until a meaning is supplied.",
+  "translation_complete": false,
+  "editorial_review_complete": false,
+  "source": "Open English WordNet 2025; CC BY 4.0; subject matching automated and unverified",
+  "source_dataset_sha256": "e5b579050b7538e6d301489bf050c83814e25fb6785c55004172bee7de19e5a4"
+}
