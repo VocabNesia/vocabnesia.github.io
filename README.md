@@ -1,6 +1,6 @@
-# VocabNesia V4.5 — Learn. Play. Remember.
+# VocabNesia V4.6 — Learn. Play. Remember.
 
-Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 3.064 entri bawaan, tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan data leksikal bersumber. Aplikasi tersedia di https://vocabnesia.github.io/.
+Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 6.064 entri bawaan: 3.064 kosakata seed lama dalam koleksi IELTS dan 3.000 kandidat Science berstatus draf tinjauan. Aplikasi memiliki tujuh permainan, progres lokal, pencarian berindeks, bulk import, serta data leksikal bersumber. Aplikasi tersedia di https://vocabnesia.github.io/.
 
 ## Pengayaan leksikal V3.5
 
@@ -28,7 +28,7 @@ Arsip proyek V4.0 menyertakan `sources/README.md`, license notices, dataset snap
 
 ## Data lokal dan kompatibilitas
 
-Data pengguna tetap tersimpan di IndexedDB pada perangkat ini. V4.0 menambahkan akun email opsional dan sinkronisasi snapshot terenkripsi saat transit melalui proyek Supabase pilihan pemilik. Browser hanya memakai publishable key dengan RLS dan hak minimum; jangan pernah menempelkan secret/service_role key. Konflik antara perangkat dan cloud memerlukan pilihan eksplisit, sementara salinan lokal diunduh sebelum pemulihan atau penggantian. Konfigurasi tidak disediakan oleh VocabNesia; siapkan proyek Supabase dan jalankan `supabase/schema.sql` sesuai `docs/CLOUD_SYNC.md`. Tanpa langkah tersebut aplikasi tetap berfungsi lokal. V3.5 menaikkan IndexedDB ke schema 3 untuk membangun ulang token pencarian dengan medan leksikal baru. V3.6 memakai schema 4 dan menambahkan Category Manager. Ketiga ribu enam puluh empat ID seed bawaan memakai kategori koleksi `IELTS`; kategori tematik sebelumnya tetap tersimpan sebagai metadata lama/tag. Migrasi hanya menyentuh kata seed dengan ID dan lema yang cocok, tidak menambahkan ulang kata yang pernah dihapus, serta mempertahankan progres, favorit, XP, riwayat, sumber, dan pengayaan. Perubahan kategori pribadi yang dapat dibedakan dari kategori seed lama dipertahankan; nilai kategori yang sama persis dengan sumber lama dianggap kategori warisan dan dipindahkan ke IELTS. JSON backup V3.4/V3.5 tetap dapat dipulihkan. Lihat `docs/CATEGORY_MANAGER.md` untuk kebijakan lengkap.
+Data pengguna tetap tersimpan di IndexedDB pada perangkat ini. V4.0 menambahkan akun email opsional dan sinkronisasi snapshot terenkripsi saat transit melalui proyek Supabase pilihan pemilik. Browser hanya memakai publishable key dengan RLS dan hak minimum; jangan pernah menempelkan secret/service_role key. Konflik antara perangkat dan cloud memerlukan pilihan eksplisit, sementara salinan lokal diunduh sebelum pemulihan atau penggantian. Konfigurasi tidak disediakan oleh VocabNesia; siapkan proyek Supabase dan jalankan `supabase/schema.sql` sesuai `docs/CLOUD_SYNC.md`. Tanpa langkah tersebut aplikasi tetap berfungsi lokal. V3.5 menaikkan IndexedDB ke schema 3 untuk membangun ulang token pencarian dengan medan leksikal baru. V3.6 memakai schema 4 dan menambahkan Category Manager. Seluruh 3.064 ID seed lama memakai kategori koleksi `IELTS`; kategori tematik sebelumnya tetap tersimpan sebagai metadata lama/tag. Migrasi hanya menyentuh kata seed dengan ID dan lema yang cocok, tidak menambahkan ulang kata yang pernah dihapus, serta mempertahankan progres, favorit, XP, riwayat, sumber, dan pengayaan. Perubahan kategori pribadi yang dapat dibedakan dari kategori seed lama dipertahankan; nilai kategori yang sama persis dengan sumber lama dianggap kategori warisan dan dipindahkan ke IELTS. JSON backup V3.4/V3.5 tetap dapat dipulihkan. Lihat `docs/CATEGORY_MANAGER.md` untuk kebijakan lengkap.
 
 Bulk import menerima CSV, TSV, TXT, JSON, Excel, dan teks tempel dengan preview, validasi, deduplikasi, riwayat, dan undo aman. Category Manager juga dapat mengimpor ke kategori terpilih, mengekspor per kategori ke CSV/JSON/Excel, serta memperbarui kata massal memakai form Excel ber-ID stabil dan preview atomik. Nilai kosong pada form update berarti tidak berubah; __CLEAR__ mengosongkan kolom opsional. Progres belajar dan provenance dilindungi. Ekspor JSON penuh berbeda dari bulk import: pemulihan cadangan mengganti seluruh state setelah konfirmasi. Detail: docs/CATEGORY_DATA_TOOLS.md.
 
@@ -37,12 +37,16 @@ Category Manager mendukung kategori kosong yang tersimpan, tambah/rename, piliha
 Daily Challenge menyajikan lima soal pilihan ganda dari kosakata yang tersedia, memprioritaskan kata yang jatuh tempo, menghindari soal tujuh hari terakhir bila pilihan cukup, dan menyimpan tantangan serta jawaban agar sesi dapat dilanjutkan. Penyelesaian memberi bonus 25 XP satu kali per hari. Lihat docs/DAILY_CHALLENGE.md.
 
 Crossword Puzzle membuat satu kisi dari satu kata mendatar dan hingga lima kata menurun yang benar-benar berpotongan. Petunjuk menampilkan arti Indonesia; jawaban memperbarui progres dan SRS biasa. Kisi hanya memakai kata satu kata berhuruf Latin yang dapat disilangkan dan terdiri atas minimal empat entri. Lihat docs/CROSSWORD_PUZZLE.md.
-Semua 3.064 entri seed menampilkan label CEFR A1–C2 dan bisa difilter di kamus. Level yang cocok dengan CEFR-J/Octanove ditandai sebagai rujukan; entri lainnya ditandai sebagai perkiraan dan tidak diklaim sebagai penilaian resmi. ID, arti, kategori, dan progres kosakata tidak berubah. Metode, atribusi, sumber, serta keterbatasan: `docs/CEFR_CLASSIFICATION.md`.
+Semua 3.064 entri seed lama menampilkan label CEFR A1–C2 dan bisa difilter di kamus; 3.000 entri Science memakai estimasi bertanda jelas dan juga bisa difilter. Level yang cocok dengan CEFR-J/Octanove ditandai sebagai rujukan; entri lainnya ditandai sebagai perkiraan dan tidak diklaim sebagai penilaian resmi. ID, arti, kategori, dan progres kosakata tidak berubah. Metode, atribusi, sumber, serta keterbatasan: `docs/CEFR_CLASSIFICATION.md`.
 Menu Permainan kini juga memfilter kata berdasarkan kategori dan level CEFR, bersamaan dengan pilihan kumpulan. Jumlah kata yang cocok tampil sebelum sesi dimulai; filter kategori dan CEFR tersimpan di browser. Pilihan ini mencakup Crossword, sedangkan Tantangan Harian dan latihan cepat dari statistik tetap memakai alur masing-masing. Lihat `docs/GAME_FILTERS.md`.
 Menu Permainan menyediakan pilihan jumlah kata per sesi: 5, 10, 20, lalu kelipatan 10 sampai 2.560. Pilihan terakhir disimpan di browser; jika kumpulan lebih kecil, sesi hanya mengambil kata yang tersedia. Crossword Puzzle tetap memakai ukuran kisi sendiri.
 Sebelum memulai permainan, pengguna dapat memilih tanpa batas waktu, stopwatch, atau timer hitung mundur berdurasi 1–60 menit. Timer mengakhiri sesi saat waktunya habis; progres jawaban yang sudah dinilai tetap disimpan. Lihat `docs/GAME_TIMERS.md`.
 
 Dashboard statistik menampilkan kosakata dikuasai/dipelajari, streak, waktu aktif mingguan, akurasi dengan filter 7/30 hari atau semua waktu, level penguasaan berbasis streak, forecast SRS, heatmap enam bulan, target harian, kategori/POS, dan kata sulit untuk latihan cepat. Waktu aktif dan jam akurasi mulai dikumpulkan pada versi ini; riwayat sebelumnya tidak direka ulang. Lihat docs/STATISTICS_DASHBOARD.md.
+
+## Koleksi Science — V4.6
+
+Aplikasi memuat 3.000 istilah kandidat Science baru (`SCI-0001`–`SCI-3000`) dengan arti Indonesia, POS, tag subtopik, definisi Inggris, sumber/provenance, dan level CEFR perkiraan. Kata-kata lama tidak berubah; versi seed 6 menambahkan entri secara aditif, melewati ID/kata yang sudah ada, mempertahankan data lokal dan tidak menghidupkan kembali kata yang dihapus. Semua arti, definisi, dan CEFR Science masih berstatus tinjauan; 3.000 contoh dan usage belum tersedia. Jangan perlakukan bank ini sebagai materi editorial final. Detail, distribusi subtopik, sumber, lisensi, dan batasan di `docs/SCIENCE_3000_RESEARCH.md`; hitungan/migrasi di `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`.
 
 ## Proyek dan pemeriksaan
 
@@ -56,7 +60,8 @@ Dashboard statistik menampilkan kosakata dikuasai/dipelajari, streak, waktu akti
 - Dashboard statistik: `docs/STATISTICS_DASHBOARD.md`
 - Akun & sinkronisasi cloud: `docs/CLOUD_SYNC.md` dan `supabase/schema.sql`
 - Kebijakan kategori dan migrasi: `docs/CATEGORY_MANAGER.md`
-- Audit data: `docs/LEXICAL_ENRICHMENT_AUDIT.json`
+- Riset dan audit koleksi Science: `docs/SCIENCE_3000_RESEARCH.md`, `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`, `data/science/`
+- Audit data IELTS lama: `docs/LEXICAL_ENRICHMENT_AUDIT.json`
 - Pipeline pengayaan: `tools/enrich_v35.py`
 - Database master: `data/vocabulary.json`, `data/vocabulary.csv`, `data/vocabnesia.sqlite`
 - Panduan lokal: `docs/INDEXEDDB.md`, `docs/BULK_IMPORT.md`, `docs/WEB_WORKERS.md`, `docs/QA.md`

@@ -7,7 +7,7 @@ const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const seedMatch = html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/);
 assert(seedMatch, 'embedded seed exists');
 const seed = JSON.parse(seedMatch[1]);
-assert.equal(seed.length, 3064);
+assert.equal(seed.length, 6064);
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 
 function extract(name, next) {
@@ -39,7 +39,7 @@ const functions = [
 
 const context = vm.createContext({ seed, structuredClone, console });
 vm.runInContext(`
-const MASTER_VERSION=4;
+const MASTER_VERSION=6;
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const day=()=>'2026-11-28';
 const posNames={noun:'Nomina',verb:'Verba',adjective:'Adjektiva',adverb:'Adverbia',other:'Lainnya'};
@@ -62,8 +62,8 @@ const personal = { ...oldWords[0], id: 'U-personal', word: 'my personal word', m
 const state = { seedVersion: 3, words: [...oldWords, personal] };
 const before = JSON.stringify(state.words.map(w => ({ id:w.id, meaning_id:w.meaning_id, source:w.source, word:w.word, part_of_speech:w.part_of_speech })));
 api.syncMaster(state);
-assert.equal(state.seedVersion, 4);
-assert.equal(state.words.length, 3065);
+assert.equal(state.seedVersion, 6);
+assert.equal(state.words.length, 6065);
 assert.equal(JSON.stringify(state.words.map(w => ({ id:w.id, meaning_id:w.meaning_id, source:w.source, word:w.word, part_of_speech:w.part_of_speech }))), before);
 assert(state.words[0].ipa_us, 'master lexical fields migrate onto a matching V3.4 ID');
 assert.equal(state.words.at(-1).ipa_us, undefined, 'personal ID and edited word do not receive master enrichment');
@@ -86,4 +86,4 @@ const roundTrip = api.biValidate(parsed.rows, mapping, [], {}).valid[0];
 assert.deepEqual(JSON.parse(JSON.stringify(roundTrip.collocations)), JSON.parse(JSON.stringify(word.collocations)));
 assert.deepEqual(JSON.parse(JSON.stringify(roundTrip.lexical_provenance)), JSON.parse(JSON.stringify(word.lexical_provenance)));
 assert.equal(roundTrip.ipa_us, word.ipa_us);
-console.log('PASS: 3,064-entry seed; V3.4 additive migration; personal data untouched; lexical search; old/new backup validation; structured CSV round-trip');
+console.log('PASS: 6,064-entry seed; V4.5 additive migration; personal data untouched; lexical search; old/new backup validation; structured CSV round-trip');

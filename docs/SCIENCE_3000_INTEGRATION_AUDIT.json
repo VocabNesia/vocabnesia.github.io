@@ -1,0 +1,42 @@
+{
+  "app_version": "4.6",
+  "master_version": 6,
+  "base_seed_count": 3064,
+  "science_seed_count": 3000,
+  "total_seed_count": 6064,
+  "science_ids": [
+    "SCI-0001",
+    "SCI-3000"
+  ],
+  "science_topic_counts": {
+    "Metode ilmiah dan laboratorium": 148,
+    "Fisika": 850,
+    "Kimia dan material": 591,
+    "Biologi dan biomedis": 916,
+    "Ekologi dan lingkungan": 31,
+    "Bumi, laut, dan iklim": 238,
+    "Astronomi dan ilmu planet": 157,
+    "Pengukuran, data, dan statistik": 69
+  },
+  "translation_methods": {
+    "Pilot Indonesian gloss; editorial review required": 58,
+    "Manual technical term; review required": 1,
+    "Editorial gloss correction; review required": 5,
+    "Google Translate (en→id); machine draft, human review required": 2935,
+    "Editorial technical term correction; review required": 1
+  },
+  "cefr_counts": {
+    "C1": 721,
+    "C2": 2279
+  },
+  "cefr_methods": {
+    "estimate: specialized Science draft; requires editorial review": 3000
+  },
+  "science_meanings_complete": true,
+  "science_definitions_complete": true,
+  "examples_written": 0,
+  "usage_written": 0,
+  "legacy_seed_overlap": 0,
+  "source_csv_sha256": "3763a0ed2b238c39035748bb189b8e52a5f88e28ebc1335f46d97eff872f3884",
+  "migration_policy": "Add SCI-* records once when seedVersion advances to 6; preserve current records and never re-add old missing seed IDs; Science remains in category Science."
+}
