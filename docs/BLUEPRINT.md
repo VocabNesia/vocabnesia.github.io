@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V4.1 | 28 November 2026
+## Blueprint pengembangan | V4.2 | 29 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -72,3 +72,6 @@ VocabNesia tetap local-first, dengan akun email/sandi dan sync snapshot opsional
 
 ## V4.1 — Category-scoped data tools
 Category Manager now supports CSV, JSON, and Excel export scoped to the selected category, plus imports that lock the destination to that category while reusing existing preview, duplicate detection, and validation. The populated Excel bulk-update form contains stable IDs and a separate instructions sheet. Blank cells mean no change; __CLEAR__ clears optional values. Updates are previewed and committed as one revision-checked IndexedDB transaction; only editable vocabulary fields can change. IDs, favorites, reviews, activity, XP, streaks, history, source/provenance, and enrichment-status metadata are preserved. See docs/CATEGORY_DATA_TOOLS.md.
+
+## V4.2 — Session word count
+Menu Permainan kini menawarkan sesi 5, 10, atau 20 kata, lalu kelipatan 10 dari 30 sampai 2.560. Pilihan disimpan lokal di browser dan divalidasi terhadap daftar opsi yang didukung. Sesi memakai jumlah kata yang benar-benar tersedia bila kumpulan lebih kecil; Crossword Puzzle tetap menggunakan kisi khusus hingga enam kata, dan Daily Challenge tetap lima soal. Perubahan hanya menentukan batas jumlah kata sesi permainan biasa dan tidak mengubah isi kamus atau progres yang tersimpan.
