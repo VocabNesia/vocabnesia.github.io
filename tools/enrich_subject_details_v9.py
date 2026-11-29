@@ -71,11 +71,19 @@ html, n = re.subn(r"const MASTER_VERSION=\d+;", "const MASTER_VERSION=9;", html,
 if n != 1:
     raise SystemExit("Could not set MASTER_VERSION=9")
 old_sync = "}for(let w of seed){if(Number(w.introduced_version)>prior&&!known.has(norm(w.word))&&!ids.has(w.id)){const added={...w,added:'',favorite:false};"
-new_sync = "}if(prior<9){for(const w of seed){if(!/^subject_candidate_/.test(w.source_status||''))continue;const x=byId.get(w.id);if(!x||norm(x.word)!==norm(w.word))continue;if(!x.cefr&&w.cefr){x.cefr=w.cefr;x.cefr_method=w.cefr_method||''}if(!x.category_tags?.length&&w.category_tags?.length)x.category_tags=structuredClone(w.category_tags);if(!x.candidate_match&&w.candidate_match)x.candidate_match=w.candidate_match}}for(let w of seed){if(Number(w.introduced_version)>prior&&!known.has(norm(w.word))&&!ids.has(w.id)){const added={...w,added:'',favorite:false};"
-if old_sync in html:
-    html = html.replace(old_sync, new_sync, 1)
-elif new_sync not in html:
-    raise SystemExit("Could not find the V8-to-V9 metadata migration point")
+new_sync = "}if(prior<9){for(const w of seed){if(!/^subject_candidate_/.test(w.source_status||''))continue;const x=byId.get(w.id);if(!x||norm(x.word)!==norm(w.word))continue;if(!x.cefr&&w.cefr){x.cefr=w.cefr;x.cefr_method=w.cefr_method||''}}}for(let w of seed){if(Number(w.introduced_version)>prior&&!known.has(norm(w.word))&&!ids.has(w.id)){const added={...w,added:'',favorite:false};"
+legacy_v9_sync = "if(prior<9){for(const w of seed){if(!/^subject_candidate_/.test(w.source_status||''))continue;const x=byId.get(w.id);if(!x||norm(x.word)!==norm(w.word))continue;if(!x.cefr&&w.cefr){x.cefr=w.cefr_method||'';x.cefr_method=w.cefr_method||''}if(!x.category_tags?.length&&w.category_tags?.length)x.category_tags=structuredClone(w.category_tags);if(!x.candidate_match&&w.candidate_match)x.candidate_match=w.candidate_match}}"
+# Correct the legacy string to mirror the previously deployed CEFR assignment exactly.
+legacy_v9_sync = "if(prior<9){for(const w of seed){if(!/^subject_candidate_/.test(w.source_status||''))continue;const x=byId.get(w.id);if(!x||norm(x.word)!==norm(w.word))continue;if(!x.cefr&&w.cefr){x.cefr=w.cefr;x.cefr_method=w.cefr_method||''}if(!x.category_tags?.length&&w.category_tags?.length)x.category_tags=structuredClone(w.category_tags);if(!x.candidate_match&&w.candidate_match)x.candidate_match=w.candidate_match}}"
+sync_start = html.index("function syncMaster(d)")
+sync_end = html.index("function translationPending(w)", sync_start)
+sync = html[sync_start:sync_end]
+for stage in (legacy_v9_sync, new_sync[len("}"):]):
+    sync = sync.replace(stage, "")
+if sync.count(old_sync) != 1:
+    raise SystemExit(f"Expected one clean V8 seed-add insertion point, found {sync.count(old_sync)}")
+sync = sync.replace(old_sync, new_sync, 1)
+html = html[:sync_start] + sync + html[sync_end:]
 old_badge = "function cefrBadge(w){if(!w.cefr)return '';let method=String(w.cefr_method||''),kind=method.startsWith('source:')?'rujukan':method.startsWith('estimate:')?'perkiraan':'manual';return `<span class=\"tag\" title=\"${esc(method||'Label CEFR')}\">CEFR ${esc(w.cefr)} · ${esc(CEFR_LEVELS[w.cefr]||'')} · ${kind}</span>`}"
 new_badge = "function cefrBadge(w){if(!w.cefr)return '';let method=String(w.cefr_method||''),kind=method.startsWith('source:')?'rujukan':method.startsWith('estimate:')?'perkiraan':'manual',detail=method==='estimate:field vocabulary'?'Perkiraan untuk kosakata bidang khusus; perlu ditinjau editor.':method==='source:CEFR-J 1.5'?'Rujukan CEFR-J 1.5 berdasarkan kecocokan kata dan kelas kata; sense khusus masih perlu ditinjau.':method==='source:Octanove C1/C2'?'Rujukan Octanove C1/C2 1.0 berdasarkan kecocokan kata dan kelas kata; sense khusus masih perlu ditinjau.':method||'Label CEFR';return `<span class=\"tag\" title=\"${esc(detail)}\">CEFR ${esc(w.cefr)} · ${esc(CEFR_LEVELS[w.cefr]||'')} · ${kind}</span>`}"
 if old_badge in html:
@@ -99,10 +107,10 @@ HTML.write_text(html, encoding="utf-8")
 
 sw = ROOT / "sw.js"
 sw_text = sw.read_text(encoding="utf-8")
-sw_text, n = re.subn(r"const CACHE='vocabnesia-v47-[^']+';", "const CACHE='vocabnesia-v48-1';", sw_text, count=1)
-if n:
+if "const CACHE='vocabnesia-v48-1';" in sw_text:
+    sw_text = sw_text.replace("const CACHE='vocabnesia-v48-1';", "const CACHE='vocabnesia-v48-2';", 1)
     sw.write_text(sw_text, encoding="utf-8")
-elif "const CACHE='vocabnesia-v48-1';" not in sw_text:
+elif "const CACHE='vocabnesia-v48-2';" not in sw_text:
     raise SystemExit("Could not rotate app cache version")
 
 all_rows = [r for folder in CATEGORIES for r in json.loads((ROOT / f"data/category_drafts/{folder}/{folder}-3000-draft.json").read_text(encoding="utf-8"))]

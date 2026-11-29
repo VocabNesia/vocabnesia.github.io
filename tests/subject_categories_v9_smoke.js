@@ -95,8 +95,9 @@ assert(!state.words.some(w=>w.id===retired.id),'a V9 user deletion stays deleted
 
 // V8 users receive only missing level metadata. Their explicit CEFR/category and learning state win.
 const migrationBlank={...subject[0],cefr:'',cefr_method:'',category_id:'my-category',favorite:true};
+const migrationCleared={...subject[2],category_tags:[],candidate_match:'',cefr:'',cefr_method:''};
 const migrationManual={...subject[1],cefr:'B2',cefr_method:'manual:my-level',category_id:'my-category',favorite:true};
-const v8={seedVersion:8,words:[migrationBlank,migrationManual],reviews:{[migrationBlank.id]:{attempts:3,correct:2,streak:1}},activity:{'2026-11-29':{attempts:3,correct:2,ids:[migrationBlank.id]}},xp_marker:55};
+const v8={seedVersion:8,words:[migrationBlank,migrationManual,migrationCleared],reviews:{[migrationBlank.id]:{attempts:3,correct:2,streak:1}},activity:{'2026-11-29':{attempts:3,correct:2,ids:[migrationBlank.id]}},xp_marker:55};
 api.syncMaster(v8);
 assert.equal(v8.seedVersion,9);
 assert.equal(v8.words.find(w=>w.id===migrationBlank.id).cefr,subject[0].cefr,'missing CEFR is filled for existing V8 records');
@@ -104,6 +105,8 @@ assert.equal(v8.words.find(w=>w.id===migrationManual.id).cefr,'B2','user CEFR is
 assert.equal(v8.words.find(w=>w.id===migrationManual.id).category_id,'my-category','user category is preserved');
 assert.equal(v8.reviews[migrationBlank.id].attempts,3);
 assert.equal(v8.xp_marker,55);
+assert.deepEqual(v8.words.find(w=>w.id===migrationCleared.id).category_tags,[],'explicitly cleared topic tags stay cleared');
+assert.equal(v8.words.find(w=>w.id===migrationCleared.id).candidate_match,'','user metadata is not backfilled');
 const deletedV8={seedVersion:8,words:[],reviews:{},activity:{}};
 api.syncMaster(deletedV8);
 assert(!deletedV8.words.some(w=>w.id===subject[0].id),'a candidate deleted before V9 is not restored');
