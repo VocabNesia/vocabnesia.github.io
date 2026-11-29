@@ -85,3 +85,10 @@ All 3,064 built-in vocabulary records carry an A1–C2 label, an English level n
 ## V4.5 — Game category and CEFR filters
 The game setup now combines the selected vocabulary collection with an optional category and CEFR level. Category choices include uncategorized words; level choices show A1–C2 and the current match count. The matching vocabulary total is visible before a game starts. Flashcard, multiple-choice, typing, matching, scramble, and Crossword use the combined selection; each game still applies its own eligibility and minimum-word rules. The category/CEFR preferences are stored locally. Daily Challenge and direct hard-word practice from statistics keep their existing fixed selection rules. See `docs/GAME_FILTERS.md`.
 
+
+
+## V4.6 — Koleksi Science 3.000 entri
+
+Menambahkan 3.000 kandidat baru ber-ID `SCI-0001`–`SCI-3000` ke seed versi 6 dengan kategori koleksi `Science`/`Sains`, tag subtopik, arti Indonesia, POS, definisi dan provenance per entri. Seed IELTS lama tetap 3.064 ID; seluruh metadata dan progresnya tidak ditulis ulang. Migrasi hanya menambah entri Science yang belum ada saat versi seed <6, mempertahankan kata pribadi/ID yang sama, menghindari pemulihan ID yang telah dihapus, dan mendaftarkan kategori Science. Versi seed 6 mencegah kata Science yang dihapus setelah migrasi untuk muncul kembali. Service worker memakai cache v46. Catatan verifikasi dan data hitungan ada di `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`.
+
+Bank Science saat ini merupakan **draf editorial**: semua terjemahan dan CEFR wajib diperiksa; gloss OEWN mempunyai atribusi/ID sumber, tetapi pilihan sense belum diverifikasi oleh editor bidang; 19 definisi berstatus draf editorial; 3.000 contoh dan usage masih kosong. Semua CEFR Science adalah estimasi. Distribusi topik bersumber dari kandidat yang lolos filter otomatis dan belum merata. Kumpulkan review bidang dan bahasa sebelum menyebut materi final atau mengandalkannya untuk distribusi komersial. Atribusi OEWN CC BY 4.0 dipertahankan dalam data dan `THIRD_PARTY_NOTICES.md`.

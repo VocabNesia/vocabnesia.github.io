@@ -13,8 +13,10 @@ material.
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 - **Attribution:** Open English WordNet and Princeton University WordNet.
 - **Source:** [Open English WordNet](https://github.com/globalwordnet/english-wordnet); [license text](https://creativecommons.org/licenses/by/4.0/).
-- VocabNesia's enrichment pipeline records OEWN-derived synset relations and
-  related lexical links. Preserve attribution and indicate that VocabNesia's
+- The legacy lexical enrichment and the Science collection use OEWN-derived
+  synset relations or glosses, where recorded in per-entry provenance. Science
+  glosses are selected from OEWN senses and may need contextual correction.
+  Preserve attribution and identify VocabNesia's selection/adaptation. Preserve attribution and indicate that VocabNesia's
   selection or adaptation may differ from the upstream resource.
 
 ## CMU Pronouncing Dictionary (CMUdict)

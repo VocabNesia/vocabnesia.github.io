@@ -42,3 +42,8 @@ Aplikasi menaikkan `MASTER_VERSION` ke 5. Pada database lokal yang lebih lama, m
 - Octanove C1/C2 v1.0 CSV SHA-256: `d01b9531a6e0754a00645c9cb36e444a7b0b36ede57b213b0588b9101df430ea`.
 - OANC/Lingevo word-partner data: `sources/lingevo/oanc_collocations.json`; terms and attribution are recorded in `sources/README.md` and `THIRD_PARTY_NOTICES.md`.
 
+
+
+## Tambahan koleksi Science pada V4.6
+
+Koleksi Science (`SCI-0001`–`SCI-3000`) menambah 3.000 lema dengan CEFR A1–C2 yang semuanya ditandai sebagai **perkiraan khusus draf Science**; tidak ada level CEFR-J/Octanove dari build Science awal yang disertakan. Perkiraan bukan klasifikasi resmi dan terutama merefleksikan kompleksitas leksikal, bukan pemahaman sains. Definisi, sumber, distribusi level, serta kebutuhan tinjauan dijelaskan di `docs/SCIENCE_3000_RESEARCH.md` dan `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`. Tingkat klasifikasi pada 3.064 seed lama tetap seperti metode dan provenance yang didokumentasikan di atas.

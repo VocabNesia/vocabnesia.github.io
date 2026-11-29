@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-assert.equal(seed.length, 3064);
+assert.equal(seed.length, 6064);
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
   const start = executable.indexOf(startText);
@@ -34,7 +34,7 @@ const funcs = [
 ];
 const context = vm.createContext({ seed, structuredClone, console });
 vm.runInContext(`
-const MASTER_VERSION=4, BI_MAX=10000, BI_BYTES=20*1024*1024;
+const MASTER_VERSION=6, BI_MAX=10000, BI_BYTES=20*1024*1024;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const day=()=>'2026-11-28';
@@ -66,8 +66,9 @@ api.categoryMigrate(oldState);
 api.setData(oldState);
 assert.equal(oldState.words.length, seed.length, 'migration does not restore a deleted seed word');
 assert.equal(oldState.words.some(w=>w.id===deletedId), false, 'deleted seed ID remains deleted');
-assert.equal(oldState.words.filter(w=>w.category_id==='ielts').length, seed.length-2, 'all unchanged seed words move to IELTS, excluding deleted and personal overrides');
+assert.equal(oldState.words.filter(w=>w.category_id==='ielts').length, 3062, 'all unchanged seed words move to IELTS, excluding deleted and personal overrides');
 const migratedFirst = oldState.words.find(w=>w.id===seed[1].id);
+assert.equal(oldState.words.filter(w=>w.category_id==='science').length, 3000, 'new seed records retain Science category');
 assert.equal(migratedFirst.category_id, 'ielts');
 assert.equal(migratedFirst.category_legacy.id, seed[1].category_legacy.id);
 assert(migratedFirst.category_tags.includes(seed[1].category_idn));
@@ -106,7 +107,7 @@ for (const label of ['Tambah kategori','Simpan nama','Hapus kategori','Pilih sem
 
 const lex = oldState.words.find(w=>w.category_id==='ielts');
 assert(api.ixText(lex).includes(lex.category_tags[0].toLowerCase()), 'thematic tags stay searchable');
-const allIds = api.ixMemory(oldState,{q:'',category:'all',scope:'all',mode:'prefix'});
+const allIds = api.ixMemory(oldState,{q:'',category:'all',cefr:'all',scope:'all',mode:'prefix'});
 assert.equal(allIds.length, oldState.words.length);
 assert.equal(api.ixPage(allIds,1,24).keys.length, 24);
 assert.equal(api.ixPage(allIds,2,24).page, 2);
