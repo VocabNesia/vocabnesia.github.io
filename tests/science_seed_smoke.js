@@ -26,6 +26,7 @@ assert.equal(science.filter(w => w.example_en).length, 0);
 assert.equal(science.filter(w => w.usage_en).length, 0);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app header does not use IELTS branding');
 assert(html.includes('Arti perlu ditinjau'), 'draft translation status is visible on dictionary cards');
+assert(html.includes('VOCABNESIA 4.6') && html.includes('VocabNesia 4.6 ·'), 'sidebar and footer version labels match');
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {

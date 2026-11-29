@@ -153,8 +153,11 @@ def main() -> None:
     elif new_badge not in html:
         raise RuntimeError("Could not add the Science translation review marker")
 
+    html, sidebar_count = re.subn(r"VOCABNESIA 4\.5", "VOCABNESIA 4.6", html, count=1)
+    if sidebar_count != 1 and "VOCABNESIA 4.6" not in html:
+        raise RuntimeError("Could not update the app sidebar version")
     footer, footer_count = re.subn(r"VocabNesia 4\.5 ·", "VocabNesia 4.6 ·", html, count=1)
-    if footer_count != 1:
+    if footer_count != 1 and "VocabNesia 4.6 ·" not in html:
         raise RuntimeError("Could not update the app footer version")
     HTML_PATH.write_text(footer, encoding="utf-8")
 
