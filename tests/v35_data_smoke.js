@@ -39,7 +39,7 @@ const functions = [
 
 const context = vm.createContext({ seed, structuredClone, console });
 vm.runInContext(`
-const MASTER_VERSION=6;
+const MASTER_VERSION=7;
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const day=()=>'2026-11-28';
 const posNames={noun:'Nomina',verb:'Verba',adjective:'Adjektiva',adverb:'Adverbia',other:'Lainnya'};
@@ -62,7 +62,7 @@ const personal = { ...oldWords[0], id: 'U-personal', word: 'my personal word', m
 const state = { seedVersion: 3, words: [...oldWords, personal] };
 const before = JSON.stringify(state.words.map(w => ({ id:w.id, meaning_id:w.meaning_id, source:w.source, word:w.word, part_of_speech:w.part_of_speech })));
 api.syncMaster(state);
-assert.equal(state.seedVersion, 6);
+assert.equal(state.seedVersion, 7);
 assert.equal(state.words.length, 6065);
 assert.equal(JSON.stringify(state.words.map(w => ({ id:w.id, meaning_id:w.meaning_id, source:w.source, word:w.word, part_of_speech:w.part_of_speech }))), before);
 assert(state.words[0].ipa_us, 'master lexical fields migrate onto a matching V3.4 ID');

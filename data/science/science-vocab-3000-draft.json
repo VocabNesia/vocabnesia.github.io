@@ -87,7 +87,7 @@
     "source": "Open English WordNet 2025 synset 01010943-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "01010943-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.act",
     "source_anchor": "randomization",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -133,7 +133,7 @@
     "source": "Open English WordNet 2025 synset 01001187-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "01001187-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.act",
     "source_anchor": "calibration",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -3422,7 +3422,7 @@
     "source": "Open English WordNet 2025 synset 05864332-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "05864332-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.cognition",
     "source_anchor": "quantum",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -3445,7 +3445,7 @@
     "source": "Open English WordNet 2025 synset 09424709-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "09424709-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.object",
     "source_anchor": "quark",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -3468,7 +3468,7 @@
     "source": "Open English WordNet 2025 synset 09249904-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "09249904-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.object",
     "source_anchor": "boson",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -3537,7 +3537,7 @@
     "source": "Open English WordNet 2025 synset 11453660-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "11453660-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.phenomenon",
     "source_anchor": "capacitance",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -3560,7 +3560,7 @@
     "source": "Open English WordNet 2025 synset 11488572-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "11488572-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.phenomenon",
     "source_anchor": "inductance",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -3583,7 +3583,7 @@
     "source": "Open English WordNet 2025 synset 14845418-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "14845418-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.substance",
     "source_anchor": "semiconductor",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -3606,7 +3606,7 @@
     "source": "Open English WordNet 2025 synset 11430006-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "11430006-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.phenomenon",
     "source_anchor": "superconductivity",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -3629,7 +3629,7 @@
     "source": "Open English WordNet 2025 synset 13847141-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "13847141-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.relation",
     "source_anchor": "refractive index",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -22972,7 +22972,7 @@
     "source": "Open English WordNet 2025 synset 13848053-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "13848053-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.relation",
     "source_anchor": "stoichiometry",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -22995,7 +22995,7 @@
     "source": "Open English WordNet 2025 synset 05047235-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "05047235-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.attribute",
     "source_anchor": "molarity",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -23018,7 +23018,7 @@
     "source": "Open English WordNet 2025 synset 05047061-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "05047061-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.attribute",
     "source_anchor": "molality",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -23041,7 +23041,7 @@
     "source": "Open English WordNet 2025 synset 14810269-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "14810269-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.substance",
     "source_anchor": "buffer solution",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -23064,7 +23064,7 @@
     "source": "Open English WordNet 2025 synset 13467370-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "13467370-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.process",
     "source_anchor": "chemical equilibrium",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -23087,7 +23087,7 @@
     "source": "Open English WordNet 2025 synset 11456862-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "11456862-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.phenomenon",
     "source_anchor": "covalent bond",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -23133,7 +23133,7 @@
     "source": "Open English WordNet 2025 synset 13612517-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "13612517-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.quantity",
     "source_anchor": "oxidation state",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -23156,7 +23156,7 @@
     "source": "Open English WordNet 2025 synset 00649480-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "00649480-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.act",
     "source_anchor": "titration",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -35944,7 +35944,7 @@
     "source": "Open English WordNet 2025 synset 05441072-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "05441072-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.body",
     "source_anchor": "cytoskeleton",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -35967,7 +35967,7 @@
     "source": "Open English WordNet 2025 synset 05441779-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "05441779-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.body",
     "source_anchor": "lysosome",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -35990,7 +35990,7 @@
     "source": "Open English WordNet 2025 synset 05453970-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "05453970-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.body",
     "source_anchor": "ribosome",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -36036,7 +36036,7 @@
     "source": "Open English WordNet 2025 synset 05442133-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "05442133-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.body",
     "source_anchor": "Golgi apparatus",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -36059,7 +36059,7 @@
     "source": "Open English WordNet 2025 synset 13533928-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "13533928-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.process",
     "source_anchor": "meiosis",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -36082,7 +36082,7 @@
     "source": "Open English WordNet 2025 synset 11506781-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "11506781-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.phenomenon",
     "source_anchor": "apoptosis",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -36105,7 +36105,7 @@
     "source": "Open English WordNet 2025 synset 14761033-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "14761033-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.substance",
     "source_anchor": "proteome",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -36128,7 +36128,7 @@
     "source": "Open English WordNet 2025 synset 09418159-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "09418159-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.object",
     "source_anchor": "plasmid",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -36151,7 +36151,7 @@
     "source": "Open English WordNet 2025 synset 14855982-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "14855982-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.substance",
     "source_anchor": "transposon",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57001,8 +57001,8 @@
     "category_id": "science",
     "category_en": "Science",
     "category_idn": "Sains",
-    "category_tags": "[\"Ekologi dan lingkungan\"]",
-    "subtopic": "Ekologi dan lingkungan",
+    "category_tags": "[\"Biologi dan biomedis\"]",
+    "subtopic": "Biologi dan biomedis",
     "definition_en": "the branch of medical science that applies biological and physiological principles to clinical practice",
     "usage_en": "",
     "example_en": "",
@@ -57024,8 +57024,8 @@
     "category_id": "science",
     "category_en": "Science",
     "category_idn": "Sains",
-    "category_tags": "[\"Ekologi dan lingkungan\"]",
-    "subtopic": "Ekologi dan lingkungan",
+    "category_tags": "[\"Biologi dan biomedis\"]",
+    "subtopic": "Biologi dan biomedis",
     "definition_en": "a branch of biology that studies biological phenomena and observations by means of statistical analysis",
     "usage_en": "",
     "example_en": "",
@@ -57047,8 +57047,8 @@
     "category_id": "science",
     "category_en": "Science",
     "category_idn": "Sains",
-    "category_tags": "[\"Ekologi dan lingkungan\"]",
-    "subtopic": "Ekologi dan lingkungan",
+    "category_tags": "[\"Biologi dan biomedis\"]",
+    "subtopic": "Biologi dan biomedis",
     "definition_en": "a branch of biology that studies biological phenomena and observations by means of statistical analysis",
     "usage_en": "",
     "example_en": "",
@@ -57254,8 +57254,8 @@
     "category_id": "science",
     "category_en": "Science",
     "category_idn": "Sains",
-    "category_tags": "[\"Ekologi dan lingkungan\"]",
-    "subtopic": "Ekologi dan lingkungan",
+    "category_tags": "[\"Fisika\"]",
+    "subtopic": "Fisika",
     "definition_en": "a fundamental principle of classical physics that matter cannot be created or destroyed in an isolated system",
     "usage_en": "",
     "example_en": "",
@@ -57277,8 +57277,8 @@
     "category_id": "science",
     "category_en": "Science",
     "category_idn": "Sains",
-    "category_tags": "[\"Ekologi dan lingkungan\"]",
-    "subtopic": "Ekologi dan lingkungan",
+    "category_tags": "[\"Fisika\"]",
+    "subtopic": "Fisika",
     "definition_en": "(physics) parity is conserved in a universe in which the laws of physics are the same in a right-handed system of coordinates as in a left-handed system",
     "usage_en": "",
     "example_en": "",
@@ -57748,7 +57748,7 @@
     "source": "Open English WordNet 2025 synset 13535851-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "13535851-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.process",
     "source_anchor": "metamorphism",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57771,7 +57771,7 @@
     "source": "Open English WordNet 2025 synset 13583883-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "13583883-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.process",
     "source_anchor": "subduction",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57794,7 +57794,7 @@
     "source": "Open English WordNet 2025 synset 14026917-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "14026917-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.state",
     "source_anchor": "isostasy",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57817,7 +57817,7 @@
     "source": "Open English WordNet 2025 synset 13549020-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "13549020-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.process",
     "source_anchor": "orogeny",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57840,7 +57840,7 @@
     "source": "Open English WordNet 2025 synset 01001031-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "01001031-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.act",
     "source_anchor": "bathymetry",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57863,7 +57863,7 @@
     "source": "Open English WordNet 2025 synset 06130103-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "06130103-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.cognition",
     "source_anchor": "seismology",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57886,7 +57886,7 @@
     "source": "Open English WordNet 2025 synset 06127843-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "06127843-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.cognition",
     "source_anchor": "stratigraphy",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57909,7 +57909,7 @@
     "source": "Open English WordNet 2025 synset 06083438-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "06083438-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.cognition",
     "source_anchor": "paleontology",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -57932,7 +57932,7 @@
     "source": "Open English WordNet 2025 synset 06099892-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "06099892-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.cognition",
     "source_anchor": "geochemistry",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -63199,7 +63199,7 @@
     "source": "Open English WordNet 2025 synset 14606400-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "14606400-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.substance",
     "source_anchor": "dark matter",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -63291,7 +63291,7 @@
     "source": "Open English WordNet 2025 synset 11533790-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "11533790-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.phenomenon",
     "source_anchor": "redshift",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -63314,7 +63314,7 @@
     "source": "Open English WordNet 2025 synset 90019371-n; CC BY 4.0; meaning draft requires human review",
     "source_status": "pilot_translation_draft",
     "source_synset_id": "90019371-n",
-    "source_lexfile": "",
+    "source_lexfile": "noun.object",
     "source_anchor": "exoplanet",
     "translation_method": "Pilot Indonesian gloss; editorial review required"
   },
@@ -63763,8 +63763,8 @@
     "category_id": "science",
     "category_en": "Science",
     "category_idn": "Sains",
-    "category_tags": "[\"Astronomi dan ilmu planet\"]",
-    "subtopic": "Astronomi dan ilmu planet",
+    "category_tags": "[\"Ekologi dan lingkungan\"]",
+    "subtopic": "Ekologi dan lingkungan",
     "definition_en": "an effect of climate on biological processes (as the effect on joint pains etc.)",
     "usage_en": "",
     "example_en": "",
@@ -63832,8 +63832,8 @@
     "category_id": "science",
     "category_en": "Science",
     "category_idn": "Sains",
-    "category_tags": "[\"Astronomi dan ilmu planet\"]",
-    "subtopic": "Astronomi dan ilmu planet",
+    "category_tags": "[\"Biologi dan biomedis\"]",
+    "subtopic": "Biologi dan biomedis",
     "definition_en": "the craniometric point at the lowest point on the lower edge of the orbit",
     "usage_en": "",
     "example_en": "",
@@ -65465,8 +65465,8 @@
     "category_id": "science",
     "category_en": "Science",
     "category_idn": "Sains",
-    "category_tags": "[\"Astronomi dan ilmu planet\"]",
-    "subtopic": "Astronomi dan ilmu planet",
+    "category_tags": "[\"Biologi dan biomedis\"]",
+    "subtopic": "Biologi dan biomedis",
     "definition_en": "the craniometric point at the lowest point on the lower edge of the orbit",
     "usage_en": "",
     "example_en": "",
@@ -66863,7 +66863,7 @@
   {
     "id": "SCI-2908",
     "word": "variance",
-    "meaning_id": "perbedaan",
+    "meaning_id": "varians; ukuran sebaran nilai dari rerata",
     "part_of_speech": "noun",
     "category_id": "science",
     "category_en": "Science",
@@ -66881,7 +66881,7 @@
     "source_synset_id": "06034344-n",
     "source_lexfile": "noun.cognition",
     "source_anchor": "variance",
-    "translation_method": "Google Translate (en→id); machine draft, human review required"
+    "translation_method": "Editorial terminology correction; review required"
   },
   {
     "id": "SCI-2909",
