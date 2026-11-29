@@ -1,4 +1,4 @@
-# VocabNesia V4.3 — Learn. Play. Remember.
+# VocabNesia V4.4 — Learn. Play. Remember.
 
 Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 3.064 entri bawaan, tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan data leksikal bersumber. Aplikasi tersedia di https://vocabnesia.github.io/.
 
@@ -37,6 +37,7 @@ Category Manager mendukung kategori kosong yang tersimpan, tambah/rename, piliha
 Daily Challenge menyajikan lima soal pilihan ganda dari kosakata yang tersedia, memprioritaskan kata yang jatuh tempo, menghindari soal tujuh hari terakhir bila pilihan cukup, dan menyimpan tantangan serta jawaban agar sesi dapat dilanjutkan. Penyelesaian memberi bonus 25 XP satu kali per hari. Lihat docs/DAILY_CHALLENGE.md.
 
 Crossword Puzzle membuat satu kisi dari satu kata mendatar dan hingga lima kata menurun yang benar-benar berpotongan. Petunjuk menampilkan arti Indonesia; jawaban memperbarui progres dan SRS biasa. Kisi hanya memakai kata satu kata berhuruf Latin yang dapat disilangkan dan terdiri atas minimal empat entri. Lihat docs/CROSSWORD_PUZZLE.md.
+Semua 3.064 entri seed menampilkan label CEFR A1–C2 dan bisa difilter di kamus. Level yang cocok dengan CEFR-J/Octanove ditandai sebagai rujukan; entri lainnya ditandai sebagai perkiraan dan tidak diklaim sebagai penilaian resmi. ID, arti, kategori, dan progres kosakata tidak berubah. Metode, atribusi, sumber, serta keterbatasan: `docs/CEFR_CLASSIFICATION.md`.
 Menu Permainan menyediakan pilihan jumlah kata per sesi: 5, 10, 20, lalu kelipatan 10 sampai 2.560. Pilihan terakhir disimpan di browser; jika kumpulan lebih kecil, sesi hanya mengambil kata yang tersedia. Crossword Puzzle tetap memakai ukuran kisi sendiri.
 Sebelum memulai permainan, pengguna dapat memilih tanpa batas waktu, stopwatch, atau timer hitung mundur berdurasi 1–60 menit. Timer mengakhiri sesi saat waktunya habis; progres jawaban yang sudah dinilai tetap disimpan. Lihat `docs/GAME_TIMERS.md`.
 
@@ -49,6 +50,7 @@ Dashboard statistik menampilkan kosakata dikuasai/dipelajari, streak, waktu akti
 - Crossword Puzzle: `docs/CROSSWORD_PUZZLE.md`
 - Jumlah kata per sesi: `docs/SESSION_SIZING.md`
 - Timer dan stopwatch permainan: `docs/GAME_TIMERS.md`
+- Klasifikasi CEFR: `docs/CEFR_CLASSIFICATION.md`
 - Dashboard statistik: `docs/STATISTICS_DASHBOARD.md`
 - Akun & sinkronisasi cloud: `docs/CLOUD_SYNC.md` dan `supabase/schema.sql`
 - Kebijakan kategori dan migrasi: `docs/CATEGORY_MANAGER.md`

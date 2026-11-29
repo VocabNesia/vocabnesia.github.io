@@ -38,6 +38,7 @@ BASE_COLUMNS = [
 NEW_COLUMNS = [
     'ipa_us', 'ipa_us_variants', 'ipa_uk', 'synonyms_wn', 'antonyms_wn',
     'word_family', 'collocations', 'lexical_provenance', 'lexical_status',
+    'cefr', 'cefr_method',
 ]
 POS_TO_WN = {
     'noun': ('n',), 'verb': ('v',), 'phrasal verb': ('v',),
@@ -410,6 +411,7 @@ def update_sqlite(words: list[dict]) -> None:
             'antonyms_wn': "TEXT NOT NULL DEFAULT '[]'", 'word_family': "TEXT NOT NULL DEFAULT '[]'",
             'collocations': "TEXT NOT NULL DEFAULT '[]'", 'lexical_provenance': "TEXT NOT NULL DEFAULT '{}'",
             'lexical_status': "TEXT NOT NULL DEFAULT '{}'",
+            'cefr': "TEXT NOT NULL DEFAULT ''", 'cefr_method': "TEXT NOT NULL DEFAULT ''",
         }
         for column, definition in definitions.items():
             if column not in columns:
@@ -417,8 +419,8 @@ def update_sqlite(words: list[dict]) -> None:
         for word in words:
             db.execute(
                 'UPDATE vocabulary SET category_id=?, category_tags=?, category_legacy=?, ipa_us=?, ipa_us_variants=?, ipa_uk=?, synonyms_wn=?, '
-                'antonyms_wn=?, word_family=?, collocations=?, lexical_provenance=?, lexical_status=? WHERE id=?',
-                (word['category_id'], json_cell(word['category_tags']), json_cell(word['category_legacy'])) + tuple(json_cell(word[key]) for key in NEW_COLUMNS) + (word['id'],),
+                'antonyms_wn=?, word_family=?, collocations=?, lexical_provenance=?, lexical_status=?, cefr=?, cefr_method=? WHERE id=?',
+                (word['category_id'], json_cell(word['category_tags']), json_cell(word['category_legacy'])) + tuple(json_cell(word.get(key, '')) for key in NEW_COLUMNS) + (word['id'],),
             )
         integrity = db.execute('PRAGMA integrity_check').fetchone()[0]
         if integrity != 'ok':
@@ -456,7 +458,7 @@ def main() -> None:
     original_ids = [word['id'] for word in original]
     if len(set(original_ids)) != 3064 or len({norm(word['word']) for word in original}) != 3064:
         raise ValueError('Input master has duplicate IDs or normalized headwords.')
-    protected = {word['id']: {key: word.get(key) for key in BASE_COLUMNS} for word in original}
+    protected = {word['id']: {key: word.get(key) for key in BASE_COLUMNS + ['cefr', 'cefr_method']} for word in original}
     before_sha = sha256(VOCAB_JSON)
     cmu = load_cmudict()
     wordnet = OpenEnglishWordNet(OEWN_FILE)
@@ -469,7 +471,7 @@ def main() -> None:
     if [word['id'] for word in enriched] != original_ids:
         raise AssertionError('Stable ID order changed.')
     for word in enriched:
-        if {key: word.get(key) for key in BASE_COLUMNS} != protected[word['id']]:
+        if {key: word.get(key) for key in BASE_COLUMNS + ['cefr', 'cefr_method']} != protected[word['id']]:
             raise AssertionError(f'Protected V3.4 fields changed for {word["id"]}.')
     if len(enriched) != 3064:
         raise AssertionError('Entry count changed.')

@@ -41,6 +41,12 @@ material.
 - VocabNesia records the partner patterns as automatically tagged corpus
   statistics; they have not all received editorial review.
 
+## CEFR vocabulary profiles
+
+- **CEFR-J Wordlist v1.5.** Source snapshot: `sources/cefr/cefrj-vocabulary-profile-1.5.csv`, distributed through [Open Language Profiles](https://github.com/openlanguageprofiles/olp-en-cefrj). Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retain this attribution and the [CEFR-J usage terms](https://www.cefr-j.org/download.html), which permit research and commercial use with proper acknowledgment. VocabNesia normalizes spelling and part-of-speech labels and records matched levels in `data/cefr-classification.csv`.
+- **Octanove Vocabulary Profile C1/C2 v1.0.** Source snapshot: `sources/cefr/octanove-vocabulary-profile-c1c2-1.0.csv`, redistributed through [Open Language Profiles](https://github.com/openlanguageprofiles/olp-en-cefrj). Licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Attribute Octanove Vocabulary Profile and Open Language Profiles; adaptations of this profile remain under CC BY-SA 4.0.
+- CEFR source matches and VocabNesia estimates are marked per record as `source:` or `estimate:`. The classification manifest is a derived selection/adaptation; see `docs/CEFR_CLASSIFICATION.md`. These notices do not imply that the other app files are relicensed.
+
 ## Existing vocabulary records and other dependencies
 
 The repository also contains legacy vocabulary, definitions, translations,

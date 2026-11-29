@@ -1,0 +1,44 @@
+# Klasifikasi CEFR VocabNesia
+
+## Cakupan
+
+Semua **3.064 ID seed bawaan** memiliki satu label A1–C2. Nama yang tampil: A1 Beginner, A2 Elementary, B1 Intermediate, B2 Upper Intermediate, C1 Advanced, dan C2 Proficient. Label muncul pada kartu kosakata dan kamus menyediakan filter CEFR. Data per baris dapat diaudit di `data/cefr-classification.csv`; kolom `cefr_method` membedakan rujukan sumber dan perkiraan.
+
+| Level | Nama | Entri |
+|---|---|---:|
+| A1 | Beginner | 13 |
+| A2 | Elementary | 90 |
+| B1 | Intermediate | 478 |
+| B2 | Upper Intermediate | 1.523 |
+| C1 | Advanced | 823 |
+| C2 | Proficient | 137 |
+| **Total** |  | **3.064** |
+
+Kumpulan awal VocabNesia berfokus pada kosakata akademik/IELTS, sehingga distribusinya berat di B2 dan C1. Angka tersebut menjelaskan klasifikasi kumpulan ini; angka itu bukan target proporsi CEFR untuk kamus umum.
+
+## Rujukan dan lisensi
+
+- **CEFR-J Wordlist v1.5**, profil yang didistribusikan melalui [Open Language Profiles](https://github.com/openlanguageprofiles/olp-en-cefrj). Dikompilasi oleh Yukio Tono, Tokyo University of Foreign Studies. CEFR-J mengizinkan penggunaan riset dan komersial dengan atribusi yang tepat; pertahankan atribusi dan persyaratan pada [halaman resmi CEFR-J](https://www.cefr-j.org/download.html). Snapshot yang dipakai tersimpan di `sources/cefr/cefrj-vocabulary-profile-1.5.csv`.
+- **Octanove Vocabulary Profile C1/C2 v1.0**, didistribusikan melalui [Open Language Profiles](https://github.com/openlanguageprofiles/olp-en-cefrj), berlisensi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Beri atribusi kepada Octanove Vocabulary Profile dan Open Language Profiles. Adaptasi data daftar ini harus tetap menggunakan CC BY-SA 4.0. Snapshot tersimpan di `sources/cefr/octanove-vocabulary-profile-c1c2-1.0.csv`.
+- Label rujukan bukan kutipan dari Cambridge English Vocabulary Profile. Kami tidak memakai EVP karena ketentuan penggunaan komersialnya berbeda.
+
+## Cara mencocokkan dan memperkirakan
+
+Klasifikasi otomatis mencocokkan lema dan part of speech setelah normalisasi huruf, spasi, tanda hubung, dan alias kelas kata. Ejaan alternatif pada rekaman, seperti variasi Inggris/Amerika, dicoba bila lema utama tidak cocok. Jika lema hanya ditemukan dengan kelas kata berbeda, data tetap mendapat level rujukan tetapi metode mencatat bahwa POS berbeda. Karena daftar sumber tidak selalu memisahkan makna, levelnya adalah perkiraan tingkat lema/POS dan bukan penilaian untuk setiap arti Indonesia.
+
+Sebanyak **1.577 entri** mengikuti label rujukan: **1.212** dari CEFR-J dan **365** dari Octanove. **1.487 entri** sisanya diberi level indikatif. Perkiraan memakai tetangga frekuensi korpus OANC/Lingevo jika frekuensi tersedia; baris lain memakai komponen frasa, bentuk kata, panjang, dan konteks kosakata akademik/IELTS. Perkiraan dibatasi sampai C1; C2 hanya diberikan saat labelnya berasal dari daftar Octanove. Metode per baris tercatat sebagai `source:` atau `estimate:`.
+
+Semua perkiraan perlu ditinjau oleh editor atau pengajar sebelum dipakai sebagai penempatan kelas atau klaim kemampuan. Ambang CEFR bisa berbeda antardaftar, konteks, makna, dan silabus. Peringkat frekuensi tidak dengan sendirinya membuktikan suatu level CEFR.
+
+## Pembaruan data dan migrasi
+
+`data/vocabulary.json`, CSV, SQLite, manifest, dan seed tertanam di `index.html` memuat klasifikasi yang sama. Master JSON/CSV/SQLite serta script lengkap ada dalam paket proyek; situs memakai seed tertanam. `tools/classify_cefr.py` membangun kembali kolom tersebut secara deterministik dari snapshot sumber dan OANC. Script hanya menambah atau memperbarui `cefr` serta `cefr_method`; ID, kata, kelas kata, arti, kategori/topik lama, sumber, contoh, pengayaan, dan urutan seed dipertahankan.
+
+Aplikasi menaikkan `MASTER_VERSION` ke 5. Pada database lokal yang lebih lama, migrasi menambahkan label seed hanya jika ID, lema, dan kelas kata cocok serta record tersebut belum memiliki properti `cefr`. Level CEFR yang pernah dikosongkan atau diisi sendiri dipertahankan; kata yang sudah dihapus tidak dibuat kembali. Record pribadi tidak otomatis diklasifikasikan. Perubahan manual dari form, import, atau bulk update ditandai sebagai manual agar kartu tidak menyebutnya sebagai level rujukan.
+
+## Sumber dan integritas snapshot
+
+- CEFR-J v1.5 CSV SHA-256: `471989d1c9dafa90a9fc5a17abf2bfe42c9b20ea29647115f99d643b7c659294`.
+- Octanove C1/C2 v1.0 CSV SHA-256: `d01b9531a6e0754a00645c9cb36e444a7b0b36ede57b213b0588b9101df430ea`.
+- OANC/Lingevo word-partner data: `sources/lingevo/oanc_collocations.json`; terms and attribution are recorded in `sources/README.md` and `THIRD_PARTY_NOTICES.md`.
+
