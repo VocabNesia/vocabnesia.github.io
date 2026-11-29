@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V4.4 | 29 November 2026
+## Blueprint pengembangan | V4.5 | 29 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -81,4 +81,7 @@ Menu Permainan lets the user run a session without a time limit, use a stopwatch
 
 ## V4.4 — CEFR classification
 All 3,064 built-in vocabulary records carry an A1–C2 label, an English level name, and a per-record method marker. Source matches use CEFR-J 1.5 and the Octanove C1/C2 profile; unmatched rows receive an indicative estimate from OANC frequency neighbours or lexical-complexity rules. The dictionary displays the label and method type and supports filtering by CEFR level. User records are not classified automatically. `MASTER_VERSION` migration adds labels only to matching seed IDs that have no existing `cefr` field; it does not restore deleted words or alter progress, favorites, history, source, enrichment, or personal CEFR choices. See `docs/CEFR_CLASSIFICATION.md`.
+
+## V4.5 — Game category and CEFR filters
+The game setup now combines the selected vocabulary collection with an optional category and CEFR level. Category choices include uncategorized words; level choices show A1–C2 and the current match count. The matching vocabulary total is visible before a game starts. Flashcard, multiple-choice, typing, matching, scramble, and Crossword use the combined selection; each game still applies its own eligibility and minimum-word rules. The category/CEFR preferences are stored locally. Daily Challenge and direct hard-word practice from statistics keep their existing fixed selection rules. See `docs/GAME_FILTERS.md`.
 
