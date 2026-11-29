@@ -64,7 +64,7 @@ OEWN memberi sumber leksikal berlisensi terbuka, tetapi tidak dengan sendirinya 
 - Semua 3.000 baris memiliki padanan Indonesia, kelas kata, kategori utama `Science`/`Sains`, subtopik, definisi Inggris, metode CEFR, status dan jejak sumber. Status ini belum sama dengan persetujuan editorial untuk aplikasi.
 - Arti Indonesia: 58 baris memakai padanan dari batch pilot dan masih draf; 2.935 baris memakai saran Google Translate; 7 baris mendapat koreksi istilah/arti manual. Semua tetap perlu tinjauan manusia. Rumus terjemahan sudah dibekukan sebagai nilai, bukan formula.
 - Definisi Inggris: 2.981 berasal dari gloss OEWN yang diberi atribusi per baris; 19 definisi untuk istilah pilot tak berpasangan dengan synset OEWN ditulis sebagai draf editorial. Seluruh 3.000 contoh kalimat dan kolom usage masih kosong.
-- POS: noun 2.736; adjective 220; verb 36; noun phrase 8. CEFR: A1 4; A2 18; B1 36; B2 22; C1 721; C2 2.279. Semua 3.000 level saat ini merupakan estimasi editorial, bukan level resmi dan tidak menyalin level dari daftar eksternal.
+- POS: noun 2.736; adjective 220; verb 36; noun phrase 8. CEFR: C1 721; C2 2.279; estimator pada build ini tidak memberi entri Science level A1–B2. Semua 3.000 level merupakan estimasi editorial, bukan level resmi dan tidak menyalin level dari daftar eksternal.
 
 ### Distribusi subtopik aktual
 
