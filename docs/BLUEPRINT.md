@@ -1,5 +1,5 @@
 # VocabNesia — Learn. Play. Remember.
-## Blueprint pengembangan | V4.2 | 29 November 2026
+## Blueprint pengembangan | V4.3 | 29 November 2026
 
 ### 1. Visi dan posisi produk
 Kamus pembelajaran Inggris–Indonesia yang mengubah kata temuan sehari-hari menjadi sesi retrieval practice. Target: pelajar, mahasiswa, profesional dan pengguna umum Indonesia; bahasa Inggris sehari-hari, akademik dan bisnis. Platform independen. Ukur keberhasilan dari kebiasaan belajar, retensi kata 7/30 hari dan kualitas data, bukan klaim kenaikan band.
@@ -75,3 +75,7 @@ Category Manager now supports CSV, JSON, and Excel export scoped to the selected
 
 ## V4.2 — Session word count
 Menu Permainan kini menawarkan sesi 5, 10, atau 20 kata, lalu kelipatan 10 dari 30 sampai 2.560. Pilihan disimpan lokal di browser dan divalidasi terhadap daftar opsi yang didukung. Sesi memakai jumlah kata yang benar-benar tersedia bila kumpulan lebih kecil; Crossword Puzzle tetap menggunakan kisi khusus hingga enam kata, dan Daily Challenge tetap lima soal. Perubahan hanya menentukan batas jumlah kata sesi permainan biasa dan tidak mengubah isi kamus atau progres yang tersimpan.
+
+## V4.3 — Timer and stopwatch for game sessions
+Menu Permainan lets the user run a session without a time limit, use a stopwatch, or choose a 1–60 minute countdown timer before starting. The selection and timer duration are stored as browser-local preferences. The timer applies to games started from this menu, including Crossword Puzzle, and quick practice started from the statistics dashboard. Home-page game shortcuts first open the menu so settings can be reviewed. Daily Challenge remains five questions and does not use this setting. When time expires, the session ends, unanswered items are left ungraded, and already-recorded answers/progress remain intact. The summary reports elapsed time and scores against the items attempted during a timed session. See `docs/GAME_TIMERS.md`.
+
