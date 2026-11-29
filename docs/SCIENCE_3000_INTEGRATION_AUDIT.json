@@ -52,10 +52,16 @@
     "lexfile_matches": 2981,
     "lexfile_mismatches": 0,
     "definition_text_exact_matches": 2979,
-    "minor_case_or_punctuation_differences": 2
+    "minor_case_or_punctuation_differences": 1,
+    "minor_editorial_rephrases": 1
   },
   "editorial_status": "Draft; English-sense selection, most Indonesian translations, CEFR estimates, and subtopic suitability still require human review.",
   "known_review_examples": [
+    {
+      "id": "SCI-0009",
+      "word": "photometer",
+      "issue": "source gloss differs only in initial capitalization and final punctuation"
+    },
     {
       "id": "SCI-0075",
       "word": "market analysis",
@@ -80,6 +86,11 @@
       "id": "SCI-0140",
       "word": "microscopical",
       "issue": "Indonesian translation needs correction against the adjective sense"
+    },
+    {
+      "id": "SCI-2620",
+      "word": "abrasion",
+      "issue": "English definition is a light editorial paraphrase of the OEWN gloss"
     },
     {
       "id": "SCI-2900",
