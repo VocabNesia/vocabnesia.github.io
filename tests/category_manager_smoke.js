@@ -34,7 +34,7 @@ const funcs = [
 ];
 const context = vm.createContext({ seed, structuredClone, console });
 vm.runInContext(`
-const MASTER_VERSION=6, BI_MAX=10000, BI_BYTES=20*1024*1024;
+const MASTER_VERSION=7, BI_MAX=10000, BI_BYTES=20*1024*1024;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const day=()=>'2026-11-28';

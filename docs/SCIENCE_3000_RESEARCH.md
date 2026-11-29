@@ -62,7 +62,7 @@ OEWN memberi sumber leksikal berlisensi terbuka, tetapi tidak dengan sendirinya 
 
 - Target tercapai pada tingkat **bank kandidat: 3.000 lema baru** dengan ID `SCI-0001`–`SCI-3000`. Normalisasi NFKC/huruf kecil/frasa menghasilkan 3.000 istilah unik; pemeriksaan terhadap 3.064 istilah seed IELTS lokal menemukan 0 benturan. Seed lama tidak diubah.
 - Semua 3.000 baris memiliki padanan Indonesia, kelas kata, kategori utama `Science`/`Sains`, subtopik, definisi Inggris, metode CEFR, status dan jejak sumber. Status ini belum sama dengan persetujuan editorial untuk aplikasi.
-- Arti Indonesia: 58 baris memakai padanan dari batch pilot dan masih draf; 2.935 baris memakai saran Google Translate; 7 baris mendapat koreksi istilah/arti manual. Semua tetap perlu tinjauan manusia. Rumus terjemahan sudah dibekukan sebagai nilai, bukan formula.
+- Arti Indonesia pada dataset V4.6.1: 58 baris memakai padanan dari batch pilot; 2.934 baris memakai saran Google Translate; 8 baris memakai istilah/koreksi editorial. Semua tetap perlu tinjauan manusia. Rumus terjemahan sudah dibekukan sebagai nilai, bukan formula.
 - Definisi Inggris: 2.981 berasal dari gloss OEWN yang diberi atribusi per baris; 19 definisi untuk istilah pilot tak berpasangan dengan synset OEWN ditulis sebagai draf editorial. Seluruh 3.000 contoh kalimat dan kolom usage masih kosong.
 - POS: noun 2.736; adjective 220; verb 36; noun phrase 8. CEFR: C1 721; C2 2.279; estimator pada build ini tidak memberi entri Science level A1–B2. Semua 3.000 level merupakan estimasi editorial, bukan level resmi dan tidak menyalin level dari daftar eksternal.
 
@@ -99,6 +99,26 @@ Dataset disimpan di folder Google Drive proyek:
 - Backup Excel: https://drive.google.com/file/d/12UzYdgsoXyGoZ5v95IyDrKATBPVfB-j7/view
 
 Integrasi V4.6 memakai branch dari `main` V4.5. Seed 6 menambahkan SCI-* secara satu kali, menjaga seed lama/progres dan tidak mengembalikan kata yang dihapus; kategori Science terdaftar terpisah. Rincian integrasi aktual, pemeriksaan, dan deploy dicatat di `docs/SCIENCE_3000_INTEGRATION_AUDIT.json` serta `docs/QA.md`. Sebelum menganggap bank siap publikasi/editorial atau monetisasi, tetap tinjau lema/sense/terjemahan, lengkapi contoh/usage, validasi perkiraan CEFR dan provenance sumber.
+
+## Audit tindak lanjut V4.6.1 — 30 November 2026
+
+### Target dan pemeriksaan sumber
+
+- Target jumlah telah tercapai: **3.000 entri Science** dengan ID `SCI-0001`–`SCI-3000`, unik setelah normalisasi, dan tanpa benturan dengan 3.064 seed IELTS. Total seed aplikasi tetap 6.064.
+- Seluruh 2.981 baris yang merujuk Open English WordNet dicocokkan kembali dengan paket JSON resmi OEWN 2025. Semua ID synset ditemukan, lema tercantum sebagai anggota synset yang benar, dan lexfile cocok. 2.979 gloss sama persis; dua sisanya hanya berbeda kapitalisasi/tanda baca. [Rilis resmi OEWN 2025](https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition) menyediakan snapshot dan riwayat lisensinya.
+- Delapan tag subtopik yang jelas keliru diperbaiki tanpa mengganti kata atau ID: `biomedicine`, `biometrics`, dan `biometry` dipindah ke Biologi dan biomedis; `conservation of matter` dan `conservation of parity` ke Fisika; `meteortropism` ke Ekologi dan lingkungan; `orbitale` dan `orbital point` ke Biologi dan biomedis karena definisi sumbernya menyebut titik anatomi rongga mata. Arti `variance` juga dibetulkan menjadi “varians; ukuran sebaran nilai dari rerata”. Sebanyak 39 isian lexfile OEWN yang kosong dilengkapi dari synset resmi setelah diverifikasi.
+
+### Batas mutu yang masih terbuka
+
+Hitungan 3.000 adalah capaian bank draf, bukan persetujuan editorial atas semua isi. Audit menemukan contoh yang masih perlu ditinjau: `market analysis`, `ratio analysis`, dan `technical analysis` memakai sense bisnis/keuangan; `paleocontact hypothesis` ditandai sumber sebagai pseudo-sains; `microscopical` memiliki padanan Indonesia yang tidak sesuai dengan sense adjektiva; dan `asteroid` memakai sense adjektiva “berbentuk bintang”, bukan sense astronomi sebagai nomina. Ini menunjukkan pencocokan synset dan lema yang benar belum menjamin setiap sense cocok untuk koleksi Science.
+
+Sebaran tag setelah koreksi tetap tidak merata: metode/laboratorium 148, fisika 852, kimia/material 591, biologi/biomedis 921, ekologi/lingkungan 27, bumi/laut/iklim 238, astronomi/planet 154, dan data/statistik 69. Sebagian besar arti Indonesia tetap merupakan draf terjemahan otomatis, semua CEFR adalah estimasi, dan contoh kalimat serta usage belum ditulis. Karena itu daftar masih berstatus **draf untuk review**, termasuk untuk penggunaan komersial.
+
+### Migrasi koreksi yang aman
+
+Versi aplikasi 4.6.1 menaikkan `seedVersion` ke 7. Pengguna V4.6 menerima koreksi kategori hanya jika tag tersimpan masih persis sama dengan nilai seed lama; padanan `variance` hanya berubah jika arti tersimpan masih persis nilai terjemahan lama; lexfile OEWN hanya diisi jika kolom lokal kosong. Nilai yang berbeda dipertahankan sebagai perubahan pengguna. Migrasi tidak mengganti ID/lema dan tidak mengubah favorit, progres review, XP, histori, atau data pribadi. Karena semua kata Science tetap memiliki `introduced_version: 6`, pengguna yang telah mencapai seedVersion 6 tidak mendapat kembali entri Science yang sebelumnya mereka hapus.
+
+Ekspor CSV, JSON, XLSX, seed aplikasi, dan audit telah dibangun kembali dari korpus 3.000 yang sama. Rincian audit sumber dan daftar contoh review ada di `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`.
 
 ## Daftar sumber
 

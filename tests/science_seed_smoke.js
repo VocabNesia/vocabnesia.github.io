@@ -18,6 +18,7 @@ assert.deepEqual(science.map(w => w.id), Array.from({length: 3000}, (_, i) => `S
 assert(science.every(w => w.category_id === 'science' && w.category_en === 'Science'));
 assert(science.every(w => w.meaning_id && w.definition_en && w.source));
 assert.equal(science.filter(w => w.source_synset_id).length, 2981);
+assert.equal(science.filter(w => w.source_synset_id && w.source_lexfile).length, 2981, 'all OEWN-backed records include verified lexfile metadata');
 assert.equal(science.filter(w => w.lexical_provenance?.definition_en?.dataset === 'VocabNesia editorial draft').length, 19);
 assert(science.every(w => w.cefr && w.cefr_method.startsWith('estimate:')));
 assert(science.every(w => /review required/i.test(w.translation_method)));
@@ -26,7 +27,7 @@ assert.equal(science.filter(w => w.example_en).length, 0);
 assert.equal(science.filter(w => w.usage_en).length, 0);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app header does not use IELTS branding');
 assert(html.includes('Arti perlu ditinjau'), 'draft translation status is visible on dictionary cards');
-assert(html.includes('VOCABNESIA 4.6') && html.includes('VocabNesia 4.6 ·'), 'sidebar and footer version labels match');
+assert(html.includes('VOCABNESIA 4.6.1') && html.includes('VocabNesia 4.6.1 ·'), 'sidebar and footer version labels match');
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
@@ -39,7 +40,7 @@ const categoryFunctions = extract('function categoryEnsure', 'function mergeSeed
 const syncFunction = extract('function syncMaster(d)', 'function categoryEnsure');
 const context = vm.createContext({ seed, structuredClone, console });
 vm.runInContext(`
-const MASTER_VERSION=6;
+const MASTER_VERSION=7;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const fmt=n=>Number(n).toLocaleString('id-ID');
@@ -63,7 +64,7 @@ const state = {
 const preserved = JSON.stringify({favorite:personal.favorite, added:personal.added, review:state.reviews['U-private'], activity:state.activity, xp:state.xp_marker, goal:state.goal});
 api.syncMaster(state);
 api.categoryMigrate(state);
-assert.equal(state.seedVersion, 6);
+assert.equal(state.seedVersion, 7);
 assert.equal(state.words.length, 6064, 'adds 3,000 Science records without restoring a deleted IELTS record');
 assert.equal(state.words.some(w => w.id === deletedLegacyId), false);
 assert.equal(state.words.filter(w => w.category_id === 'ielts').length, 3063);
@@ -71,7 +72,7 @@ assert.equal(state.words.filter(w => w.category_id === 'science').length, 3000);
 assert.equal(state.categories.find(c => c.id === 'science')?.name, 'Sains');
 assert.equal(JSON.stringify({favorite:personal.favorite, added:personal.added, review:state.reviews['U-private'], activity:state.activity, xp:state.xp_marker, goal:state.goal}), preserved);
 
-// Once version 6 is committed, later reloads never restore a removed Science word.
+// Once version 7 is committed, later reloads never restore a removed Science word.
 const removedScienceId = science[0].id;
 state.words = state.words.filter(w => w.id !== removedScienceId);
 api.syncMaster(state);
@@ -79,11 +80,40 @@ api.categoryMigrate(state);
 assert.equal(state.words.some(w => w.id === removedScienceId), false);
 assert.equal(state.words.length, 6063);
 
+// A V4.6 user gets only guarded V7 corrections. User-edited tags and all
+// learning state survive, and a previously deleted Science ID stays deleted.
+const v6Words = seed.filter(w => w.id !== 'SCI-0001').map(w => ({...w, category_tags:[...(w.category_tags||[])], favorite:false, added:''}));
+const v6Biomedicine = v6Words.find(w => w.id === 'SCI-2479');
+v6Biomedicine.category_tags = ['Ekologi dan lingkungan'];
+v6Biomedicine.favorite = true;
+const v6Biometrics = v6Words.find(w => w.id === 'SCI-2480');
+v6Biometrics.category_tags = ['Catatan pengguna'];
+const v6Parity = v6Words.find(w => w.id === 'SCI-2491');
+v6Parity.category_tags = ['Ekologi dan lingkungan'];
+const v6Variance = v6Words.find(w => w.id === 'SCI-2908');
+v6Variance.meaning_id = 'perbedaan';
+v6Variance.translation_method = 'Google Translate (en→id); machine draft, human review required';
+v6Variance.lexical_status.translation_id = v6Variance.translation_method;
+const v6Randomization = v6Words.find(w => w.id === 'SCI-0004');
+v6Randomization.source_lexfile = '';
+const v6State = {seedVersion:6, words:v6Words, reviews:{'SCI-2479':{attempts:4,correct:3,streak:2}}, activity:{'2026-11-29':{attempts:4,correct:3,ids:['SCI-2479']}}, xp_marker:33};
+const v6Learning = JSON.stringify({favorite:v6Biomedicine.favorite,review:v6State.reviews,activity:v6State.activity,xp:v6State.xp_marker});
+api.syncMaster(v6State);
+assert.equal(v6State.seedVersion, 7);
+assert.equal(v6State.words.some(w => w.id === 'SCI-0001'), false, 'v7 does not restore a deleted Science record');
+assert.equal(JSON.stringify(v6Biomedicine.category_tags), JSON.stringify(['Biologi dan biomedis']));
+assert.equal(JSON.stringify(v6Biometrics.category_tags), JSON.stringify(['Catatan pengguna']), 'a customized thematic tag is not overwritten');
+assert.equal(JSON.stringify(v6Parity.category_tags), JSON.stringify(['Fisika']));
+assert.equal(v6Variance.meaning_id, 'varians; ukuran sebaran nilai dari rerata');
+assert.equal(v6Variance.translation_method, 'Editorial terminology correction; review required');
+assert.equal(v6Randomization.source_lexfile, 'noun.act', 'a blank source lexfile is backfilled from the verified master');
+assert.equal(JSON.stringify({favorite:v6Biomedicine.favorite,review:v6State.reviews,activity:v6State.activity,xp:v6State.xp_marker}), v6Learning, 'favorite, review, activity, and XP remain intact');
+
 // A fresh install registers Science separately while all old seed rows become IELTS.
-const fresh = {version:1, seedVersion:6, categoryVersion:0, categories:[], defaultCategory:'personal', words:seed.map(w => ({...w, favorite:false, added:''})), reviews:{}, activity:{}, goal:10};
+const fresh = {version:1, seedVersion:7, categoryVersion:0, categories:[], defaultCategory:'personal', words:seed.map(w => ({...w, favorite:false, added:''})), reviews:{}, activity:{}, goal:10};
 api.categoryMigrate(fresh);
 assert.equal(fresh.words.filter(w => w.category_id === 'ielts').length, 3064);
 assert.equal(fresh.words.filter(w => w.category_id === 'science').length, 3000);
 assert.equal(fresh.categories.find(c => c.id === 'science')?.name, 'Sains');
 
-console.log('PASS: 6,064 seed rows, 3,000 Science entries, visible draft metadata, additive V4.5 migration, category preservation, deletion safety, and fresh-install grouping');
+console.log('PASS: 6,064 seed rows, 3,000 Science entries, draft metadata, V4.5/V4.6 migrations, guarded Science corrections, user-state preservation, deletion safety, and fresh-install grouping');

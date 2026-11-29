@@ -1,6 +1,6 @@
 {
-  "app_version": "4.6",
-  "master_version": 6,
+  "app_version": "4.6.1",
+  "master_version": 7,
   "base_seed_count": 3064,
   "science_seed_count": 3000,
   "total_seed_count": 6064,
@@ -10,20 +10,21 @@
   ],
   "science_topic_counts": {
     "Metode ilmiah dan laboratorium": 148,
-    "Fisika": 850,
+    "Fisika": 852,
     "Kimia dan material": 591,
-    "Biologi dan biomedis": 916,
-    "Ekologi dan lingkungan": 31,
+    "Biologi dan biomedis": 921,
+    "Ekologi dan lingkungan": 27,
     "Bumi, laut, dan iklim": 238,
-    "Astronomi dan ilmu planet": 157,
+    "Astronomi dan ilmu planet": 154,
     "Pengukuran, data, dan statistik": 69
   },
   "translation_methods": {
     "Pilot Indonesian gloss; editorial review required": 58,
     "Manual technical term; review required": 1,
     "Editorial gloss correction; review required": 5,
-    "Google Translate (en→id); machine draft, human review required": 2935,
-    "Editorial technical term correction; review required": 1
+    "Google Translate (en→id); machine draft, human review required": 2934,
+    "Editorial technical term correction; review required": 1,
+    "Editorial terminology correction; review required": 1
   },
   "cefr_counts": {
     "C1": 721,
@@ -37,6 +38,53 @@
   "examples_written": 0,
   "usage_written": 0,
   "legacy_seed_overlap": 0,
-  "source_csv_sha256": "3763a0ed2b238c39035748bb189b8e52a5f88e28ebc1335f46d97eff872f3884",
-  "migration_policy": "Add SCI-* records once when seedVersion advances to 6; preserve current records and never re-add old missing seed IDs; Science remains in category Science."
+  "source_csv_sha256": "8770af37127099a0d35e9acd1160583403dc667e6a193fa64846ff4ddf9d7032",
+  "migration_policy": "SCI-* records were introduced once at seedVersion 6. V7 applies exact-match category-tag and variance-meaning corrections, fills only blank OEWN lexfiles, preserves changed user fields and learning state, and never re-adds deleted Science IDs.",
+  "safe_v7_corrections": 9,
+  "safe_v7_lexfile_backfills": 39,
+  "source_validation": {
+    "dataset": "Official Open English WordNet 2025 JSON release",
+    "release_url": "https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition",
+    "rows_checked": 2981,
+    "synsets_resolved": 2981,
+    "lemma_membership_matches": 2981,
+    "lexfile_values_checked": 2981,
+    "lexfile_matches": 2981,
+    "lexfile_mismatches": 0,
+    "definition_text_exact_matches": 2979,
+    "minor_case_or_punctuation_differences": 2
+  },
+  "editorial_status": "Draft; English-sense selection, most Indonesian translations, CEFR estimates, and subtopic suitability still require human review.",
+  "known_review_examples": [
+    {
+      "id": "SCI-0075",
+      "word": "market analysis",
+      "issue": "definition is business/market research rather than scientific analysis"
+    },
+    {
+      "id": "SCI-0095",
+      "word": "paleocontact hypothesis",
+      "issue": "source labels the concept pseudo-scientific; verify suitability in a learner Science collection"
+    },
+    {
+      "id": "SCI-0108",
+      "word": "ratio analysis",
+      "issue": "financial-analysis sense"
+    },
+    {
+      "id": "SCI-0128",
+      "word": "technical analysis",
+      "issue": "stock-market sense"
+    },
+    {
+      "id": "SCI-0140",
+      "word": "microscopical",
+      "issue": "Indonesian translation needs correction against the adjective sense"
+    },
+    {
+      "id": "SCI-2900",
+      "word": "asteroid",
+      "issue": "the selected adjective sense means star-shaped, not the astronomy noun"
+    }
+  ]
 }
