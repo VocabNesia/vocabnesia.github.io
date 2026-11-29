@@ -28,7 +28,7 @@ const functions = [
 ];
 const context = vm.createContext({ seed, structuredClone, console });
 vm.runInContext(`
-const MASTER_VERSION=8;
+const MASTER_VERSION=9;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const day=()=> '2026-11-30';
@@ -58,10 +58,11 @@ assert.equal(new Set(seed.map(w=>norm(w.word))).size, 24064);
 for (const [id,category] of [['TEC','technology'],['ENG','engineering'],['MAT','mathematics'],['HUM','humanities'],['ART','arts'],['SOC','social_sciences']]) {
   const rows=subject.filter(w=>w.id.startsWith(id+'-'));
   assert.equal(rows.length,3000,`${category} has 3,000 seed candidates`);
-  assert(rows.every(w=>w.category_id===category&&w.source_status==='subject_candidate_pending'&&!w.meaning_id&&w.definition_en&&w.source_synset_id));
+  assert(rows.every(w=>w.category_id===category&&w.source_status==='subject_candidate_pending'&&!w.meaning_id&&w.definition_en&&w.source_synset_id&&w.cefr&&['A1','A2','B1','B2','C1','C2'].includes(w.cefr)&&w.cefr_method&&w.category_tags?.length&&w.part_of_speech));
 }
 assert(!/IELTS/i.test(html.slice(0,html.indexOf('<script id="seed"'))),'general app branding stays IELTS-free');
 assert(html.includes('Kandidat · perlu ditinjau')&&html.includes('Terjemahan belum tersedia'));
+assert(html.includes('candidateMatchBadge(w)')&&html.includes('CEFR ${esc(w.cefr)}'),'subject category and level details render on dictionary cards');
 assert(html.includes('Open English WordNet 2025 · ')&&html.includes('CC BY 4.0'),'compact seed entries still display OEWN attribution');
 
 const legacySeed=seed.filter(w=>w.id.startsWith('IELTS-')||w.id.startsWith('VN-')||w.id.startsWith('SCI-'));
@@ -77,8 +78,8 @@ const state={version:1,seedVersion:7,categoryVersion:1,categories:[{id:'ielts',n
 const preserved=JSON.stringify({private:personal,favorite:overridden.favorite,category:overridden.category_id,reviews:state.reviews,activity:state.activity,goal:state.goal,xp:state.xp_marker});
 api.syncMaster(state);
 api.categoryMigrate(state);
-assert.equal(state.seedVersion,8);
-assert.equal(state.words.length,24064,'V8 is additive and lets an existing same-spelling personal word win');
+assert.equal(state.seedVersion,9);
+assert.equal(state.words.length,24064,'V9 migration is additive and lets an existing same-spelling personal word win');
 assert.equal(state.words.some(w=>w.id===removed),false,'removed IELTS words are not restored');
 assert.equal(state.words.find(w=>w.id==='U-collision').meaning_id,'arti milik pengguna');
 assert.equal(state.words.filter(w=>prefixes.some(p=>w.id.startsWith(p+'-'))).length,17999,'one seed collision is skipped without replacing the personal entry');
@@ -90,7 +91,22 @@ assert.equal(JSON.stringify({private:state.words.find(w=>w.id==='U-private'),fav
 const retired=state.words.find(w=>w.id==='TEC-0002');
 state.words=state.words.filter(w=>w.id!==retired.id);
 api.syncMaster(state);
-assert(!state.words.some(w=>w.id===retired.id),'a V8 user deletion stays deleted on later reloads');
+assert(!state.words.some(w=>w.id===retired.id),'a V9 user deletion stays deleted on later reloads');
+
+// V8 users receive only missing level metadata. Their explicit CEFR/category and learning state win.
+const migrationBlank={...subject[0],cefr:'',cefr_method:'',category_id:'my-category',favorite:true};
+const migrationManual={...subject[1],cefr:'B2',cefr_method:'manual:my-level',category_id:'my-category',favorite:true};
+const v8={seedVersion:8,words:[migrationBlank,migrationManual],reviews:{[migrationBlank.id]:{attempts:3,correct:2,streak:1}},activity:{'2026-11-29':{attempts:3,correct:2,ids:[migrationBlank.id]}},xp_marker:55};
+api.syncMaster(v8);
+assert.equal(v8.seedVersion,9);
+assert.equal(v8.words.find(w=>w.id===migrationBlank.id).cefr,subject[0].cefr,'missing CEFR is filled for existing V8 records');
+assert.equal(v8.words.find(w=>w.id===migrationManual.id).cefr,'B2','user CEFR is preserved');
+assert.equal(v8.words.find(w=>w.id===migrationManual.id).category_id,'my-category','user category is preserved');
+assert.equal(v8.reviews[migrationBlank.id].attempts,3);
+assert.equal(v8.xp_marker,55);
+const deletedV8={seedVersion:8,words:[],reviews:{},activity:{}};
+api.syncMaster(deletedV8);
+assert(!deletedV8.words.some(w=>w.id===subject[0].id),'a candidate deleted before V9 is not restored');
 
 const blank=state.words.find(w=>w.id==='TEC-0003');
 assert(api.translationPending(blank));
@@ -104,9 +120,9 @@ assert(!api.translationPending(blank),'a supplied Indonesian meaning unlocks lea
 assert(api.gamePool('all','all','all').some(w=>w.id===blank.id));
 assert.equal(api.mastery(state.words).total,state.words.length-17997);
 
-const fresh={version:1,seedVersion:8,categoryVersion:0,categories:[],defaultCategory:'personal',words:seed.map(w=>{const x={...w,added:'',favorite:false};if(!/^subject_candidate_/.test(w.source_status||'')){x.example_en=w.example_en||'';x.example_id=w.example_id||''}return x}),reviews:{},activity:{},goal:10};
+const fresh={version:1,seedVersion:9,categoryVersion:0,categories:[],defaultCategory:'personal',words:seed.map(w=>{const x={...w,added:'',favorite:false};if(!/^subject_candidate_/.test(w.source_status||'')){x.example_en=w.example_en||'';x.example_id=w.example_id||''}return x}),reviews:{},activity:{},goal:10};
 api.categoryMigrate(fresh);
 assert(api.validBackup(fresh),'a full backup with pending candidates remains valid');
 const bytes=Buffer.byteLength(JSON.stringify(fresh));
 assert(bytes<20*1024*1024,`fresh full state fits 20 MiB cloud sync limit (${bytes} bytes)`);
-console.log(`PASS: 24,064 unique seed entries; 18,000 candidates; additive V8 migration; user-state/deletion/collision safety; category registration; practice gating; backup validation; ${bytes} byte default snapshot`);
+console.log(`PASS: 24,064 unique seed entries; 18,000 candidates; additive V9 migration; user-state/deletion/collision safety; category registration; practice gating; backup validation; ${bytes} byte default snapshot`);

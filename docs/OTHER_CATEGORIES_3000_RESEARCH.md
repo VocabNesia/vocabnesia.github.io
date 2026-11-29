@@ -1,7 +1,7 @@
 # Draf kosakata 18.000 untuk Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences
 
 Tanggal pembuatan: 30 November 2026  
-Status: **18.000 kandidat kini dimuat dalam kamus aktif V4.7; belum diterjemahkan atau disetujui editorial.**
+Status: **18.000 kandidat dimuat dalam kamus aktif V4.8 dengan kategori, topik, kelas kata, definisi, sumber, dan CEFR; arti Indonesia serta contoh belum diisi atau disetujui editorial.**
 
 ## Cakupan dan jumlah
 
@@ -38,11 +38,11 @@ Penetapan subtopik dibuat otomatis dari pola lema, definisi, dan kelas lexfile W
 
 Label tersebut adalah jejak metode, **bukan tingkat validasi**. Pengambilan sampai 3.000 membuat 11.202 dari 18.000 entri berada pada jalur `definition_match`; pemeriksaan bidang dan sense individual masih menjadi pekerjaan penting. Beberapa subtopik juga jauh di bawah kuota rencana dan sisanya dialihkan oleh generator ke subtopik lain. Periksa distribusi lengkap di `data/category_drafts/manifest.json`.
 
-CEFR yang kebetulan cocok dengan daftar lokal dicatat beserta sumbernya; CEFR lain adalah estimasi awal. Arti Indonesia, contoh kalimat Inggris, dan terjemahan contoh sengaja dikosongkan. Dengan demikian, draf ini belum siap dipakai sebagai kamus pembelajar.
+CEFR pada draft kini dipublikasikan di kartu kamus beserta status rujukan/perkiraan: 1.548 cocok kata+kelas kata dengan CEFR-J 1.5, 230 cocok dengan Octanove C1/C2 1.0, dan 16.222 merupakan estimasi kosakata bidang khusus. Kecocokan terhadap daftar level umum belum memastikan tingkat kesulitan sense akademik/teknis; label level tetap memerlukan tinjauan. Arti Indonesia, contoh Inggris, dan terjemahan contoh masih kosong. Karena itu 18.000 kandidat dapat dicari tetapi belum siap untuk latihan.
 
 ## Status penggunaan di aplikasi dan pekerjaan review
 
-Semua 18.000 record hadir sebagai kandidat di seed aktif V8 dengan ID tetap (`TEC`, `ENG`, `MAT`, `HUM`, `ART`, `SOC`). Istilah dan definisi Inggris dapat dicari; kartu menandai “Kandidat · perlu ditinjau” dan “Terjemahan belum tersedia”, serta menampilkan ID/atribusi OEWN. Arti Indonesia, contoh, dan CEFR tidak dikarang atau diisi otomatis di seed aktif. Kandidat tanpa arti tidak tersedia di permainan, Tantangan Harian, hitungan mastery, atau forecast. Setelah editor menambahkan arti Indonesia melalui form kamus, record menjadi dapat dilatih; data kategori, definisi, dan sumber tetap tersimpan.
+Semua 18.000 record hadir sebagai kandidat di seed aktif V9 dengan ID tetap (`TEC`, `ENG`, `MAT`, `HUM`, `ART`, `SOC`). Istilah dan definisi Inggris dapat dicari; kartu menandai “Kandidat · perlu ditinjau” dan “Terjemahan belum tersedia”, serta menampilkan ID/atribusi OEWN. Arti Indonesia dan contoh tidak dikarang. CEFR diambil dari draft/profil level dan ditandai sebagai rujukan atau perkiraan. Kandidat tanpa arti tidak tersedia di permainan, Tantangan Harian, hitungan mastery, atau forecast. Setelah editor menambahkan arti Indonesia melalui form kamus, record menjadi dapat dilatih; data kategori, definisi, dan sumber tetap tersimpan.
 
 Urutan review yang disarankan:
 
@@ -52,6 +52,23 @@ Urutan review yang disarankan:
 4. Tentukan CEFR hanya setelah sumber/penilai yang sesuai tersedia.
 5. Pertahankan atribusi OEWN CC BY 4.0 saat mengubah atau mengekspor data.
 
-Riset CSV/JSON di `data/category_drafts/` tetap menyimpan jejak pemilahan, CEFR kandidat, dan kolom asal yang lebih rinci; seed runtime memakai bentuk ringkas agar snapshot default tetap di bawah batas cloud sync 20 MiB. Hitungan final dan kebijakan migrasi ada di `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`.
+Riset CSV/JSON di `data/category_drafts/` tetap menyimpan jejak pemilahan, CEFR kandidat, dan kolom asal yang lebih rinci; seed runtime memakai bentuk ringkas agar snapshot default tetap di bawah batas cloud sync 20 MiB. Kartu menunjukkan level CEFR, kelas kata, kategori/topik, jenis kecocokan otomatis, definisi Inggris, dan atribusi sumber. Hitungan final dan kebijakan migrasi ada di `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`.
 
-Migrasi V8 hanya menambah record dengan `introduced_version: 8` yang tidak bentrok dengan ID/lema yang sudah tersimpan; kata terhapus tidak dipulihkan. Jika pengguna sudah memiliki lema yang sama, record pribadi yang ada dipertahankan dan seed duplikat dilewati. Tidak ada reset IndexedDB, progres, favorit, XP, riwayat, atau data akun.
+Migrasi V8 menambahkan record koleksi dengan `introduced_version: 8`. Migrasi V9 mengisi CEFR hanya bila record seed yang sama (ID dan lema cocok) belum memiliki level. Level dan kategori eksplisit yang sudah dipilih pengguna tetap ada; kata yang dihapus tidak dipulihkan. Jika ID/lema kandidat berbenturan dengan record pribadi, record pengguna menang dan seed duplikat dilewati. Tidak ada reset IndexedDB, progres, favorit, XP, riwayat, atau data akun.
+
+
+## Distribusi level CEFR yang kini tampil di kamus
+
+| Kategori | A1 | A2 | B1 | B2 | C1 | C2 | Rujukan tepat kata+POS | Perkiraan bidang |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Technology | 44 | 50 | 69 | 67 | 1.369 | 1.401 | 260 | 2.740 |
+| Engineering | 72 | 69 | 85 | 88 | 1.585 | 1.101 | 364 | 2.636 |
+| Mathematics | 61 | 76 | 115 | 76 | 1.337 | 1.335 | 363 | 2.637 |
+| Humanities | 54 | 58 | 81 | 73 | 1.832 | 902 | 314 | 2.686 |
+| Arts | 35 | 35 | 62 | 50 | 1.622 | 1.196 | 215 | 2.785 |
+| Social Sciences | 30 | 44 | 85 | 69 | 1.464 | 1.308 | 262 | 2.738 |
+| **Total** | **296** | **332** | **497** | **423** | **9.209** | **7.243** | **1.778** | **16.222** |
+
+Di antara 1.778 kecocokan rujukan, 1.548 berasal dari CEFR-J 1.5 dan 230 dari Octanove C1/C2 1.0. Kelas kata, definisi sumber dan ID synset tetap pada setiap entri. POS saat ini terutama noun: 17.200 noun, 447 verb, dan 353 adjective; pembagian tersebut mencerminkan dataset OEWN yang terpilih, bukan kuota POS yang seimbang. Arti/terjemahan contoh/contoh Inggris masih 0/18.000 untuk setiap jenis.
+
+**Catatan penggunaan level:** CEFR mengukur kemahiran bahasa umum, bukan kompetensi di bidang STEM/humaniora. Level A1–C2 yang berasal dari daftar umum atau estimasi bidang harus dibaca sebagai petunjuk awal, bukan keputusan final per sense atau prasyarat keahlian. Semua kartu membedakan rujukan dan perkiraan serta menyediakan catatan bahwa sense masih perlu ditinjau.

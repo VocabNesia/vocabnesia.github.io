@@ -75,6 +75,15 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 
 ## V4.7 — Subject collections activated
 - Build memasukkan 24.064 seed unik: 3.064 IELTS lama, 3.000 Science, dan enam kategori baru masing-masing 3.000 (Technology, Engineering, Mathematics, Humanities, Arts, Social Sciences). Kandidat subject baru diberi label status dan atribusi OEWN; 18.000 arti Indonesia dan contoh kosong, sehingga tidak dipakai untuk latihan sampai arti diisi.
-- `node --check` lulus untuk runtime inline. `node tests/subject_categories_v8_smoke.js` memeriksa hitungan/ID/lema, migrasi aditif V7, proteksi kata yang dihapus, konflik lema yang sudah dimiliki pengguna, kategori kustom, favorit, progres, activity/XP, pendaftaran koleksi, filter permainan/tantangan/statistik, validasi backup, dan ukuran snapshot instalasi baru 19.555.972 byte terhadap batas 20 MiB.
+- `node --check` lulus untuk runtime inline. `node tests/subject_categories_v9_smoke.js` memeriksa hitungan/ID/lema, migrasi aditif V7, proteksi kata yang dihapus, konflik lema yang sudah dimiliki pengguna, kategori kustom, favorit, progres, activity/XP, pendaftaran koleksi, filter permainan/tantangan/statistik, validasi backup, dan ukuran snapshot instalasi baru 19.555.972 byte terhadap batas 20 MiB.
 - `node tests/science_seed_smoke.js`, `node tests/category_manager_smoke.js`, `node tests/v35_data_smoke.js`, `node tests/daily_challenge_smoke.js`, `node tests/crossword_smoke.js`, dan `node tests/analytics_dashboard_smoke.js` dijalankan sebagai regresi setelah disesuaikan untuk seed V8.
 - Batas: kandidat otomatis belum ditinjau editor bidang/bahasa; 11.202/18.000 berasal dari pencocokan konteks definisi. Pengujian fungsi bukan migrasi native IndexedDB pada database produksi; belum ada uji Supabase nyata, Pages deploy, atau lintas perangkat yang diklaim pada tahap QA lokal.
+
+
+## V4.8 — Kategori dan level kata
+- Seed V9 memuat 18.000 kandidat, tepat 3.000 pada masing-masing Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences; semua entri memiliki CEFR A1–C2, metode CEFR, kelas kata, kategori/topik, definisi Inggris, dan sumber/synset.
+- Distribusi total level: A1 296, A2 332, B1 497, B2 423, C1 9.209, C2 7.243. Metode: CEFR-J 1.5 cocok kata+POS 1.548; Octanove C1/C2 1.0 cocok kata+POS 230; perkiraan istilah bidang 16.222.
+- UI menampilkan level sebagai rujukan/perkiraan dengan tooltip yang menjelaskan status tinjau; metode pengelompokan kategori otomatis juga ditampilkan. Entri tanpa arti Indonesia masih tidak dapat dipakai untuk latihan.
+- Migrasi V8→V9 hanya melengkapi CEFR kosong pada ID+lema kandidat yang sudah ada. Tidak mengubah CEFR/kategori yang dipilih pengguna, favorit/progres/XP/histori, dan tidak memulihkan kata yang dihapus.
+- Tes smoke memeriksa distribusi/properti, migrasi V8, konflik CEFR/kategori pribadi, kata terhapus, filter permainan, kategori, dan ukuran backup 20.514.668 byte (batas 20 MiB; margin 456.852 byte). Native IndexedDB pada origin produksi dan sinkronisasi Supabase tetap di luar uji lokal.
+- Batas editorial: 16.222/18.000 level adalah estimasi; 1.778 kecocokan daftar umum belum ditinjau terhadap sense bidang; arti Indonesia, contoh Inggris dan terjemahannya masih kosong untuk seluruh 18.000 entri.

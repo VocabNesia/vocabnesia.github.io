@@ -1,6 +1,6 @@
 {
-  "app_version": "4.7",
-  "master_version": 8,
+  "app_version": "4.8",
+  "master_version": 9,
   "base_seed_count": 6064,
   "new_subject_count": 18000,
   "total_seed_count": 24064,
@@ -12,13 +12,41 @@
         "TEC-0001",
         "TEC-3000"
       ],
-      "meanings_translated": 0,
-      "examples_written": 0,
+      "part_of_speech": {
+        "adjective": 30,
+        "noun": 2924,
+        "verb": 46
+      },
+      "cefr_distribution": {
+        "A1": 44,
+        "A2": 50,
+        "B1": 69,
+        "B2": 67,
+        "C1": 1369,
+        "C2": 1401
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact word+POS": 230,
+        "Octanove C1/C2 exact word+POS": 30,
+        "estimate": 2740
+      },
+      "subtopics": {
+        "Data dan kecerdasan buatan": 39,
+        "Jaringan dan internet": 56,
+        "Keamanan dan privasi digital": 6,
+        "Media digital dan antarmuka": 169,
+        "Perangkat dan komponen digital": 113,
+        "Software dan komputasi": 400,
+        "Teknologi umum dan sistem teknis": 1960,
+        "Telekomunikasi dan otomasi": 257
+      },
       "candidate_match_counts": {
+        "definition_match": 2042,
         "lemma_match": 721,
-        "synset_synonym": 237,
-        "definition_match": 2042
-      }
+        "synset_synonym": 237
+      },
+      "meaning_translated": 0,
+      "examples_written": 0
     },
     "engineering": {
       "count": 3000,
@@ -26,13 +54,40 @@
         "ENG-0001",
         "ENG-3000"
       ],
-      "meanings_translated": 0,
-      "examples_written": 0,
+      "part_of_speech": {
+        "adjective": 44,
+        "noun": 2890,
+        "verb": 66
+      },
+      "cefr_distribution": {
+        "A1": 72,
+        "A2": 69,
+        "B1": 85,
+        "B2": 88,
+        "C1": 1585,
+        "C2": 1101
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact word+POS": 314,
+        "Octanove C1/C2 exact word+POS": 50,
+        "estimate": 2636
+      },
+      "subtopics": {
+        "Rekayasa kedirgantaraan dan otomotif": 350,
+        "Rekayasa kimia dan proses": 88,
+        "Rekayasa listrik dan elektronika": 450,
+        "Rekayasa material": 350,
+        "Rekayasa mesin dan manufaktur": 1074,
+        "Rekayasa sipil dan struktur": 667,
+        "Rekayasa sistem, lingkungan, dan biomedis": 21
+      },
       "candidate_match_counts": {
+        "definition_match": 1969,
         "lemma_match": 662,
-        "synset_synonym": 369,
-        "definition_match": 1969
-      }
+        "synset_synonym": 369
+      },
+      "meaning_translated": 0,
+      "examples_written": 0
     },
     "mathematics": {
       "count": 3000,
@@ -40,13 +95,41 @@
         "MAT-0001",
         "MAT-3000"
       ],
-      "meanings_translated": 0,
-      "examples_written": 0,
+      "part_of_speech": {
+        "adjective": 97,
+        "noun": 2787,
+        "verb": 116
+      },
+      "cefr_distribution": {
+        "A1": 61,
+        "A2": 76,
+        "B1": 115,
+        "B2": 76,
+        "C1": 1337,
+        "C2": 1335
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact word+POS": 328,
+        "Octanove C1/C2 exact word+POS": 35,
+        "estimate": 2637
+      },
+      "subtopics": {
+        "Aljabar dan teori bilangan": 400,
+        "Geometri dan topologi": 350,
+        "Kalkulus dan analisis": 206,
+        "Kuantitas, ukuran, dan operasi matematika": 1546,
+        "Logika dan fondasi matematika": 250,
+        "Matematika diskret dan kombinatorika": 73,
+        "Matematika terapan dan komputasi": 29,
+        "Probabilitas dan statistika": 146
+      },
       "candidate_match_counts": {
+        "definition_match": 1541,
         "lemma_match": 994,
-        "synset_synonym": 465,
-        "definition_match": 1541
-      }
+        "synset_synonym": 465
+      },
+      "meaning_translated": 0,
+      "examples_written": 0
     },
     "humanities": {
       "count": 3000,
@@ -54,13 +137,40 @@
         "HUM-0001",
         "HUM-3000"
       ],
-      "meanings_translated": 0,
-      "examples_written": 0,
+      "part_of_speech": {
+        "adjective": 62,
+        "noun": 2887,
+        "verb": 51
+      },
+      "cefr_distribution": {
+        "A1": 54,
+        "A2": 58,
+        "B1": 81,
+        "B2": 73,
+        "C1": 1832,
+        "C2": 902
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact word+POS": 266,
+        "Octanove C1/C2 exact word+POS": 48,
+        "estimate": 2686
+      },
+      "subtopics": {
+        "Agama dan mitologi": 350,
+        "Bahasa dan linguistik": 500,
+        "Filsafat dan etika": 400,
+        "Kajian budaya dan kemanusiaan": 974,
+        "Kajian klasik dan budaya": 216,
+        "Sastra dan retorika": 366,
+        "Sejarah dan arkeologi": 194
+      },
       "candidate_match_counts": {
+        "definition_match": 1982,
         "lemma_match": 698,
-        "synset_synonym": 320,
-        "definition_match": 1982
-      }
+        "synset_synonym": 320
+      },
+      "meaning_translated": 0,
+      "examples_written": 0
     },
     "arts": {
       "count": 3000,
@@ -68,13 +178,39 @@
         "ART-0001",
         "ART-3000"
       ],
-      "meanings_translated": 0,
-      "examples_written": 0,
+      "part_of_speech": {
+        "adjective": 51,
+        "noun": 2822,
+        "verb": 127
+      },
+      "cefr_distribution": {
+        "A1": 35,
+        "A2": 35,
+        "B1": 62,
+        "B2": 50,
+        "C1": 1622,
+        "C2": 1196
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact word+POS": 182,
+        "Octanove C1/C2 exact word+POS": 33,
+        "estimate": 2785
+      },
+      "subtopics": {
+        "Desain dan arsitektur": 553,
+        "Film dan fotografi": 390,
+        "Kerajinan dan praktik artistik": 375,
+        "Musik": 902,
+        "Seni rupa dan sejarah seni": 380,
+        "Teater dan tari": 400
+      },
       "candidate_match_counts": {
+        "definition_match": 2178,
         "lemma_match": 585,
-        "synset_synonym": 237,
-        "definition_match": 2178
-      }
+        "synset_synonym": 237
+      },
+      "meaning_translated": 0,
+      "examples_written": 0
     },
     "social_sciences": {
       "count": 3000,
@@ -82,19 +218,65 @@
         "SOC-0001",
         "SOC-3000"
       ],
-      "meanings_translated": 0,
-      "examples_written": 0,
+      "part_of_speech": {
+        "adjective": 69,
+        "noun": 2890,
+        "verb": 41
+      },
+      "cefr_distribution": {
+        "A1": 30,
+        "A2": 44,
+        "B1": 85,
+        "B2": 69,
+        "C1": 1464,
+        "C2": 1308
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact word+POS": 228,
+        "Octanove C1/C2 exact word+POS": 34,
+        "estimate": 2738
+      },
+      "subtopics": {
+        "Ekonomi dan bisnis": 500,
+        "Geografi sosial dan perkotaan": 350,
+        "Ilmu politik dan hukum": 500,
+        "Media dan komunikasi": 350,
+        "Pendidikan dan pembelajaran": 350,
+        "Psikologi dan ilmu kognitif": 500,
+        "Sosiologi dan antropologi": 450
+      },
       "candidate_match_counts": {
+        "definition_match": 1490,
         "lemma_match": 1100,
-        "synset_synonym": 410,
-        "definition_match": 1490
-      }
+        "synset_synonym": 410
+      },
+      "meaning_translated": 0,
+      "examples_written": 0
     }
   },
   "migration_policy": "Introduced once at seedVersion 8. Existing deleted or same-spelling personal records are never replaced; matching user entries remain untouched. Existing reviews/favorites/activity/XP/default category/other seed enrichment remain intact. Category registry auto-registers the new subject collections.",
-  "practice_policy": "Entries without Indonesian meanings are visible/searchable in the active dictionary but excluded from Daily Challenge, other games, and learning mastery/forecast metrics until a meaning is supplied.",
+  "practice_policy": "Entries without Indonesian meanings remain visible/searchable but are excluded from games, Daily Challenge, mastery and forecast until translated.",
   "translation_complete": false,
   "editorial_review_complete": false,
   "source": "Open English WordNet 2025; CC BY 4.0; subject matching automated and unverified",
-  "source_dataset_sha256": "e5b579050b7538e6d301489bf050c83814e25fb6785c55004172bee7de19e5a4"
+  "source_dataset_sha256": "e5b579050b7538e6d301489bf050c83814e25fb6785c55004172bee7de19e5a4",
+  "cefr_distribution_total": {
+    "A1": 296,
+    "A2": 332,
+    "B1": 497,
+    "B2": 423,
+    "C1": 9209,
+    "C2": 7243
+  },
+  "cefr_method_distribution_total": {
+    "CEFR-J 1.5 exact word+POS": 1548,
+    "Octanove C1/C2 exact word+POS": 230,
+    "estimate": 16222
+  },
+  "cefr_policy": "CEFR-J 1.5 and Octanove matches require exact word+POS but still need sense-specific review; all other levels are estimates for specialized field vocabulary. Every card marks source vs estimate and provides the review caveat.",
+  "metadata_policy": "V9 adds CEFR level/method to the active seed, plus a visible category-match method. Existing user CEFR values/categories are preserved; only missing CEFR metadata is filled for the matching seed ID+lemma. Deleted records are not recreated.",
+  "examples_complete": false,
+  "part_of_speech_complete": true,
+  "subcategory_complete": true,
+  "english_definition_complete": true
 }

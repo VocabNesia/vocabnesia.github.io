@@ -47,3 +47,21 @@ Aplikasi menaikkan `MASTER_VERSION` ke 5. Pada database lokal yang lebih lama, m
 ## Tambahan koleksi Science pada V4.6
 
 Koleksi Science (`SCI-0001`–`SCI-3000`) menambah 3.000 lema dengan CEFR A1–C2 yang semuanya ditandai sebagai **perkiraan khusus draf Science**; tidak ada level CEFR-J/Octanove dari build Science awal yang disertakan. Perkiraan bukan klasifikasi resmi dan terutama merefleksikan kompleksitas leksikal, bukan pemahaman sains. Definisi, sumber, distribusi level, serta kebutuhan tinjauan dijelaskan di `docs/SCIENCE_3000_RESEARCH.md` dan `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`. Tingkat klasifikasi pada 3.064 seed lama tetap seperti metode dan provenance yang didokumentasikan di atas.
+
+## Enam koleksi subject baru pada V4.8
+
+Setiap satu dari 18.000 kandidat Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences sekarang membawa level A1–C2, POS, kategori/topik, definisi bahasa Inggris, metode kecocokan topik, dan atribusi/synset. Kartu memberi label **rujukan** atau **perkiraan**; hover/tap pada badge menjelaskan dasar dan keterbatasannya.
+
+| Kategori | A1 | A2 | B1 | B2 | C1 | C2 | Rujukan kata+POS | Estimasi bidang |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Technology | 44 | 50 | 69 | 67 | 1.369 | 1.401 | 260 | 2.740 |
+| Engineering | 72 | 69 | 85 | 88 | 1.585 | 1.101 | 364 | 2.636 |
+| Mathematics | 61 | 76 | 115 | 76 | 1.337 | 1.335 | 363 | 2.637 |
+| Humanities | 54 | 58 | 81 | 73 | 1.832 | 902 | 314 | 2.686 |
+| Arts | 35 | 35 | 62 | 50 | 1.622 | 1.196 | 215 | 2.785 |
+| Social Sciences | 30 | 44 | 85 | 69 | 1.464 | 1.308 | 262 | 2.738 |
+| **Total** | **296** | **332** | **497** | **423** | **9.209** | **7.243** | **1.778** | **16.222** |
+
+Dari 1.778 rujukan kata+POS, 1.548 cocok dengan CEFR-J 1.5 dan 230 dengan Octanove C1/C2 1.0. Rujukan tersebut belum memastikan level sense teknis/akademik. Sebanyak 16.222 level lain merupakan estimasi istilah bidang; bukan penilaian resmi. Secara POS, bank saat ini memiliki 17.200 noun, 447 verb, dan 353 adjective; distribusi POS mengikuti hasil seleksi lema, belum diseimbangkan.
+
+Arti Indonesia, contoh Inggris, dan terjemahan contoh masih kosong untuk seluruh 18.000 kandidat. Mereka dapat dicari dan dikelola tetapi belum ikut permainan, Tantangan Harian, atau metrik mastery sampai arti tersedia. Detail metode kategorisasi, daftar subtopik, kecocokan sumber, dan kebijakan migrasi ada di `docs/OTHER_CATEGORIES_3000_RESEARCH.md` serta `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`. Migrasi V9 mengisi level kandidat yang kosong tanpa menimpa level/kategori yang diatur pengguna dan tidak memulihkan kata yang telah dihapus.

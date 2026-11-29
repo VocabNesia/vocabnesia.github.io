@@ -154,6 +154,42 @@
     }
   },
   "generated_on": "2026-11-30",
-  "status": "active dictionary candidate collections; Indonesian translations/editorial review remain pending; practice is gated until a meaning is supplied",
-  "source_license": "CC BY 4.0; retain attribution and upstream license notices"
+  "status": "active dictionary collections with CEFR and category metadata; Indonesian translation/examples/editorial review remain pending; practice is gated until a meaning is supplied",
+  "source_license": "CC BY 4.0; retain attribution and upstream license notices",
+  "app_version": "4.8",
+  "master_version": 9,
+  "active_metadata": {
+    "fields": [
+      "category",
+      "subcategory_tags",
+      "part_of_speech",
+      "definition_en",
+      "source_synset_id",
+      "candidate_match",
+      "cefr",
+      "cefr_method"
+    ],
+    "cefr_distribution": {
+      "A1": 296,
+      "A2": 332,
+      "B1": 497,
+      "B2": 423,
+      "C1": 9209,
+      "C2": 7243
+    },
+    "cefr_method_distribution": {
+      "CEFR-J 1.5 exact word+POS": 1548,
+      "Octanove C1/C2 exact word+POS": 230,
+      "specialized_field_estimate": 16222
+    },
+    "part_of_speech_distribution": {
+      "noun": 17200,
+      "verb": 447,
+      "adjective": 353
+    },
+    "meaning_translated": 0,
+    "examples_written": 0,
+    "translation_examples_id": 0,
+    "review_note": "CEFR-J/Octanove word+POS matches still need sense review; specialized-field levels are estimates. Indonesian meanings and examples remain pending."
+  }
 }

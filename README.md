@@ -1,4 +1,4 @@
-# VocabNesia V4.7 — Learn. Play. Remember.
+# VocabNesia V4.8 — Learn. Play. Remember.
 
 Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 24.064 entri seed: 3.064 entri lama di koleksi IELTS, 3.000 kandidat Science, dan 18.000 kandidat di enam koleksi STEM/Humaniora. Entri yang belum memiliki arti Indonesia ditampilkan dan dapat dicari, tetapi belum masuk latihan, tantangan harian, atau metrik mastery. Aplikasi memiliki tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan pengelola kategori. Aplikasi tersedia di https://vocabnesia.github.io/.
 
@@ -48,9 +48,9 @@ Dashboard statistik menampilkan kosakata dikuasai/dipelajari, streak, waktu akti
 
 Aplikasi memuat 3.000 istilah kandidat Science baru (`SCI-0001`–`SCI-3000`) dengan arti Indonesia, POS, tag subtopik, definisi Inggris, sumber/provenance, dan level CEFR perkiraan. Kata-kata lama tidak berubah; versi seed 6 menambahkan entri secara aditif, melewati ID/kata yang sudah ada, mempertahankan data lokal dan tidak menghidupkan kembali kata yang dihapus. Semua arti, definisi, dan CEFR Science masih berstatus tinjauan; 3.000 contoh dan usage belum tersedia. Jangan perlakukan bank ini sebagai materi editorial final. Detail, distribusi subtopik, sumber, lisensi, dan batasan di `docs/SCIENCE_3000_RESEARCH.md`; hitungan/migrasi di `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`.
 
-## Koleksi Technology, Engineering, Mathematics, Humanities, Arts, Social Sciences — V4.7
+## Koleksi Technology, Engineering, Mathematics, Humanities, Arts, Social Sciences — V4.8
 
-Kamus aktif memuat 3.000 kandidat untuk setiap koleksi: Technology (`TEC-0001`–`TEC-3000`), Engineering (`ENG-0001`–`ENG-3000`), Mathematics (`MAT-0001`–`MAT-3000`), Humanities (`HUM-0001`–`HUM-3000`), Arts (`ART-0001`–`ART-3000`), dan Social Sciences (`SOC-0001`–`SOC-3000`). Seed V8 memasukkannya secara aditif dan mempertahankan kata, kategori pribadi, progres, favorit, XP, aktivitas, serta pengayaan yang sudah ada. Kandidat memiliki definisi Inggris dan ID synset Open English WordNet 2025; arti Indonesia, contoh, dan CEFR sengaja belum diterbitkan. Label review tampil di kamus; kata-kata ini tidak dipakai dalam permainan atau metrik penguasaan sampai arti Indonesia diisi. Penugasan kategori otomatis belum ditinjau ahli; 11.202/18.000 kandidat menggunakan kecocokan konteks definisi yang perlu diprioritaskan untuk review. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md`, `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`, dan enam pasang CSV/JSON di `data/category_drafts/`.
+Kamus aktif memuat 3.000 kandidat untuk setiap koleksi: Technology (`TEC-0001`–`TEC-3000`), Engineering (`ENG-0001`–`ENG-3000`), Mathematics (`MAT-0001`–`MAT-3000`), Humanities (`HUM-0001`–`HUM-3000`), Arts (`ART-0001`–`ART-3000`), dan Social Sciences (`SOC-0001`–`SOC-3000`). Seed V8 memasukkannya secara aditif dan mempertahankan kata, kategori pribadi, progres, favorit, XP, aktivitas, serta pengayaan yang sudah ada. Kandidat memiliki definisi Inggris, ID synset Open English WordNet 2025, kelas kata, kategori/topik, kecocokan bidang, serta level CEFR yang ditandai sebagai rujukan atau perkiraan. Arti Indonesia dan contoh masih menunggu review. Label review tampil di kamus; kata-kata ini tidak dipakai dalam permainan atau metrik penguasaan sampai arti Indonesia diisi. Penugasan kategori otomatis belum ditinjau ahli; 11.202/18.000 kandidat menggunakan kecocokan konteks definisi yang perlu diprioritaskan untuk review. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md`, `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`, dan enam pasang CSV/JSON di `data/category_drafts/`.
 
 ## Proyek dan pemeriksaan
 
@@ -71,3 +71,10 @@ Kamus aktif memuat 3.000 kandidat untuk setiap koleksi: Technology (`TEC-0001`�
 - Panduan lokal: `docs/INDEXEDDB.md`, `docs/BULK_IMPORT.md`, `docs/WEB_WORKERS.md`, `docs/QA.md`
 
 Untuk membuka lokal, jalankan `python3 -m http.server 8000` dari folder proyek. Pengujian smoke memakai Chromium dan IndexedDB simulator; belum menggantikan uji native pada browser/perangkat nyata, kuota, dan penggunaan offline di origin produksi.
+
+
+## Detail kategori dan level — V4.8
+
+Setiap kandidat di enam kategori memiliki kelas kata, kategori/topik, definisi Inggris, sumber/synset, metode pencocokan kategori, dan label CEFR pada kartu kamus. Distribusi CEFR aktif: A1 296, A2 332, B1 497, B2 423, C1 9.209, dan C2 7.243. Dari label level tersebut, 1.548 cocok kata+kelas kata dengan CEFR-J 1.5, 230 cocok dengan Octanove C1/C2 1.0, dan 16.222 adalah perkiraan kosakata bidang khusus. Label sumber/perkiraan dan catatan tinjauan ditampilkan pada kartu. CEFR yang cocok di daftar umum tetap memerlukan pemeriksaan terhadap sense teknis/akademik.
+
+Arti Indonesia, contoh, dan contoh terjemahan masih kosong untuk 18.000 entri. Entri tetap dapat dicari, tetapi tidak masuk latihan sampai artinya diisi. Migrasi V9 menambahkan metadata level hanya pada rekaman seed yang cocok; nilai CEFR kategori yang sudah dipilih pengguna tetap dipertahankan, dan entri yang sudah dihapus tidak dipulihkan.
