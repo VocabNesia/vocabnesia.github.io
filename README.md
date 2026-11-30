@@ -1,4 +1,4 @@
-# VocabNesia V4.8.1 — Learn. Play. Remember.
+# VocabNesia V4.9.0 — Learn. Play. Remember.
 
 Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 24.064 entri seed: 3.064 entri lama di koleksi IELTS, 3.000 kandidat Science, dan 18.000 kandidat di enam koleksi STEM/Humaniora. Entri yang belum memiliki arti Indonesia ditampilkan dan dapat dicari, tetapi belum masuk latihan, tantangan harian, atau metrik mastery. Aplikasi memiliki tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan pengelola kategori. Aplikasi tersedia di https://vocabnesia.github.io/.
 
@@ -33,6 +33,7 @@ Data pengguna tetap tersimpan di IndexedDB pada perangkat ini. V4.0 menambahkan 
 Bulk import menerima CSV, TSV, TXT, JSON, Excel, dan teks tempel dengan preview, validasi, deduplikasi, riwayat, dan undo aman. Category Manager juga dapat mengimpor ke kategori terpilih, mengekspor per kategori ke CSV/JSON/Excel, serta memperbarui kata massal memakai form Excel ber-ID stabil dan preview atomik. Nilai kosong pada form update berarti tidak berubah; __CLEAR__ mengosongkan kolom opsional. Progres belajar dan provenance dilindungi. Ekspor JSON penuh berbeda dari bulk import: pemulihan cadangan mengganti seluruh state setelah konfirmasi. Detail: docs/CATEGORY_DATA_TOOLS.md.
 
 Category Manager mendukung kategori kosong yang tersimpan, tambah/rename, pilihan kategori default untuk kata baru, edit kategori pada form kata, filter, pilihan dan pemindahan massal dari hasil pencarian, serta impor ke kategori yang terdaftar atau kategori baru. Hapus kategori meminta konfirmasi dan memindahkan katanya ke kategori lain atau tanpa kategori.
+Pengguna dapat memilih **Mulai dari nol** di Data & pengaturan untuk mengosongkan kata dan kategori aktif. Aplikasi mengunduh cadangan JSON lengkap terlebih dahulu; jadwal review dihapus, sementara XP, aktivitas, target dan riwayat impor dipertahankan. Jika akun cloud aktif, reset ikut disinkronkan setelah diterima. Lihat `docs/FRESH_START.md`.
 
 Daily Challenge menyajikan lima soal pilihan ganda dari kosakata yang tersedia, memprioritaskan kata yang jatuh tempo, menghindari soal tujuh hari terakhir bila pilihan cukup, dan menyimpan tantangan serta jawaban agar sesi dapat dilanjutkan. Penyelesaian memberi bonus 25 XP satu kali per hari. Lihat docs/DAILY_CHALLENGE.md.
 

@@ -112,3 +112,8 @@ Smoke tests memeriksa hitungan tepat 3.000 per koleksi, distribusi CEFR, detail 
 ## V4.8.1 — Visibilitas jumlah klasifikasi di permainan
 
 Menu kategori dan level CEFR sekarang membedakan jumlah total di kamus dari jumlah yang siap latihan. Ini membuat 18.000 kandidat yang sudah berkategori dan berlevel namun belum memiliki arti Indonesia terlihat jelas, tanpa memasukkannya ke permainan atau metrik pembelajaran. Tes V9 memeriksa total 24.064, jumlah siap latihan 6.064, enam koleksi baru masing-masing 3.000/0, serta jumlah CEFR saat kategori dipilih. Tidak ada record atau klasifikasi seed yang diubah.
+
+
+## V4.9.0 — Mulai dari nol
+
+Pengaturan Data menyediakan reset kamus aktif yang mengosongkan semua kosakata dan kategori, termasuk seed dan entri pribadi. Sebelum transaksi IndexedDB, aplikasi mengunduh backup JSON penuh. Satu save revision-checked mengosongkan words, categories, dan reviews sambil mempertahankan XP/aktivitas, target, riwayat impor, dan setelan akun. `seedVersion` tidak diturunkan agar record bawaan tidak muncul kembali setelah reload. Perubahan mengikuti alur sinkronisasi cloud yang sudah ada. Lihat `docs/FRESH_START.md`.

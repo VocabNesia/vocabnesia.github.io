@@ -94,3 +94,10 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Bantuan menu menyatakan bahwa 18.000 kandidat tanpa arti Indonesia belum bisa dimainkan. Kelayakan latihan, Daily Challenge, dan mastery tetap hanya mencakup kata dengan arti.
 - `node --check tests/subject_categories_v9_smoke.js`, `node tests/subject_categories_v9_smoke.js`, dan `git diff --check` lulus; tes memeriksa hitungan label kategori/CEFR serta filter Teknologi.
 - Data dan klasifikasi tidak diubah oleh pembaruan tampilan ini. Status editorial kandidat masih mengikuti batas V4.8: kategori otomatis belum ditinjau ahli dan 18.000 arti Indonesia/contoh belum tersedia.
+
+
+## V4.9.0 — Reset kamus aktif
+- Kontrol **Mulai dari nol** menjelaskan lingkup pengosongan dan efek cloud; konfirmasi mencakup jumlah kata/kategori serta menyebut backup sebelum reset.
+- Backup JSON penuh diunduh sebelum satu transaksi penyimpanan mengosongkan kata, kategori, dan review; aktivitas/XP, target, riwayat impor, serta konfigurasi akun tetap. `seedVersion` tetap pada versi saat ini agar kamus bawaan tidak ditambahkan ulang.
+- Simpan memakai revision check dan transaksi IndexedDB yang sama. Jika konflik atau transaksi gagal, mekanisme save mengembalikan state terakhir yang sudah tersimpan.
+- Reset dibatalkan bila file backup akan melebihi batas impor 20 MiB, agar tindakan tidak meninggalkan cadangan yang tidak dapat dipulihkan. Pemeriksaan otomatis/browser untuk fitur V4.9.0 belum dijalankan pada perubahan ini.
