@@ -125,3 +125,8 @@ Label kategori utama untuk koleksi bawaan kini ditampilkan sebagai Science, Tech
 ## V4.10.0 — Level pengguna berdasarkan kata dikuasai
 
 Beranda dan Dashboard statistik menampilkan jenjang Beginner (0–49), Elementary (50–199), Intermediate (200–499), Upper-Intermediate (500–999), Advanced (1.000–1.999), dan Proficient (2.000+ kata). Perhitungan memakai hitungan **Dikuasai** yang sama dengan dashboard: kata dengan tiga atau lebih jawaban benar berturut-turut. Tampilan juga menunjukkan progres ke jenjang berikutnya; Proficient menjadi jenjang puncak. Level XP yang sudah ada tetap dibedakan sebagai Level XP.
+
+
+## V4.11.0 — Pilihan bahasa antarmuka
+
+Pengaturan menyediakan 14 pilihan bahasa antarmuka: Bahasa Indonesia, English, Bahasa Melayu, 简体中文, हिन्दी, Español, العربية, বাংলা, Português, Русский, اردو, 日本語, Français, dan Deutsch. Pilihan disimpan terpisah pada perangkat sehingga tidak mengubah kamus, arti, progres, atau data sinkronisasi. Locale mengatur label inti, format tanggal dan angka; Arab dan Urdu menggunakan arah kanan-ke-kiri. Konten kosakata dan sebagian teks bantuan khusus tetap memakai bahasa sumber. Terjemahan aplikasi disimpan lokal dalam `ui-locales.js` dan ikut cache service worker agar tersedia offline. Rincian cakupan di `docs/INTERFACE_LANGUAGES.md`.

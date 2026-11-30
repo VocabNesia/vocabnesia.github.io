@@ -111,3 +111,9 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - `node --check` lulus untuk runtime inline. `node tests/analytics_dashboard_smoke.js` memeriksa batas 0/49/50/199/200/499/500/999/1.000/1.999/2.000, progres ke level berikutnya, Level Proficient, serta tampilan level pada Beranda dan Dashboard statistik.
 - Level memakai hitungan kata Dikuasai yang sama di kedua layar: streak benar saat ini sedikitnya tiga. Level XP lama tetap terpisah dan diberi label jelas.
 - Pemeriksaan ini menjalankan logika UI pada harness Node, bukan browser visual atau IndexedDB origin produksi; belum ada hasil uji lintas perangkat untuk layout baru.
+
+
+## V4.11.0 — Bahasa antarmuka
+- `node --check ui-locales.js` lulus setelah penambahan pilihan 14 locale dan tabel terjemahan offline.
+- Selector bahasa berada di Data & pengaturan; pilihan disimpan pada localStorage dengan kunci tersendiri dan tidak mengubah record kamus maupun data belajar. Locale halaman diperbarui, termasuk RTL untuk Arab dan Urdu; service worker menyertakan berkas locale.
+- Belum dilakukan uji browser visual, uji IndexedDB produksi, atau peninjauan penutur asli. Terjemahan berfokus pada navigasi dan alur inti; sejumlah teks khusus, konten kamus, dan teks dinamis masih memakai bahasa sumber. Uji otomatis fitur tidak dijalankan.
