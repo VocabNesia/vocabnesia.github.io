@@ -87,3 +87,10 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Migrasi V8→V9 hanya melengkapi CEFR kosong pada ID+lema kandidat yang sudah ada. Tidak mengubah CEFR/kategori yang dipilih pengguna, favorit/progres/XP/histori, dan tidak memulihkan kata yang dihapus.
 - Tes smoke memeriksa distribusi/properti, migrasi V8, konflik CEFR/kategori pribadi, kata terhapus, filter permainan, kategori, dan ukuran backup 20.514.668 byte (batas 20 MiB; margin 456.852 byte). Native IndexedDB pada origin produksi dan sinkronisasi Supabase tetap di luar uji lokal.
 - Batas editorial: 16.222/18.000 level adalah estimasi; 1.778 kecocokan daftar umum belum ditinjau terhadap sense bidang; arti Indonesia, contoh Inggris dan terjemahannya masih kosong untuk seluruh 18.000 entri.
+
+## V4.8.1 — Jumlah kategori dan CEFR pada menu permainan
+- Pilihan kategori membedakan jumlah total kata dalam kamus dengan jumlah siap latihan; kategori kosong tetap tampil. Hasil yang diharapkan: semua kategori 24.064 total/6.064 siap; IELTS 3.064/3.064; Sains 3.000/3.000; masing-masing Teknologi, Rekayasa, Matematika, Humaniora, Seni, dan Ilmu Sosial 3.000/0.
+- Pilihan CEFR menampilkan total dan siap latihan untuk setiap level dan mengikuti kategori yang sedang dipilih. Total lintas level berjumlah 24.064; siap latihan lintas level berjumlah 6.064.
+- Bantuan menu menyatakan bahwa 18.000 kandidat tanpa arti Indonesia belum bisa dimainkan. Kelayakan latihan, Daily Challenge, dan mastery tetap hanya mencakup kata dengan arti.
+- `node --check tests/subject_categories_v9_smoke.js`, `node tests/subject_categories_v9_smoke.js`, dan `git diff --check` lulus; tes memeriksa hitungan label kategori/CEFR serta filter Teknologi.
+- Data dan klasifikasi tidak diubah oleh pembaruan tampilan ini. Status editorial kandidat masih mengikuti batas V4.8: kategori otomatis belum ditinjau ahli dan 18.000 arti Indonesia/contoh belum tersedia.

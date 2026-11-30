@@ -1,4 +1,4 @@
-# VocabNesia V4.8 — Learn. Play. Remember.
+# VocabNesia V4.8.1 — Learn. Play. Remember.
 
 Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 24.064 entri seed: 3.064 entri lama di koleksi IELTS, 3.000 kandidat Science, dan 18.000 kandidat di enam koleksi STEM/Humaniora. Entri yang belum memiliki arti Indonesia ditampilkan dan dapat dicari, tetapi belum masuk latihan, tantangan harian, atau metrik mastery. Aplikasi memiliki tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan pengelola kategori. Aplikasi tersedia di https://vocabnesia.github.io/.
 
@@ -38,7 +38,7 @@ Daily Challenge menyajikan lima soal pilihan ganda dari kosakata yang tersedia, 
 
 Crossword Puzzle membuat satu kisi dari satu kata mendatar dan hingga lima kata menurun yang benar-benar berpotongan. Petunjuk menampilkan arti Indonesia; jawaban memperbarui progres dan SRS biasa. Kisi hanya memakai kata satu kata berhuruf Latin yang dapat disilangkan dan terdiri atas minimal empat entri. Lihat docs/CROSSWORD_PUZZLE.md.
 Semua 3.064 entri seed lama menampilkan label CEFR A1–C2 dan bisa difilter di kamus; 3.000 entri Science memakai estimasi bertanda jelas dan juga bisa difilter. Level yang cocok dengan CEFR-J/Octanove ditandai sebagai rujukan; entri lainnya ditandai sebagai perkiraan dan tidak diklaim sebagai penilaian resmi. ID, arti, kategori, dan progres kosakata tidak berubah. Metode, atribusi, sumber, serta keterbatasan: `docs/CEFR_CLASSIFICATION.md`.
-Menu Permainan kini juga memfilter kata berdasarkan kategori dan level CEFR, bersamaan dengan pilihan kumpulan. Jumlah kata yang cocok tampil sebelum sesi dimulai; filter kategori dan CEFR tersimpan di browser. Pilihan ini mencakup Crossword, sedangkan Tantangan Harian dan latihan cepat dari statistik tetap memakai alur masing-masing. Lihat `docs/GAME_FILTERS.md`.
+Menu Permainan kini juga memfilter kata berdasarkan kategori dan level CEFR, bersamaan dengan pilihan kumpulan. Menu menampilkan jumlah total di kamus dan jumlah siap latihan secara terpisah: seluruh kamus berisi 24.064 kata, 6.064 siap dimainkan, dan 18.000 kandidat kategori baru menunggu arti Indonesia. Setiap kategori dan level tetap terlihat meskipun belum memiliki kata siap latihan. Filter kategori dan CEFR tersimpan di browser. Pilihan ini mencakup Crossword, sedangkan Tantangan Harian dan latihan cepat dari statistik tetap memakai alur masing-masing. Lihat `docs/GAME_FILTERS.md`.
 Menu Permainan menyediakan pilihan jumlah kata per sesi: 5, 10, 20, lalu kelipatan 10 sampai 2.560. Pilihan terakhir disimpan di browser; jika kumpulan lebih kecil, sesi hanya mengambil kata yang tersedia. Crossword Puzzle tetap memakai ukuran kisi sendiri.
 Sebelum memulai permainan, pengguna dapat memilih tanpa batas waktu, stopwatch, atau timer hitung mundur berdurasi 1–60 menit. Timer mengakhiri sesi saat waktunya habis; progres jawaban yang sudah dinilai tetap disimpan. Lihat `docs/GAME_TIMERS.md`.
 

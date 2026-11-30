@@ -20,6 +20,7 @@ const functions = [
   extract('function validBackup(d)', 'function speak'),
   extract('function pool(s)', 'function scopeOptions'),
   extract('function gamePool(', 'function gameCategoryOptions'),
+  extract('function gameCategoryOptions()', 'function gameMenu'),
   extract('function challengeRank(id)', 'function dailyChallengeIds'),
   extract('function dailyChallengeIds()', 'function dailyChallengeCard'),
   extract('function statsMastery(', 'function statsForecast('),
@@ -36,12 +37,18 @@ const later=n=>{const d=new Date(2026,10,30);d.setDate(d.getDate()+n);return d.g
 const review=w=>data.reviews[w.id]||{attempts:0,correct:0,streak:0,due:'',last:''};
 const isDue=w=>false;
 const statsShift=(d,n)=>d;
+const fmt=n=>Number(n).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));
+const CEFR_LEVELS={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper Intermediate',C1:'Advanced',C2:'Proficient'};
+let gameScope='all',gameCategory='all',gameCefr='all';
 let data;
 ${functions.join('\n')}
 globalThis.api={
   syncMaster,categoryMigrate,validBackup,translationPending,
   setData:x=>{data=x},getData:()=>data,
   gamePool:(s='all',c='all',l='all')=>gamePool(s,c,l),
+  categoryOptions:()=>gameCategoryOptions(),cefrOptions:()=>gameCefrOptions(),
+  setGameFilters:(category,cefr)=>{gameCategory=category;gameCefr=cefr},
   dailyChallengeIds,
   mastery:words=>statsMastery(words),forecast:words=>statsForecast(words,'2026-11-30'),
   grouped:words=>statsGroupRows(w=>w.category_id,x=>x,words)
@@ -125,7 +132,23 @@ assert.equal(api.mastery(state.words).total,state.words.length-17997);
 
 const fresh={version:1,seedVersion:9,categoryVersion:0,categories:[],defaultCategory:'personal',words:seed.map(w=>{const x={...w,added:'',favorite:false};if(!/^subject_candidate_/.test(w.source_status||'')){x.example_en=w.example_en||'';x.example_id=w.example_id||''}return x}),reviews:{},activity:{},goal:10};
 api.categoryMigrate(fresh);
+api.setData(fresh);
+const categoriesUi=api.categoryOptions();
+assert(categoriesUi.includes('Semua kategori (24.064 total · 6.064 siap latihan)'), 'all category counts show dictionary size and playable size separately');
+for(const name of ['Teknologi','Rekayasa','Matematika','Humaniora','Seni','Ilmu Sosial']) assert(categoriesUi.includes(`${name} (3.000 total · 0 siap latihan)`),`${name} shows its categorized pending words`);
+assert(categoriesUi.includes('IELTS (3.064 total · 3.064 siap latihan)'));
+assert(categoriesUi.includes('Sains (3.000 total · 3.000 siap latihan)'));
+const levelUi=api.cefrOptions();
+const levelRows=[...levelUi.matchAll(/<option value="(A1|A2|B1|B2|C1|C2)"[^>]*>.*?\(([\d.]+) total · ([\d.]+) siap latihan\)<\/option>/g)];
+const numeric=s=>Number(s.replace(/\./g,''));
+assert.equal(levelRows.length,6,'all six CEFR levels appear with counts');
+assert.equal(levelRows.reduce((sum,row)=>sum+numeric(row[2]),0),24064,'CEFR totals cover the whole dictionary');
+assert.equal(levelRows.reduce((sum,row)=>sum+numeric(row[3]),0),6064,'CEFR ready counts cover only translated words');
+api.setGameFilters('technology','all');
+const categoryLevels=[...api.cefrOptions().matchAll(/<option value="(A1|A2|B1|B2|C1|C2)"[^>]*>.*?\(([\d.]+) total · ([\d.]+) siap latihan\)<\/option>/g)];
+assert.equal(categoryLevels.reduce((sum,row)=>sum+numeric(row[2]),0),3000,'category selection narrows CEFR total counts');
+assert.equal(categoryLevels.reduce((sum,row)=>sum+numeric(row[3]),0),0,'category selection keeps pending words out of game-ready counts');
 assert(api.validBackup(fresh),'a full backup with pending candidates remains valid');
 const bytes=Buffer.byteLength(JSON.stringify(fresh));
 assert(bytes<20*1024*1024,`fresh full state fits 20 MiB cloud sync limit (${bytes} bytes)`);
-console.log(`PASS: 24,064 unique seed entries; 18,000 candidates; additive V9 migration; user-state/deletion/collision safety; category registration; practice gating; backup validation; ${bytes} byte default snapshot`);
+console.log(`PASS: 24,064 unique seed entries; 18,000 candidates; additive V9 migration; user-state/deletion/collision safety; category registration; practice gating; category/CEFR total-vs-ready counts; backup validation; ${bytes} byte default snapshot`);

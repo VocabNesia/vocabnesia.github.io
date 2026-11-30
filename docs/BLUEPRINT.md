@@ -108,3 +108,7 @@ Migrasi V8 menambahkan record kategori secara aditif. Migrasi V9 hanya mengisi C
 ### V4.8 — QA dan batas editorial
 
 Smoke tests memeriksa hitungan tepat 3.000 per koleksi, distribusi CEFR, detail pada kartu, migrasi dari V8, level/kategori pengguna yang sudah dipilih, kata yang telah dihapus, filter latihan untuk kandidat tanpa arti, backup, dan batas ukuran snapshot. Pemeriksaan fungsi ini belum menggantikan uji native IndexedDB pada origin produksi atau sinkronisasi Supabase nyata. Sebanyak 16.222 level adalah estimasi bidang; 1.778 cocok kata+POS pada daftar umum tetapi belum diverifikasi untuk sense khusus. Semua 18.000 arti Indonesia dan contoh kalimat tetap menunggu proses editorial. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md` dan `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json` untuk distribusi lengkap.
+
+## V4.8.1 — Visibilitas jumlah klasifikasi di permainan
+
+Menu kategori dan level CEFR sekarang membedakan jumlah total di kamus dari jumlah yang siap latihan. Ini membuat 18.000 kandidat yang sudah berkategori dan berlevel namun belum memiliki arti Indonesia terlihat jelas, tanpa memasukkannya ke permainan atau metrik pembelajaran. Tes V9 memeriksa total 24.064, jumlah siap latihan 6.064, enam koleksi baru masing-masing 3.000/0, serta jumlah CEFR saat kategori dipilih. Tidak ada record atau klasifikasi seed yang diubah.
