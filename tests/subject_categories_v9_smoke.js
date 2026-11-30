@@ -5,6 +5,10 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const translationAsset = fs.readFileSync(path.join(__dirname, '../data/subject-translation-drafts-v1.js'), 'utf8');
+const translationContext = vm.createContext({ window: {} });
+vm.runInContext(translationAsset, translationContext);
+const translationMap = translationContext.window.VocabNesiaSubjectMeanings;
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
   const start = executable.indexOf(startText);
@@ -27,7 +31,7 @@ const functions = [
   extract('function statsForecast(', 'function statsGroupRows('),
   extract('function statsGroupRows(', 'function statsHardWords('),
 ];
-const context = vm.createContext({ seed, structuredClone, console });
+const context = vm.createContext({ seed, structuredClone, console, window: { VocabNesiaSubjectMeanings: translationMap } });
 vm.runInContext(`
 const MASTER_VERSION=9;
 const seedById=new Map(seed.map(w=>[w.id,w]));
@@ -44,7 +48,7 @@ let gameScope='all',gameCategory='all',gameCefr='all';
 let data;
 ${functions.join('\n')}
 globalThis.api={
-  syncMaster,categoryMigrate,validBackup,translationPending,
+  syncMaster,categoryMigrate,validBackup,translationPending,applySubjectTranslationDrafts,stripSubjectTranslationDrafts,
   setData:x=>{data=x},getData:()=>data,
   gamePool:(s='all',c='all',l='all')=>gamePool(s,c,l),
   categoryOptions:()=>gameCategoryOptions(),cefrOptions:()=>gameCefrOptions(),
@@ -59,6 +63,7 @@ const norm = s => String(s ?? '').normalize('NFKC').trim().toLowerCase().replace
 const prefixes = ['TEC','ENG','MAT','HUM','ART','SOC'];
 const subject = seed.filter(w => prefixes.some(prefix => w.id.startsWith(prefix + '-')));
 assert.equal(seed.length, 24064);
+assert.equal(Object.keys(translationMap).length, 18000, 'static sidecar supplies 18,000 translations');
 assert.equal(subject.length, 18000);
 assert.equal(new Set(seed.map(w=>w.id)).size, 24064);
 assert.equal(new Set(seed.map(w=>norm(w.word))).size, 24064);
@@ -121,36 +126,44 @@ api.syncMaster(deletedV8);
 assert(!deletedV8.words.some(w=>w.id===subject[0].id),'a candidate deleted before V9 is not restored');
 
 const blank=state.words.find(w=>w.id==='TEC-0003');
-assert(api.translationPending(blank));
+assert(api.translationPending(blank),'stored seed state remains blank before the static overlay');
 api.setData(state);
-assert(!api.gamePool('all','all','all').some(w=>w.id===blank.id),'untranslated candidates stay out of games');
-assert(!api.dailyChallengeIds().includes(blank.id),'untranslated candidates stay out of Daily Challenge');
-assert.equal(api.mastery(state.words).total,state.words.length-17998,'mastery counts only translated learning-ready words');
-assert(api.grouped(state.words).every(row=>row.key!=='technology'),'pending candidates do not inflate mastery by category');
-blank.meaning_id='terjemahan ditinjau';
-assert(!api.translationPending(blank),'a supplied Indonesian meaning unlocks learning eligibility');
+assert(!api.gamePool('all','all','all').some(w=>w.id===blank.id),'untranslated candidates are gated before the overlay');
+assert(!api.dailyChallengeIds().includes(blank.id),'untranslated candidates are gated from Daily Challenge before the overlay');
+api.applySubjectTranslationDrafts(state);
+assert(!api.translationPending(blank),'static Indonesian definition draft makes the candidate practice-ready');
 assert(api.gamePool('all','all','all').some(w=>w.id===blank.id));
-assert.equal(api.mastery(state.words).total,state.words.length-17997);
+assert(api.dailyChallengeIds().length>0&&api.dailyChallengeIds().every(id=>state.words.some(w=>w.id===id&&w.meaning_id)));
+assert.equal(api.mastery(state.words).total,state.words.length,'mastery includes every learning-ready translated candidate');
+assert(api.grouped(state.words).some(row=>row.key==='technology'),'translated candidates can appear in category mastery');
+const explicitMeaning={...subject[1],meaning_id:'arti yang dipilih pengguna'};
+api.applySubjectTranslationDrafts({words:[explicitMeaning]});
+assert.equal(explicitMeaning.meaning_id,'arti yang dipilih pengguna','a user translation is never overwritten');
+const persistedState=api.stripSubjectTranslationDrafts(structuredClone(state));
+assert(persistedState.words.filter(w=>translationMap[w.id]).every(w=>w.meaning_id===''&&!w.translation_method),'static draft text is excluded from persisted records');
+assert.equal(persistedState.words.find(w=>w.id==='U-private').meaning_id,'arti pribadi');
+assert.equal(persistedState.words.find(w=>w.id==='U-collision').meaning_id,'arti milik pengguna');
 
 const fresh={version:1,seedVersion:9,categoryVersion:0,categories:[],defaultCategory:'personal',words:seed.map(w=>{const x={...w,added:'',favorite:false};if(!/^subject_candidate_/.test(w.source_status||'')){x.example_en=w.example_en||'';x.example_id=w.example_id||''}return x}),reviews:{},activity:{},goal:10};
 api.categoryMigrate(fresh);
+api.applySubjectTranslationDrafts(fresh);
 api.setData(fresh);
 const categoriesUi=api.categoryOptions();
-assert(categoriesUi.includes('Semua kategori (24.064 total · 6.064 siap latihan)'), 'all category counts show dictionary size and playable size separately');
-for(const name of ['Technology','Engineering','Mathematics','Humanities','Arts','Social Sciences']) assert(categoriesUi.includes(`${name} (3.000 total · 0 siap latihan)`),`${name} shows its categorized pending words`);
+assert(categoriesUi.includes('Semua kategori (24.064 total · 24.064 siap latihan)'), 'all category counts include the static gloss overlay');
+for(const name of ['Technology','Engineering','Mathematics','Humanities','Arts','Social Sciences']) assert(categoriesUi.includes(`${name} (3.000 total · 3.000 siap latihan)`),`${name} is fully ready for practice`);
 assert(categoriesUi.includes('IELTS (3.064 total · 3.064 siap latihan)'));
 assert(categoriesUi.includes('Science (3.000 total · 3.000 siap latihan)'));
 const levelUi=api.cefrOptions();
-const levelRows=[...levelUi.matchAll(/<option value="(A1|A2|B1|B2|C1|C2)"[^>]*>.*?\(([\d.]+) total · ([\d.]+) siap latihan\)<\/option>/g)];
+const levelRows=[...levelUi.matchAll(/<option value="(A1|A2|B1|B2|C1|C2)"[^>]*>.*?\((\d[\d.]*) total · (\d[\d.]*) siap latihan\)<\/option>/g)];
 const numeric=s=>Number(s.replace(/\./g,''));
 assert.equal(levelRows.length,6,'all six CEFR levels appear with counts');
 assert.equal(levelRows.reduce((sum,row)=>sum+numeric(row[2]),0),24064,'CEFR totals cover the whole dictionary');
-assert.equal(levelRows.reduce((sum,row)=>sum+numeric(row[3]),0),6064,'CEFR ready counts cover only translated words');
+assert.equal(levelRows.reduce((sum,row)=>sum+numeric(row[3]),0),24064,'all CEFR-assigned words are available for practice');
 api.setGameFilters('technology','all');
-const categoryLevels=[...api.cefrOptions().matchAll(/<option value="(A1|A2|B1|B2|C1|C2)"[^>]*>.*?\(([\d.]+) total · ([\d.]+) siap latihan\)<\/option>/g)];
-assert.equal(categoryLevels.reduce((sum,row)=>sum+numeric(row[2]),0),3000,'category selection narrows CEFR total counts');
-assert.equal(categoryLevels.reduce((sum,row)=>sum+numeric(row[3]),0),0,'category selection keeps pending words out of game-ready counts');
-assert(api.validBackup(fresh),'a full backup with pending candidates remains valid');
-const bytes=Buffer.byteLength(JSON.stringify(fresh));
-assert(bytes<20*1024*1024,`fresh full state fits 20 MiB cloud sync limit (${bytes} bytes)`);
-console.log(`PASS: 24,064 unique seed entries; 18,000 candidates; additive V9 migration; user-state/deletion/collision safety; category registration; practice gating; category/CEFR total-vs-ready counts; backup validation; ${bytes} byte default snapshot`);
+const categoryLevels=[...api.cefrOptions().matchAll(/<option value="(A1|A2|B1|B2|C1|C2)"[^>]*>.*?\((\d[\d.]*) total · (\d[\d.]*) siap latihan\)<\/option>/g)];
+assert.equal(categoryLevels.reduce((sum,row)=>sum+numeric(row[2]),0),3000,'category selection narrows CEFR totals');
+assert.equal(categoryLevels.reduce((sum,row)=>sum+numeric(row[3]),0),3000,'all Technology words are ready');
+assert(api.validBackup(persistedState),'a snapshot without static glosses remains a valid backup');
+const bytes=Buffer.byteLength(JSON.stringify(api.stripSubjectTranslationDrafts(structuredClone(fresh))));
+assert(bytes<20*1024*1024,`default snapshot with sidecar stripped fits 20 MiB (${bytes} bytes)`);
+console.log(`PASS: 24,064 unique seed entries; 18,000 static drafts; additive V9 migration; user-state/deletion/collision safety; ready game/Daily Challenge/mastery pools; all category/CEFR counts; backup validation; ${bytes} byte default snapshot`);

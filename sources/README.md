@@ -29,6 +29,12 @@ This directory contains the source snapshots used to build the lexical fields. S
 - `sources/cefr/octanove-vocabulary-profile-c1c2-1.0.csv` is the Octanove Vocabulary Profile C1/C2 list, redistributed by Open Language Profiles under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Attribute Octanove Vocabulary Profile and Open Language Profiles; adaptations must retain the same license.
 - VocabNesia normalizes spelling and part-of-speech labels, matches headwords and POS where possible, and records these labels in `data/cefr-classification.csv`. Estimated rows are generated separately and are not represented as upstream ratings. Details and method: `docs/CEFR_CLASSIFICATION.md`.
 
+## OPUS-MT English-to-Indonesian translation drafts
+
+- Runtime sidecar: `data/subject-translation-drafts-v1.js`; generated offline from OEWN glosses with Argos package `translate-en_id-1_9` (Argos Translate 1.11.0, package/model 1.9).
+- The package README identifies OPUS-MT English–Indonesian v1.0 by Jörg Tiedemann and Santhosh Thottingal and states the model is CC BY 4.0. Retain the attribution and disclose that VocabNesia adapted OEWN definitions into machine-translation drafts. See `THIRD_PARTY_NOTICES.md` for upstream links and citation.
+- These outputs have not received human review. They are runtime study clues, not verified dictionary translations; examples remain absent. The static sidecar is joined by seed ID and lemma and is excluded from account snapshots.
+
 ## Limitations
 
 These sources enrich only the explicitly identified fields. They do not independently verify the 3,064 Indonesian meanings, older definitions/examples, source bibliography, copyright of pre-existing example sentences, or suitability for every sense. Empty/ambiguous results are retained with status; the pipeline does not infer a missing antonym or select among ambiguous senses.

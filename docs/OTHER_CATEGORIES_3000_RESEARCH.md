@@ -1,7 +1,7 @@
 # Draf kosakata 18.000 untuk Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences
 
-Tanggal pembuatan: 30 November 2026  
-Status: **18.000 kandidat dimuat dalam kamus aktif V4.8 dengan kategori, topik, kelas kata, definisi, sumber, dan CEFR; arti Indonesia serta contoh belum diisi atau disetujui editorial.**
+Tanggal pembaruan: 1 Desember 2026
+Status: **18.000 kandidat kini dapat dilatih menggunakan draf terjemahan definisi Indonesia. Terjemahan, level estimasi, dan pengelompokan kategori tetap memerlukan tinjauan editor.**
 
 ## Cakupan dan jumlah
 
@@ -15,7 +15,7 @@ Status: **18.000 kandidat dimuat dalam kamus aktif V4.8 dengan kategori, topik, 
 | Social Sciences | Ilmu Sosial | 3.000 | 1.100 | 410 | 1.490 |
 | **Total** |  | **18.000** | **4.760** | **2.038** | **11.202** |
 
-Setiap kategori berisi 3.000 lema unik; seluruh 18.000 lema juga unik setelah normalisasi sederhana huruf besar/kecil dan spasi tepi. Generator mengecualikan 3.064 entri seed lama dan 3.000 draf Science yang sudah ada. Ini adalah hitungan draf, bukan klaim bahwa 18.000 entri telah diterjemahkan atau disetujui pakar.
+Setiap kategori berisi 3.000 lema unik; seluruh 18.000 lema juga unik setelah normalisasi sederhana huruf besar/kecil dan spasi tepi. Generator mengecualikan 3.064 entri seed lama dan 3.000 draf Science yang sudah ada. Ini adalah hitungan kandidat bidang, bukan klaim bahwa seluruh penempatan kategori dan sense telah disetujui pakar.
 
 ## Dasar pengelompokan
 
@@ -38,11 +38,11 @@ Penetapan subtopik dibuat otomatis dari pola lema, definisi, dan kelas lexfile W
 
 Label tersebut adalah jejak metode, **bukan tingkat validasi**. Pengambilan sampai 3.000 membuat 11.202 dari 18.000 entri berada pada jalur `definition_match`; pemeriksaan bidang dan sense individual masih menjadi pekerjaan penting. Beberapa subtopik juga jauh di bawah kuota rencana dan sisanya dialihkan oleh generator ke subtopik lain. Periksa distribusi lengkap di `data/category_drafts/manifest.json`.
 
-CEFR pada draft kini dipublikasikan di kartu kamus beserta status rujukan/perkiraan: 1.548 cocok kata+kelas kata dengan CEFR-J 1.5, 230 cocok dengan Octanove C1/C2 1.0, dan 16.222 merupakan estimasi kosakata bidang khusus. Kecocokan terhadap daftar level umum belum memastikan tingkat kesulitan sense akademik/teknis; label level tetap memerlukan tinjauan. Arti Indonesia, contoh Inggris, dan terjemahan contoh masih kosong. Karena itu 18.000 kandidat dapat dicari tetapi belum siap untuk latihan.
+CEFR pada draft kini dipublikasikan di kartu kamus beserta status rujukan/perkiraan: 1.548 cocok kata+kelas kata dengan CEFR-J 1.5, 230 cocok dengan Octanove C1/C2 1.0, dan 16.222 merupakan estimasi kosakata bidang khusus. Kecocokan terhadap daftar level umum belum memastikan tingkat kesulitan sense akademik/teknis; label level tetap memerlukan tinjauan. Seluruh 18.000 definisi Inggris kini memiliki draf terjemahan Indonesia yang disediakan oleh model offline OPUS-MT en→id. Terjemahan tersebut bukan hasil penyuntingan manusia dan tidak dianggap sebagai padanan kamus final. Contoh Inggris/Indonesia belum tersedia.
 
 ## Status penggunaan di aplikasi dan pekerjaan review
 
-Semua 18.000 record hadir sebagai kandidat di seed aktif V9 dengan ID tetap (`TEC`, `ENG`, `MAT`, `HUM`, `ART`, `SOC`). Istilah dan definisi Inggris dapat dicari; kartu menandai “Kandidat · perlu ditinjau” dan “Terjemahan belum tersedia”, serta menampilkan ID/atribusi OEWN. Arti Indonesia dan contoh tidak dikarang. CEFR diambil dari draft/profil level dan ditandai sebagai rujukan atau perkiraan. Kandidat tanpa arti tidak tersedia di permainan, Tantangan Harian, hitungan mastery, atau forecast. Setelah editor menambahkan arti Indonesia melalui form kamus, record menjadi dapat dilatih; data kategori, definisi, dan sumber tetap tersimpan.
+Semua 18.000 record hadir sebagai kandidat di seed aktif V9 dengan ID tetap (`TEC`, `ENG`, `MAT`, `HUM`, `ART`, `SOC`). Asset statis `data/subject-translation-drafts-v1.js` berisi terjemahan Indonesia atas definisi OEWN untuk seluruh ID+lema yang cocok. Asset dimuat di memori aplikasi, sehingga enam koleksi (masing-masing 3.000) kini siap untuk permainan, Tantangan Harian, mastery, dan forecast. Kartu tetap memberi label “Kandidat · perlu ditinjau” dan “Draf mesin · perlu ditinjau”, serta menampilkan ID/atribusi OEWN dan CEFR. `meaning_id` runtime berisi terjemahan definisi lengkap, bukan selalu padanan lema singkat. Contoh Inggris/Indonesia belum tersedia. Terjemahan tidak disimpan pada record IndexedDB atau snapshot cloud; arti pribadi yang sudah ada tetap menang dan kata yang telah dihapus tidak dipulihkan.
 
 Urutan review yang disarankan:
 
@@ -52,10 +52,16 @@ Urutan review yang disarankan:
 4. Tentukan CEFR hanya setelah sumber/penilai yang sesuai tersedia.
 5. Pertahankan atribusi OEWN CC BY 4.0 saat mengubah atau mengekspor data.
 
-Riset CSV/JSON di `data/category_drafts/` tetap menyimpan jejak pemilahan, CEFR kandidat, dan kolom asal yang lebih rinci; seed runtime memakai bentuk ringkas agar snapshot default tetap di bawah batas cloud sync 20 MiB. Kartu menunjukkan level CEFR, kelas kata, kategori/topik, jenis kecocokan otomatis, definisi Inggris, dan atribusi sumber. Hitungan final dan kebijakan migrasi ada di `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`.
+Riset CSV/JSON di `data/category_drafts/` tetap menyimpan jejak pemilahan, CEFR kandidat, dan kolom asal yang lebih rinci. Terjemahan runtime dipisahkan sebagai asset statis untuk menjaga ukuran IndexedDB, backup, dan sinkronisasi di bawah batas 20 MiB. Kartu menunjukkan arti/definisi Indonesia draft, level CEFR, kelas kata, kategori/topik, jenis kecocokan otomatis, definisi Inggris, dan atribusi sumber. Hitungan final dan kebijakan aman ada di `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`.
 
 Migrasi V8 menambahkan record koleksi dengan `introduced_version: 8`. Migrasi V9 mengisi CEFR hanya bila record seed yang sama (ID dan lema cocok) belum memiliki level. Level dan kategori eksplisit yang sudah dipilih pengguna tetap ada; kata yang dihapus tidak dipulihkan. Jika ID/lema kandidat berbenturan dengan record pribadi, record pengguna menang dan seed duplikat dilewati. Tidak ada reset IndexedDB, progres, favorit, XP, riwayat, atau data akun.
 
+
+## Terjemahan definisi Indonesia
+
+Pada 1 Desember 2026, 18.000 definisi Inggris diterjemahkan secara offline memakai paket Argos `translate-en_id-1_9` (OPUS-MT English–Indonesian v1.0). Untuk memberi konteks sense, masukan yang diterjemahkan adalah definisi OEWN; teks hasil disajikan sebagai draf arti/definisi Indonesia. Implementasi model dapat menghasilkan terjemahan canggung, istilah yang tidak diterjemahkan, atau kesalahan makna; tidak ada klaim tinjauan penutur asli/leksikografer. Asset `data/subject-translation-drafts-v1.js` mencatat setiap ID, lema, dan arti draf serta hash model di dokumentasi audit.
+
+Aplikasi hanya menambahkan arti draf di memori bila ID dan lema record yang masih ada cocok dengan seed. Arti pengguna yang sudah diisi tidak tertimpa. Asset tidak menambah `MASTER_VERSION`, tidak menulis terjemahan ke IndexedDB atau snapshot cloud, dan tidak menghidupkan kembali kata yang dihapus. Backup tetap ringkas; instalasi baru maupun pengguna lama menerima asset yang sama setelah cache aplikasi diperbarui. Contoh Inggris/Indonesia masih kosong dan tidak dipakai sebagai syarat latihan.
 
 ## Distribusi level CEFR yang kini tampil di kamus
 
@@ -69,6 +75,6 @@ Migrasi V8 menambahkan record koleksi dengan `introduced_version: 8`. Migrasi V9
 | Social Sciences | 30 | 44 | 85 | 69 | 1.464 | 1.308 | 262 | 2.738 |
 | **Total** | **296** | **332** | **497** | **423** | **9.209** | **7.243** | **1.778** | **16.222** |
 
-Di antara 1.778 kecocokan rujukan, 1.548 berasal dari CEFR-J 1.5 dan 230 dari Octanove C1/C2 1.0. Kelas kata, definisi sumber dan ID synset tetap pada setiap entri. POS saat ini terutama noun: 17.200 noun, 447 verb, dan 353 adjective; pembagian tersebut mencerminkan dataset OEWN yang terpilih, bukan kuota POS yang seimbang. Arti/terjemahan contoh/contoh Inggris masih 0/18.000 untuk setiap jenis.
+Di antara 1.778 kecocokan rujukan, 1.548 berasal dari CEFR-J 1.5 dan 230 dari Octanove C1/C2 1.0. Kelas kata, definisi sumber dan ID synset tetap pada setiap entri. POS saat ini terutama noun: 17.200 noun, 447 verb, dan 353 adjective; pembagian tersebut mencerminkan dataset OEWN yang terpilih, bukan kuota POS yang seimbang. Draf terjemahan definisi Indonesia: 18.000/18.000; contoh Inggris dan terjemahan contoh: 0/18.000. Semua draf arti/CEFR/kategori harus diperiksa sebelum dianggap terverifikasi.
 
 **Catatan penggunaan level:** CEFR mengukur kemahiran bahasa umum, bukan kompetensi di bidang STEM/humaniora. Level A1–C2 yang berasal dari daftar umum atau estimasi bidang harus dibaca sebagai petunjuk awal, bukan keputusan final per sense atau prasyarat keahlian. Semua kartu membedakan rujukan dan perkiraan serta menyediakan catatan bahwa sense masih perlu ditinjau.

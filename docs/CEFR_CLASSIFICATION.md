@@ -65,3 +65,19 @@ Setiap satu dari 18.000 kandidat Technology, Engineering, Mathematics, Humanitie
 Dari 1.778 rujukan kata+POS, 1.548 cocok dengan CEFR-J 1.5 dan 230 dengan Octanove C1/C2 1.0. Rujukan tersebut belum memastikan level sense teknis/akademik. Sebanyak 16.222 level lain merupakan estimasi istilah bidang; bukan penilaian resmi. Secara POS, bank saat ini memiliki 17.200 noun, 447 verb, dan 353 adjective; distribusi POS mengikuti hasil seleksi lema, belum diseimbangkan.
 
 Arti Indonesia, contoh Inggris, dan terjemahan contoh masih kosong untuk seluruh 18.000 kandidat. Mereka dapat dicari dan dikelola tetapi belum ikut permainan, Tantangan Harian, atau metrik mastery sampai arti tersedia. Detail metode kategorisasi, daftar subtopik, kecocokan sumber, dan kebijakan migrasi ada di `docs/OTHER_CATEGORIES_3000_RESEARCH.md` serta `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`. Migrasi V9 mengisi level kandidat yang kosong tanpa menimpa level/kategori yang diatur pengguna dan tidak memulihkan kata yang telah dihapus.
+
+## Tambahan untuk enam koleksi subject (seed V9)
+
+Enam koleksi STEM dan humaniora juga memiliki label CEFR pada semua 18.000 istilah. Hasil per kategori:
+
+| Kategori | A1 | A2 | B1 | B2 | C1 | C2 | Rujukan kata+POS | Estimasi bidang |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Technology | 44 | 50 | 69 | 67 | 1.369 | 1.401 | 260 | 2.740 |
+| Engineering | 72 | 69 | 85 | 88 | 1.585 | 1.101 | 364 | 2.636 |
+| Mathematics | 61 | 76 | 115 | 76 | 1.337 | 1.335 | 363 | 2.637 |
+| Humanities | 54 | 58 | 81 | 73 | 1.832 | 902 | 314 | 2.686 |
+| Arts | 35 | 35 | 62 | 50 | 1.622 | 1.196 | 215 | 2.785 |
+| Social Sciences | 30 | 44 | 85 | 69 | 1.464 | 1.308 | 262 | 2.738 |
+| **Total** | **296** | **332** | **497** | **423** | **9.209** | **7.243** | **1.778** | **16.222** |
+
+Dari 1.778 level rujukan kata+POS, 1.548 cocok dengan CEFR-J 1.5 dan 230 dengan Octanove C1/C2 1.0. Semua 16.222 level lain adalah estimasi bidang khusus. Daftar rujukan umum tidak mengukur kesulitan sense teknis secara langsung; setiap level perlu ditinjau sebelum menjadi klaim penempatan atau capaian CEFR. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md` dan audit JSON untuk rincian metode.

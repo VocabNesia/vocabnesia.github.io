@@ -1,5 +1,5 @@
 {
-  "app_version": "4.8",
+  "app_version": "4.12.0",
   "master_version": 9,
   "base_seed_count": 6064,
   "new_subject_count": 18000,
@@ -45,8 +45,10 @@
         "lemma_match": 721,
         "synset_synonym": 237
       },
-      "meaning_translated": 0,
-      "examples_written": 0
+      "meaning_translated": 3000,
+      "examples_written": 0,
+      "meaning_draft": 3000,
+      "meaning_reviewed": 0
     },
     "engineering": {
       "count": 3000,
@@ -86,8 +88,10 @@
         "lemma_match": 662,
         "synset_synonym": 369
       },
-      "meaning_translated": 0,
-      "examples_written": 0
+      "meaning_translated": 3000,
+      "examples_written": 0,
+      "meaning_draft": 3000,
+      "meaning_reviewed": 0
     },
     "mathematics": {
       "count": 3000,
@@ -128,8 +132,10 @@
         "lemma_match": 994,
         "synset_synonym": 465
       },
-      "meaning_translated": 0,
-      "examples_written": 0
+      "meaning_translated": 3000,
+      "examples_written": 0,
+      "meaning_draft": 3000,
+      "meaning_reviewed": 0
     },
     "humanities": {
       "count": 3000,
@@ -169,8 +175,10 @@
         "lemma_match": 698,
         "synset_synonym": 320
       },
-      "meaning_translated": 0,
-      "examples_written": 0
+      "meaning_translated": 3000,
+      "examples_written": 0,
+      "meaning_draft": 3000,
+      "meaning_reviewed": 0
     },
     "arts": {
       "count": 3000,
@@ -209,8 +217,10 @@
         "lemma_match": 585,
         "synset_synonym": 237
       },
-      "meaning_translated": 0,
-      "examples_written": 0
+      "meaning_translated": 3000,
+      "examples_written": 0,
+      "meaning_draft": 3000,
+      "meaning_reviewed": 0
     },
     "social_sciences": {
       "count": 3000,
@@ -250,13 +260,15 @@
         "lemma_match": 1100,
         "synset_synonym": 410
       },
-      "meaning_translated": 0,
-      "examples_written": 0
+      "meaning_translated": 3000,
+      "examples_written": 0,
+      "meaning_draft": 3000,
+      "meaning_reviewed": 0
     }
   },
   "migration_policy": "Introduced once at seedVersion 8. Existing deleted or same-spelling personal records are never replaced; matching user entries remain untouched. Existing reviews/favorites/activity/XP/default category/other seed enrichment remain intact. Category registry auto-registers the new subject collections.",
-  "practice_policy": "Entries without Indonesian meanings remain visible/searchable but are excluded from games, Daily Challenge, mastery and forecast until translated.",
-  "translation_complete": false,
+  "practice_policy": "All 18,000 subject candidates have nonempty machine-draft Indonesian definition clues in a static release asset and are eligible for games, Daily Challenge, mastery, and forecast. The runtime joins only an extant record with a matching seed ID and lemma. Personal meanings are preserved. The static asset is not written to IndexedDB/cloud snapshots; deleted records are not restored. Draft labels remain visible and human review is required.",
+  "translation_complete": true,
   "editorial_review_complete": false,
   "source": "Open English WordNet 2025; CC BY 4.0; subject matching automated and unverified",
   "source_dataset_sha256": "e5b579050b7538e6d301489bf050c83814e25fb6785c55004172bee7de19e5a4",
@@ -274,9 +286,25 @@
     "estimate": 16222
   },
   "cefr_policy": "CEFR-J 1.5 and Octanove matches require exact word+POS but still need sense-specific review; all other levels are estimates for specialized field vocabulary. Every card marks source vs estimate and provides the review caveat.",
-  "metadata_policy": "V9 adds CEFR level/method to the active seed, plus a visible category-match method. Existing user CEFR values/categories are preserved; only missing CEFR metadata is filled for the matching seed ID+lemma. Deleted records are not recreated.",
+  "metadata_policy": "Seed V9 CEFR, category, topic, POS, English definition, source, and IDs remain unchanged. No MASTER_VERSION migration is run. The static translation sidecar overlays only missing meaning_id values in memory on an ID+lemma match; it does not change personal meaning values, CEFR/category choices, learning records, favorites, XP, activity, or deleted entries.",
   "examples_complete": false,
   "part_of_speech_complete": true,
   "subcategory_complete": true,
-  "english_definition_complete": true
+  "english_definition_complete": true,
+  "translation_draft_complete": true,
+  "translation_review_complete": false,
+  "translation_draft_count": 18000,
+  "translation_empty_count": 0,
+  "translation_truncated_to_field_limit_count": 22,
+  "translation_asset_path": "data/subject-translation-drafts-v1.js",
+  "translation_asset_sha256": "57037d0648fcf729d484984e1c189a566c5e48279de5a30e7d3600807b5186c9",
+  "translation_asset_bytes": 1923992,
+  "translation_model_sha256": "dbfd56b9fed768aaf0865ba84325da7d325e127fd8a1aaaaf7c385df98de9a1b",
+  "translation_model": "Argos Translate 1.11.0; package translate-en_id-1_9 (Argos package 1.9); OPUS-MT English–Indonesian v1.0",
+  "translation_model_license": "CC BY 4.0; see THIRD_PARTY_NOTICES.md",
+  "translation_method": "Offline machine translation of each English OEWN definition into an Indonesian draft clue; 25 unchanged outputs were rerun with contextual phrasing; outputs longer than 300 characters were shortened at a word boundary to fit the existing meaning field. No human/editorial review has been completed.",
+  "meaning_field_semantics": "For these six categories, runtime meaning_id is a machine-translated Indonesian definition of the English gloss, not necessarily a concise headword translation.",
+  "default_snapshot_bytes_tested": 20514680,
+  "cloud_snapshot_limit_bytes": 20971520,
+  "snapshot_limit_margin_bytes": 456840
 }

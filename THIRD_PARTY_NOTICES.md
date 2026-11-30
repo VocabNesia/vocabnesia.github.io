@@ -49,6 +49,13 @@ material.
 - **Octanove Vocabulary Profile C1/C2 v1.0.** Source snapshot: `sources/cefr/octanove-vocabulary-profile-c1c2-1.0.csv`, redistributed through [Open Language Profiles](https://github.com/openlanguageprofiles/olp-en-cefrj). Licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Attribute Octanove Vocabulary Profile and Open Language Profiles; adaptations of this profile remain under CC BY-SA 4.0.
 - CEFR source matches and VocabNesia estimates are marked per record as `source:` or `estimate:`. The classification manifest is a derived selection/adaptation; see `docs/CEFR_CLASSIFICATION.md`. These notices do not imply that the other app files are relicensed.
 
+## OPUS-MT English-to-Indonesian machine translation drafts
+
+- **Runtime data:** `data/subject-translation-drafts-v1.js` contains machine-generated Indonesian translations of Open English WordNet 2025 definitions for the six 3,000-word subject collections. It was generated locally with Argos Translate package `translate-en_id-1_9` (Argos package/model version 1.9; Argos Translate runtime 1.11.0).
+- **Model attribution:** the package README identifies OPUS-MT English–Indonesian v1.0, by Jörg Tiedemann and Santhosh Thottingal, and states that the model is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The package is listed in the [official Argos Translate package index](https://github.com/argosopentech/argospm-index/blob/main/index.json); model download: <https://argos-net.com/v1/translate-en_id-1_9.argosmodel>.
+- **Citation:** Jörg Tiedemann and Santhosh Thottingal (2020), [“OPUS-MT — Building open translation services for the World”](https://aclanthology.org/2020.eamt-1/), Proceedings of EAMT 2020.
+- The translated glosses adapt the OEWN definitions above. Preserve both OEWN and OPUS-MT attribution and indicate that VocabNesia generated machine translation drafts. Translation output has not been human-reviewed and may be inaccurate or awkward; the app marks it “Draf mesin · perlu ditinjau.”
+
 ## Existing vocabulary records and other dependencies
 
 The repository also contains legacy vocabulary, definitions, translations,

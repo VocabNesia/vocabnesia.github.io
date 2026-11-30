@@ -7,6 +7,9 @@ const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const seedMatch = html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/);
 assert(seedMatch, 'embedded seed exists');
 const seed = JSON.parse(seedMatch[1]);
+const sidecarText = fs.readFileSync(path.join(__dirname, '../data/subject-translation-drafts-v1.js'), 'utf8');
+const sidecarContext = vm.createContext({ window: {} });
+vm.runInContext(sidecarText, sidecarContext);
 assert.equal(seed.length, 24064);
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 
@@ -37,7 +40,7 @@ const functions = [
   extract('function biCSV(rows)', 'function biScreen'),
 ];
 
-const context = vm.createContext({ seed, structuredClone, console });
+const context = vm.createContext({ seed, structuredClone, console, window: sidecarContext.window });
 vm.runInContext(`
 const MASTER_VERSION=9;
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');

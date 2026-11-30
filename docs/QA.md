@@ -117,3 +117,12 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - `node --check ui-locales.js` lulus setelah penambahan pilihan 14 locale dan tabel terjemahan offline.
 - Selector bahasa berada di Data & pengaturan; pilihan disimpan pada localStorage dengan kunci tersendiri dan tidak mengubah record kamus maupun data belajar. Locale halaman diperbarui, termasuk RTL untuk Arab dan Urdu; service worker menyertakan berkas locale.
 - Belum dilakukan uji browser visual, uji IndexedDB produksi, atau peninjauan penutur asli. Terjemahan berfokus pada navigasi dan alur inti; sejumlah teks khusus, konten kamus, dan teks dinamis masih memakai bahasa sumber. Uji otomatis fitur tidak dijalankan.
+
+
+## V4.12.0 — Terjemahan draf dan latihan untuk enam koleksi subject
+
+- Asset `data/subject-translation-drafts-v1.js` memetakan tepat 18.000 ID+lema: 3.000 per Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences. Semua 18.000 keluaran tidak kosong, seluruh `meaning_id` dibatasi maksimal 300 karakter, dan tidak ada terjemahan yang sama persis dengan definisi Inggris.
+- Terjemahan dibuat lokal dengan Argos Translate 1.11.0 / paket OPUS-MT English–Indonesian v1.0. Ini adalah draf terjemahan definisi, bukan terjemahan lema yang disetujui editor; hasil berlabel perlu ditinjau. Contoh Inggris/Indonesia belum dibuat; CEFR sudah ada tetapi 16.222 level tetap estimasi.
+- Overlay hanya berlaku saat ID dan lema di data runtime cocok dengan seed. Ia tidak menaikkan `MASTER_VERSION`, menulis arti ke IndexedDB/cloud snapshot, menimpa arti pengguna, mengubah kategori/CEFR, atau memulihkan kata yang dihapus. Backup diserialisasi setelah arti statis dikeluarkan.
+- Service worker menyimpan asset agar tersedia setelah cache rilis baru aktif. Node smoke test dan syntax check memverifikasi jumlah/ID/lema, hitungan siap latihan 24.064 total dan 3.000 tiap koleksi, filter CEFR, Daily Challenge, mastery, konflik arti pengguna, proteksi hapus, backup 20.514.680 byte (<20 MiB; margin 456.840 byte), serta tidak adanya penambahan ukuran snapshot oleh sidecar.
+- Belum diuji pada IndexedDB production-origin atau project Supabase nyata. Seluruh 18.000 draf, pemetaan subjek otomatis (11.202/18.000 context-match), dan estimasi CEFR tetap membutuhkan penyuntingan bidang/bahasa.

@@ -101,17 +101,17 @@ Daftar 3.000 masih berstatus **draf untuk review**. Audit menemukan sebagian ent
 
 ## V4.8 — Active subject collections and lexical details
 
-Seed V9 memuat 24.064 record: 3.064 seed lama dalam koleksi IELTS, 3.000 Science, dan masing-masing 3.000 Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences. IELTS tetap hanya label koleksi. Setiap kandidat enam kategori menampilkan kelas kata, kategori/topik, metode pencocokan bidang, definisi Inggris, CEFR beserta status rujukan/perkiraan, dan atribusi OEWN. Arti Indonesia serta contoh belum tersedia. Entri tanpa arti tetap dapat dicari dan dikelola, namun tidak masuk permainan, Tantangan Harian, mastery, atau forecast sampai artinya tersedia.
+Seed V9 memuat 24.064 record: 3.064 seed lama dalam koleksi IELTS, 3.000 Science, dan masing-masing 3.000 Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences. IELTS tetap hanya label koleksi. Setiap kandidat enam kategori menampilkan kelas kata, kategori/topik, metode pencocokan bidang, definisi Inggris, CEFR beserta status rujukan/perkiraan, atribusi OEWN, dan draf terjemahan definisi Indonesia. Asset terjemahan statis memberi seluruh 18.000 kandidat akses ke permainan, Tantangan Harian, mastery, dan forecast. Draf kategori, level, dan arti tetap perlu tinjauan; contoh Inggris/Indonesia masih belum tersedia.
 
 Migrasi V8 menambahkan record kategori secara aditif. Migrasi V9 hanya mengisi CEFR yang kosong untuk record kandidat dengan ID dan lema yang cocok; level dan kategori yang eksplisit dipilih pengguna tidak ditimpa. Record yang dihapus tidak dipulihkan. Favorit, progres, review, aktivitas, XP, history, dan data akun tetap disimpan. Snapshot default setelah penambahan level berukuran 20.514.668 byte, masih di bawah batas sinkronisasi 20 MiB.
 
 ### V4.8 — QA dan batas editorial
 
-Smoke tests memeriksa hitungan tepat 3.000 per koleksi, distribusi CEFR, detail pada kartu, migrasi dari V8, level/kategori pengguna yang sudah dipilih, kata yang telah dihapus, filter latihan untuk kandidat tanpa arti, backup, dan batas ukuran snapshot. Pemeriksaan fungsi ini belum menggantikan uji native IndexedDB pada origin produksi atau sinkronisasi Supabase nyata. Sebanyak 16.222 level adalah estimasi bidang; 1.778 cocok kata+POS pada daftar umum tetapi belum diverifikasi untuk sense khusus. Semua 18.000 arti Indonesia dan contoh kalimat tetap menunggu proses editorial. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md` dan `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json` untuk distribusi lengkap.
+Smoke tests memeriksa hitungan tepat 3.000 per koleksi, distribusi CEFR, detail kartu, migrasi V8, level/kategori pengguna, kata terhapus, overlay terjemahan berbasis ID+lema, kelayakan permainan, backup ringkas, dan ukuran snapshot. Pemeriksaan fungsi ini belum menggantikan uji native IndexedDB pada origin produksi atau sinkronisasi Supabase nyata. Sebanyak 16.222 level CEFR adalah estimasi bidang; 1.778 kecocokan kata+POS belum diverifikasi untuk sense khusus. Seluruh 18.000 arti merupakan draf terjemahan definisi OPUS-MT dan perlu review; contoh Inggris/Indonesia belum ditambahkan. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md` dan `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json` untuk distribusi lengkap.
 
 ## V4.8.1 — Visibilitas jumlah klasifikasi di permainan
 
-Menu kategori dan level CEFR sekarang membedakan jumlah total di kamus dari jumlah yang siap latihan. Ini membuat 18.000 kandidat yang sudah berkategori dan berlevel namun belum memiliki arti Indonesia terlihat jelas, tanpa memasukkannya ke permainan atau metrik pembelajaran. Tes V9 memeriksa total 24.064, jumlah siap latihan 6.064, enam koleksi baru masing-masing 3.000/0, serta jumlah CEFR saat kategori dipilih. Tidak ada record atau klasifikasi seed yang diubah.
+Menu kategori dan CEFR membedakan jumlah total dan siap latihan. Draf terjemahan statis membuat seluruh 24.064 entri dapat dilatih; enam koleksi baru masing-masing berisi 3.000 kata. Overlay tidak mengubah record IndexedDB, arti pribadi, histori, atau progres. V9 tetap menjadi versi master karena asset tidak menjalankan migrasi seed.
 
 
 ## V4.9.0 — Mulai dari nol

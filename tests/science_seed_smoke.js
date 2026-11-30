@@ -28,9 +28,9 @@ assert.equal(science.filter(w => w.lexical_provenance?.definition_en?.license ==
 assert.equal(science.filter(w => w.example_en).length, 0);
 assert.equal(science.filter(w => w.usage_en).length, 0);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app header does not use IELTS branding');
-assert(html.includes('Arti perlu ditinjau'), 'draft translation status is visible on dictionary cards');
+assert(html.includes('Draf mesin · perlu ditinjau'), 'draft translation status is visible on dictionary cards');
 assert(subjects.every(w => !w.meaning_id && w.definition_en && w.source_synset_id && w.source_status === 'subject_candidate_pending'));
-assert(html.includes('VOCABNESIA 4.8') && html.includes('VocabNesia 4.8 ·'), 'sidebar and footer version labels match');
+assert(html.includes('VOCABNESIA 4.12.0') && html.includes('VocabNesia 4.12.0 ·'), 'sidebar and footer version labels match');
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
@@ -41,7 +41,7 @@ function extract(startText, endText) {
 }
 const categoryFunctions = extract('function categoryEnsure', 'function mergeSeed');
 const syncFunction = extract('function syncMaster(d)', 'function categoryEnsure');
-const context = vm.createContext({ seed, structuredClone, console });
+const context = vm.createContext({ seed, structuredClone, console, window: { VocabNesiaSubjectMeanings: {} } });
 vm.runInContext(`
 const MASTER_VERSION=9;
 const seedById=new Map(seed.map(w=>[w.id,w]));
@@ -73,7 +73,7 @@ assert.equal(state.words.some(w => w.id === deletedLegacyId), false);
 assert.equal(state.words.filter(w => w.category_id === 'ielts').length, 3063);
 assert.equal(state.words.filter(w => w.category_id === 'science').length, 3000);
 for (const category of ['technology','engineering','mathematics','humanities','arts','social_sciences']) assert.equal(state.words.filter(w => w.category_id === category).length, 3000);
-assert.equal(state.categories.find(c => c.id === 'science')?.name, 'Sains');
+assert.equal(state.categories.find(c => c.id === 'science')?.name, 'Science');
 assert.equal(JSON.stringify({favorite:personal.favorite, added:personal.added, review:state.reviews['U-private'], activity:state.activity, xp:state.xp_marker, goal:state.goal}), preserved);
 
 // Once version 7 is committed, later reloads never restore a removed Science word.
@@ -118,7 +118,7 @@ const fresh = {version:1, seedVersion:7, categoryVersion:0, categories:[], defau
 api.categoryMigrate(fresh);
 assert.equal(fresh.words.filter(w => w.category_id === 'ielts').length, 3064);
 assert.equal(fresh.words.filter(w => w.category_id === 'science').length, 3000);
-assert.equal(fresh.categories.find(c => c.id === 'science')?.name, 'Sains');
+assert.equal(fresh.categories.find(c => c.id === 'science')?.name, 'Science');
 assert.equal(fresh.words.length, 24064);
 
 console.log('PASS: 24,064 seed rows, six 3,000-word subject collections, Science review, V4.5/V4.6/V4.8 migrations, user-state preservation, deletion safety, and fresh-install grouping');
