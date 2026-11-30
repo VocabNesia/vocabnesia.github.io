@@ -135,3 +135,13 @@ Ekspor CSV, JSON, XLSX, seed aplikasi, dan audit telah dibangun kembali dari kor
 11. CEFR-J commercial-use contact guidance: https://cefr-j.org/contact_eng.html
 12. Octanove Vocabulary Profile, CC BY-SA 4.0: https://github.com/openlanguageprofiles/olp-en-cefrj
 13. Google Sheets GOOGLETRANSLATE function: https://support.google.com/docs/answer/3093331?hl=en
+
+## Audit ulang level CEFR — 1 Desember 2026
+
+Label awal semua 3.000 entri hanya C1/C2 (721/2.279). Pemeriksaan panjang lema menunjukkan hampir seluruh kata dengan 11 karakter atau lebih masuk C2; panjang kata saja tidak cukup untuk menilai level. Versi koreksi final tidak memakai panjang sebagai dasar C2: A1 4, A2 18, B1 57, B2 95, C1 2.815, dan C2 11.
+
+Urutan sumber: (1) kecocokan exact lemma+POS dengan CEFR-J 1.5 atau Octanove 1.0, 101 entri; (2) estimasi dari 25 tetangga dengan hitungan akademik di daftar frekuensi OANC/Lingevo saat lemma+POS tersedia tetapi tidak ada label rujukan, 122 entri; (3) estimasi sementara C1 untuk 2.777 istilah khusus yang tidak tercakup profil/frekuensi. Kelompok ini belum dipisah per kata; sebagian mungkin lebih tepat B2 atau perlu evaluasi ahli, dan tidak ada C2 yang diputuskan dari panjang ejaan. File `data/science/science-cefr-review.csv` menyimpan level lama/baru, metode, hitungan frekuensi, serta alasan untuk setiap ID.
+
+Model frekuensi diuji pada holdout acak 80/20 dari pasangan profil+POS yang tercatat di OANC: akurasi label tepat 33,71%, galat absolut rata-rata 0,887 level, dan 80,19% berada dalam satu level. Model ini berguna sebagai petunjuk kasar dan tetap berisiko salah pada makna khusus Science. Rubrik 2.777 lema yang tidak cocok dengan profil/frekuensi adalah estimasi editorial; CEFR tidak mempublikasikan level resmi per lema dan ketiadaan dalam korpus kecil bukan bukti level C2. Rujuk `docs/SCIENCE_CEFR_AUDIT.json` untuk jumlah, transisi, hash sumber, dan kebijakan migrasi.
+
+Migrasi aplikasi V11 memperbarui CEFR pada record SCI yang masih membawa metode otomatis Science V9/V10 lama saja. Level yang diedit pengguna atau metode manual tidak ditimpa; migrasi tidak mengubah arti, definisi, POS, tag, ID, progres, favorit, XP, histori, ataupun mengembalikan kata yang dihapus.

@@ -1,0 +1,107 @@
+{
+  "audit_date": "2026-12-01",
+  "scope": "All Science seed records SCI-0001..SCI-3000",
+  "science_count": 3000,
+  "total_active_seed_count": 24064,
+  "previous_level_counts": {
+    "A1": 0,
+    "A2": 0,
+    "B1": 0,
+    "B2": 0,
+    "C1": 721,
+    "C2": 2279
+  },
+  "current_level_counts": {
+    "A1": 4,
+    "A2": 18,
+    "B1": 57,
+    "B2": 95,
+    "C1": 2815,
+    "C2": 11
+  },
+  "evidence_tier_counts": {
+    "science_rubric": 2777,
+    "oanc_estimate": 122,
+    "source": 101
+  },
+  "source_level_counts": {
+    "A1": 4,
+    "A2": 18,
+    "B1": 37,
+    "B2": 23,
+    "C1": 8,
+    "C2": 11
+  },
+  "source_provider_counts": {
+    "Octanove 1.0": 19,
+    "CEFR-J 1.5": 82
+  },
+  "oanc_estimate_level_counts": {
+    "A1": 0,
+    "A2": 0,
+    "B1": 20,
+    "B2": 72,
+    "C1": 30,
+    "C2": 0
+  },
+  "science_rubric_level_counts": {
+    "A1": 0,
+    "A2": 0,
+    "B1": 0,
+    "B2": 0,
+    "C1": 2777,
+    "C2": 0
+  },
+  "old_to_new_level_transitions": {
+    "C1->A1": 4,
+    "C1->A2": 17,
+    "C1->B1": 55,
+    "C1->B2": 90,
+    "C1->C1": 546,
+    "C1->C2": 9,
+    "C2->A2": 1,
+    "C2->B1": 2,
+    "C2->B2": 5,
+    "C2->C1": 2269,
+    "C2->C2": 2
+  },
+  "changed_level_count": 2452,
+  "profile_sources": {
+    "cefr_j": "CEFR-J Wordlist 1.5, exact lemma+POS; source sense may differ",
+    "octanove": "Octanove Vocabulary Profile C1/C2 1.0, exact lemma+POS; source sense may differ"
+  },
+  "frequency_source": {
+    "name": "Lingevo written frequency list derived from OANC",
+    "file": "sources/lingevo/oanc_wordfreq_written.csv",
+    "sha256": "855339c4623c94dd106e9f967e7b018f450019f97e0d8bf3eae27fc39f83e6e7",
+    "rows": 31754,
+    "method": "Academic subcorpus frequency neighbours; k=25, exact POS; only used when no exact CEFR profile match exists",
+    "validation": {
+      "method": "random 80/20 holdout, seed 20261201, exact POS neighbours, k=25",
+      "training_rows": 6647,
+      "held_out_rows": 1661,
+      "exact_accuracy": 0.3371,
+      "mean_absolute_error_bands": 0.8874,
+      "within_one_cefr_band": 0.8019,
+      "caveat": "Validation uses reference-profile lemmas with OANC counts; it does not validate a Science sense or make estimates official."
+    }
+  },
+  "fallback_rubric": {
+    "method": "Unmatched specialist Science words are provisionally estimated C1. No word is promoted to C2 by spelling length.",
+    "reason": "CEFR Companion Volume describes command of technical vocabulary common to a learner's specialization at C1 and main technical terminology of a field at B2; it does not assign official CEFR levels to individual words. With no direct lexical evidence, C1 is the provisional estimate for this specialist collection.",
+    "limitations": "The 2,777 unmatched words share one provisional level and require expert item-level review. Some may be main field terminology more appropriate to B2 or rare terms not appropriately described by C1. Lack of a corpus match is not proof that a word is rare."
+  },
+  "integrity": {
+    "ids_preserved": true,
+    "lemmas_preserved": true,
+    "fields_changed_in_records": [
+      "cefr",
+      "cefr_method",
+      "lexical_status.cefr (only when it matched the old automatic method, or when it needs alignment with a manual cefr_method)"
+    ],
+    "embedded_science_cefr_statuses_aligned": 3000,
+    "embedded_seed_non_science_records_changed": 0,
+    "migration": "MASTER_VERSION 9/10->11; update only existing SCI-* records whose ID, lemma, POS, and prior automatic Science method match. This covers the original V9 estimate and the V10 specialist-rubric estimate. Manual/custom CEFR fields are preserved; stale lexical_status.cefr notes are aligned only when they still equal an automatic method being retired. No deleted word is re-added by this migration."
+  },
+  "review_file": "data/science/science-cefr-review.csv"
+}

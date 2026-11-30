@@ -42,6 +42,11 @@ material.
   from the Open American National Corpus (OANC).”
 - VocabNesia records the partner patterns as automatically tagged corpus
   statistics; they have not all received editorial review.
+- The Science CEFR reassessment also uses the written-frequency snapshot
+  `sources/lingevo/oanc_wordfreq_written.csv` from the same resource page. It
+  contains lemma/POS counts and academic-subcorpus counts. Retain Lingevo and
+  OANC attribution when redistributing it. The corpus is small and its academic
+  subset omits biomedical journals; estimates are not official CEFR ratings.
 
 ## CEFR vocabulary profiles
 

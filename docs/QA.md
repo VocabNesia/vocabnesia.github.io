@@ -126,3 +126,10 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Overlay hanya berlaku saat ID dan lema di data runtime cocok dengan seed. Ia tidak menaikkan `MASTER_VERSION`, menulis arti ke IndexedDB/cloud snapshot, menimpa arti pengguna, mengubah kategori/CEFR, atau memulihkan kata yang dihapus. Backup diserialisasi setelah arti statis dikeluarkan.
 - Service worker menyimpan asset agar tersedia setelah cache rilis baru aktif. Node smoke test dan syntax check memverifikasi jumlah/ID/lema, hitungan siap latihan 24.064 total dan 3.000 tiap koleksi, filter CEFR, Daily Challenge, mastery, konflik arti pengguna, proteksi hapus, backup 20.514.680 byte (<20 MiB; margin 456.840 byte), serta tidak adanya penambahan ukuran snapshot oleh sidecar.
 - Belum diuji pada IndexedDB production-origin atau project Supabase nyata. Seluruh 18.000 draf, pemetaan subjek otomatis (11.202/18.000 context-match), dan estimasi CEFR tetap membutuhkan penyuntingan bidang/bahasa.
+
+## V4.14.0 — Audit ulang CEFR Science
+
+- Audit mencakup tepat 3.000 ID SCI. Level berasal dari kecocokan exact lemma+POS (101), estimasi frekuensi akademik OANC (122), atau estimasi sementara C1 untuk istilah khusus yang belum punya rujukan (2.777). Tidak ada C2 yang ditetapkan berdasarkan panjang ejaan. Hanya field CEFR dan catatan sumber status yang selaras dengan metode CEFR yang diubah.
+- Distribusi baru: A1 4, A2 18, B1 57, B2 95, C1 2.815, C2 11. Model frekuensi holdout: akurasi tepat 33,71%, MAE 0,887 band, 80,19% dalam satu band; estimasi belum merupakan klasifikasi resmi atau validasi sense.
+- Migrasi `MASTER_VERSION` 9/10→11 memperbarui hanya record SCI yang masih memakai metode otomatis lama; level manual, data belajar, dan penghapusan kata dipertahankan. Cache service worker dinaikkan ke `vocabnesia-v412-3`.
+- Pemeriksaan seed/migrasi dijalankan melalui `tests/science_seed_smoke.js`; cakupan dan keterbatasan sumber dicatat pada `docs/SCIENCE_CEFR_AUDIT.json` dan `docs/CEFR_CLASSIFICATION.md`.

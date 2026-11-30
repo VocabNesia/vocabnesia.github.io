@@ -46,7 +46,29 @@ Aplikasi menaikkan `MASTER_VERSION` ke 5. Pada database lokal yang lebih lama, m
 
 ## Tambahan koleksi Science pada V4.6
 
-Koleksi Science (`SCI-0001`–`SCI-3000`) menambah 3.000 lema dengan CEFR A1–C2 yang semuanya ditandai sebagai **perkiraan khusus draf Science**; tidak ada level CEFR-J/Octanove dari build Science awal yang disertakan. Perkiraan bukan klasifikasi resmi dan terutama merefleksikan kompleksitas leksikal, bukan pemahaman sains. Definisi, sumber, distribusi level, serta kebutuhan tinjauan dijelaskan di `docs/SCIENCE_3000_RESEARCH.md` dan `docs/SCIENCE_3000_INTEGRATION_AUDIT.json`. Tingkat klasifikasi pada 3.064 seed lama tetap seperti metode dan provenance yang didokumentasikan di atas.
+Koleksi Science (`SCI-0001`–`SCI-3000`) pada build 30 November 2026 awalnya seluruhnya berstatus estimasi khusus bidang: C1 721 dan C2 2.279. Audit berikutnya menemukan hasil itu nyaris mengikuti ambang panjang ejaan 11 karakter, sehingga terlalu banyak istilah otomatis masuk C2. Status dan hasil koreksi terbaru ada pada bagian berikut serta `docs/SCIENCE_CEFR_AUDIT.json`.
+
+## Audit ulang CEFR Science — 1 Desember 2026
+
+Semua 3.000 ID Science dicocokkan ulang dengan kelas kata, profil CEFR, dan frekuensi akademik. Hasil aktif setelah membuang ambang panjang kata yang sebelumnya membuat banyak istilah panjang otomatis C2:
+
+| Level | Entri |
+|---|---:|
+| A1 | 4 |
+| A2 | 18 |
+| B1 | 57 |
+| B2 | 95 |
+| C1 | 2.815 |
+| C2 | 11 |
+| **Total** | **3.000** |
+
+- **101 rujukan exact lemma+POS:** 82 dari CEFR-J 1.5 dan 19 dari Octanove 1.0. Kecocokan kata dan kelas kata tidak memastikan sense Science sama dengan sense sumber.
+- **122 estimasi frekuensi akademik:** lema yang ada di OANC/Lingevo tetapi tidak memiliki label profil langsung diperkirakan dari 25 tetangga dengan kelas kata sama. Uji tahan 80/20 menghasilkan akurasi tepat 33,71%, MAE 0,887 band, dan 80,19% dalam satu band. Hasil ini tidak memvalidasi sense Science.
+- **2.777 estimasi sementara C1:** istilah khusus yang tidak ditemukan di dua daftar CEFR atau snapshot frekuensi. Panjang ejaan tidak dipakai untuk menetapkan C2. Satu level sementara untuk semua entri di kelompok ini masih terlalu kasar: sebagian istilah utama bidang mungkin lebih sesuai B2, dan sebagian istilah langka perlu ditinjau satu per satu.
+
+CEFR mendeskripsikan kemampuan pengguna bahasa dalam rentang kosakata dan konteks spesialisasi, bukan memberi level resmi untuk setiap kata. Council of Europe menempatkan terminologi teknis utama suatu bidang pada deskriptor B2 dan kosakata teknis yang lazim dalam bidang spesialisasi pada C1. Maka badge `source:` berarti kecocokan daftar, sedangkan `estimate:` adalah perkiraan VocabNesia. Semua estimasi tetap memerlukan peninjauan pengajar/ahli bidang.
+
+Migrasi `MASTER_VERSION` 9/10→11 memperbarui hanya level Science otomatis lama dengan ID, kata, kelas kata, dan metode lama yang cocok. Label manual dan progres belajar tetap utuh; catatan sumber CEFR yang masih stale diselaraskan. Kata yang sudah dihapus tidak dipulihkan. Audit rinci per kata, alasan, sumber, dan transisi ada di `data/science/science-cefr-review.csv` serta `docs/SCIENCE_CEFR_AUDIT.json`.
 
 ## Enam koleksi subject baru pada V4.8
 

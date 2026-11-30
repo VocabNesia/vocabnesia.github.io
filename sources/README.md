@@ -19,8 +19,10 @@ This directory contains the source snapshots used to build the lexical fields. S
 ## Lingevo Word Partners / Open American National Corpus
 
 - Snapshot file: `sources/lingevo/oanc_collocations.json`; source and terms: <https://lingevo.com/resources/>.
+- Frequency snapshot: `sources/lingevo/oanc_wordfreq_written.csv` (31,754 lemma/POS rows; written OANC frequency and academic-subcorpus counts; SHA-256 `855339c4623c94dd106e9f967e7b018f450019f97e0d8bf3eae27fc39f83e6e7`). Lingevo states its derived word lists may be redistributed commercially with attribution.
 - The Lingevo resource page states that the source data may be redistributed, including commercially, and requests attribution. Credit **Lingevo** and the **Open American National Corpus (OANC)** when redistributing this derived word-partner data.
 - The records are corpus-derived POS/dependency patterns ranked with logDice, generated automatically from written corpus tokens. They have not been hand checked and may include tagging or context errors. They are learning hints, not prescriptive recommendations.
+- The frequency file is a small written corpus snapshot, not a complete measure of English or Science exposure. Its academic subcorpus omits biomedical journals; absence of a lemma is not evidence that learners cannot know it.
 - OANC information: <https://anc.org/OANC/index.html>.
 
 ## CEFR vocabulary profiles
