@@ -26,3 +26,7 @@ Filter diterapkan pada akurasi dan analisis waktu produktif. Kartu waktu aktif s
 Mulai V3.9, waktu aktif dicatat saat tab VocabNesia terlihat dan ada interaksi pengguna dalam 60 detik terakhir. Idle panjang tidak dihitung. Durasi disimpan berkala ke record aktivitas harian lokal; penutupan mendadak dapat kehilangan sebagian waktu sejak simpan terakhir. Distribusi waktu menjawab dicatat bersama jawaban baru. Versi lama tidak memiliki data stopwatch atau cap waktu jawaban, jadi dashboard tidak membuat angka minggu sebelumnya atau jam belajar historis. Rekor streak dihitung dari hari belajar dan waktu aktif yang masih tersimpan di perangkat ini.
 
 Statistik disimpan lokal dan ikut dalam backup. Jika pengguna mengaktifkan sinkronisasi V4.0, record aktivitas yang sama—termasuk statistik, streak, waktu, dan target—ikut tersalin sebagai bagian dari snapshot akun. Lihat `docs/CLOUD_SYNC.md` untuk pengaturan serta pilihan konflik.
+
+## Level pengguna (V4.10.0)
+
+Level pengguna mengikuti jumlah kata yang saat ini berstatus Dikuasai (streak sedikitnya tiga jawaban benar berturut-turut), bukan XP. Jenjangnya: Beginner 0–49, Elementary 50–199, Intermediate 200–499, Upper-Intermediate 500–999, Advanced 1.000–1.999, dan Proficient 2.000 atau lebih. Beranda dan kartu Dashboard statistik memakai fungsi perhitungan yang sama, menampilkan rentang jenjang serta sisa kata menuju jenjang berikutnya. Proficient tidak memiliki jenjang lanjutan. Level XP lama tetap dihitung terpisah.

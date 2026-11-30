@@ -106,3 +106,8 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Migrasi IndexedDB kategori V1→V2 mengubah hanya label bawaan yang cocok persis pada tujuh ID koleksi subject. Uji migrasi memeriksa nama English, kategori khusus bernama sama dengan label lama, metadata Indonesia di record kata, dan kategori IELTS.
 - Menu permainan tetap menampilkan 3.000 kata per koleksi subject; 18.000 kandidat subject masih belum siap latihan karena arti Indonesia kosong. Jumlah seed, arti, CEFR, progres, favorit, XP, riwayat, dan ID kategori tidak berubah.
 - Node syntax check dan smoke test subject/category migration dijalankan setelah patch. Native IndexedDB pada database pengguna yang ada dan origin produksi tidak diuji langsung; kebijakan label bentrok dijelaskan di `docs/CATEGORY_MANAGER.md`.
+
+## V4.10.0 — Level pengguna
+- `node --check` lulus untuk runtime inline. `node tests/analytics_dashboard_smoke.js` memeriksa batas 0/49/50/199/200/499/500/999/1.000/1.999/2.000, progres ke level berikutnya, Level Proficient, serta tampilan level pada Beranda dan Dashboard statistik.
+- Level memakai hitungan kata Dikuasai yang sama di kedua layar: streak benar saat ini sedikitnya tiga. Level XP lama tetap terpisah dan diberi label jelas.
+- Pemeriksaan ini menjalankan logika UI pada harness Node, bukan browser visual atau IndexedDB origin produksi; belum ada hasil uji lintas perangkat untuk layout baru.

@@ -28,6 +28,7 @@ const pool=()=>[];
 const later=n=>{const [y,m,d]=today.split('-').map(Number);return day(new Date(y,m-1,d+n,12))};
 const header=(a,b)=>'<h1>'+a+'</h1><p>'+b+'</p>';
 const rewards=()=>'<div class="rewards">rewards</div>',badgePanel=()=>'<div class="badges">badges</div>';
+const xp=()=>0,badges=()=>[];
 const stat=()=>'',ico=()=>'',mini=()=>'',window={scrollTo(){}};
 const notify=()=>{},render=()=>{},prepare=()=>{},save=async()=>true;
 ${extract('function statsHasStudy', 'function streakDays(){')}
@@ -35,12 +36,14 @@ ${extract('function statsStreaks', 'function badges(){')}
 ${extract('function statsTimeBucket(hour=', 'function studyPulse(){')}
 ${extract('function statsRangeRows', 'function progress(){')}
 ${extract('function progress(){', 'function settings(){')}
+${extract('function rewards(){', 'function badgePanel(){').replace('function rewards(){','function rewardsUI(){')}
 ${extract('async function record(w,ok)', 'function dailyChallengeRecord()')}
 globalThis.api={
  setData:x=>{data=x},getData:()=>data,setRange:x=>{statsRange=x},
  rangeRows:statsRangeRows,accuracy:statsAccuracy,weekMs:statsWeekMs,formatTime:statsFormatTime,
  mastery:statsMastery,forecast:statsForecast,groups:statsGroupRows,hard:statsHardWords,
- buckets:statsTimeBuckets,streaks:statsStreaks,timeBucket:statsTimeBucket,render:progress,record
+ buckets:statsTimeBuckets,streaks:statsStreaks,timeBucket:statsTimeBucket,render:progress,record,
+ levelInfo:userLevelInfo,homeRewards:rewardsUI
 };
 `, context);
 const api=context.api;
@@ -84,6 +87,9 @@ assert.deepEqual(JSON.parse(JSON.stringify(mastery.items.map(x=>x.count))),[1,1,
 assert.equal(mastery.mastered,1);
 assert.equal(mastery.inProgress,3);
 assert.equal(mastery.newCount,1);
+const levelCases=[[0,'Beginner','0–49',50,'Elementary'],[49,'Beginner','0–49',1,'Elementary'],[50,'Elementary','50–199',150,'Intermediate'],[199,'Elementary','50–199',1,'Intermediate'],[200,'Intermediate','200–499',300,'Upper-Intermediate'],[499,'Intermediate','200–499',1,'Upper-Intermediate'],[500,'Upper-Intermediate','500–999',500,'Advanced'],[999,'Upper-Intermediate','500–999',1,'Advanced'],[1000,'Advanced','1.000–1.999',1000,'Proficient'],[1999,'Advanced','1.000–1.999',1,'Proficient'],[2000,'Proficient','2.000+',0,'']];
+for(const [count,name,range,remaining,next] of levelCases){const level=api.levelInfo(count);assert.equal(level.name,name,`${count} mastered words maps to ${name}`);assert.equal(level.range,range);assert.equal(level.remaining,remaining);assert.equal(level.nextName,next)}
+const homeRewards=api.homeRewards();assert(homeRewards.includes('LEVEL KOSAKATA')&&homeRewards.includes('Beginner'),'home shows the mastery-based vocabulary level');
 assert.equal(api.forecast().filter(x=>x.count).length,3);
 assert.equal(api.forecast()[0].count,1,'tomorrow review forecast includes due records');
 assert.equal(api.forecast()[2].count,1,'third-day forecast includes due records');
@@ -98,12 +104,12 @@ assert.equal(api.buckets('7d').find(x=>x.key==='morning').attempts,6);
 assert.equal(api.buckets('7d').find(x=>x.key==='morning').percent,83);
 for(const [hour,key] of [[5,'morning'],[11,'morning'],[12,'afternoon'],[16,'afternoon'],[17,'evening'],[20,'evening'],[21,'night'],[4,'night']])assert.equal(api.timeBucket(hour),key);
 const dashboard=api.render();
-for(const label of ['7 Hari','30 Hari','Semua Waktu','Kosakata dikuasai','Kebiasaan belajar','Jadwal review tujuh hari ke depan','Latih'])assert(dashboard.includes(label),`dashboard includes ${label}`);
+for(const label of ['7 Hari','30 Hari','Semua Waktu','Kosakata dikuasai','Level pengguna','Beginner','0–49 kata','Kebiasaan belajar','Jadwal review tujuh hari ke depan','Latih'])assert(dashboard.includes(label),`dashboard includes ${label}`);
 assert(dashboard.includes('<details')&&dashboard.includes('data-stats-range="7d"'),'dashboard uses expandable detail sections and time filters');
 const recordData={words,reviews:{},activity:{},goal:10};api.setData(recordData);
 (async()=>{
   await api.record(words[0],true);
   assert.equal(recordData.activity['2026-11-28'].attempts,1);
   assert.equal(recordData.activity['2026-11-28'].timeBuckets[api.timeBucket()].correct,1,'new answer records a coarse local time-of-day bucket');
-  console.log('PASS: 7/30/all-time accuracy, comparisons, weekly study time, mastery stages, streaks, review forecast, category/POS groups, difficult-word ranking, time-of-day buckets, and dashboard UI');
+  console.log('PASS: dashboard metrics and UI, mastery-level thresholds 0/49/50/199/200/499/500/999/1000/1999/2000, and user level on home/dashboard');
 })().catch(error=>{console.error(error);process.exitCode=1});

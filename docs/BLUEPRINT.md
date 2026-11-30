@@ -121,3 +121,7 @@ Pengaturan Data menyediakan reset kamus aktif yang mengosongkan semua kosakata d
 ## V4.9.1 — Nama kategori koleksi berbahasa Inggris
 
 Label kategori utama untuk koleksi bawaan kini ditampilkan sebagai Science, Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences. Migrasi kategori V2 hanya mengganti label lama yang masih sama persis dengan label bawaan pada ID kategori yang sesuai; ID, kata, metadata subtopik Bahasa Indonesia, kategori khusus yang berbeda nama, serta progres dan data belajar tidak ditulis ulang. Jika pengguna sebelumnya memberi nama kategori bawaan sama persis seperti label lama, nama itu tidak dapat dibedakan dari label default dan ikut diterjemahkan. Filter permainan, statistik, formulir kata, serta ekspor/impor tetap memakai ID kategori yang sama. Header dan branding aplikasi tetap VocabNesia.
+
+## V4.10.0 — Level pengguna berdasarkan kata dikuasai
+
+Beranda dan Dashboard statistik menampilkan jenjang Beginner (0–49), Elementary (50–199), Intermediate (200–499), Upper-Intermediate (500–999), Advanced (1.000–1.999), dan Proficient (2.000+ kata). Perhitungan memakai hitungan **Dikuasai** yang sama dengan dashboard: kata dengan tiga atau lebih jawaban benar berturut-turut. Tampilan juga menunjukkan progres ke jenjang berikutnya; Proficient menjadi jenjang puncak. Level XP yang sudah ada tetap dibedakan sebagai Level XP.
