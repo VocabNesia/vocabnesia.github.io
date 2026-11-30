@@ -1,4 +1,4 @@
-# VocabNesia V4.9.0 — Learn. Play. Remember.
+# VocabNesia V4.9.1 — Learn. Play. Remember.
 
 Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 24.064 entri seed: 3.064 entri lama di koleksi IELTS, 3.000 kandidat Science, dan 18.000 kandidat di enam koleksi STEM/Humaniora. Entri yang belum memiliki arti Indonesia ditampilkan dan dapat dicari, tetapi belum masuk latihan, tantangan harian, atau metrik mastery. Aplikasi memiliki tujuh permainan, progres lokal, pencarian berindeks, bulk import, dan pengelola kategori. Aplikasi tersedia di https://vocabnesia.github.io/.
 

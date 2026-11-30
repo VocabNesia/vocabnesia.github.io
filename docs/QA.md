@@ -101,3 +101,8 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Backup JSON penuh diunduh sebelum satu transaksi penyimpanan mengosongkan kata, kategori, dan review; aktivitas/XP, target, riwayat impor, serta konfigurasi akun tetap. `seedVersion` tetap pada versi saat ini agar kamus bawaan tidak ditambahkan ulang.
 - Simpan memakai revision check dan transaksi IndexedDB yang sama. Jika konflik atau transaksi gagal, mekanisme save mengembalikan state terakhir yang sudah tersimpan.
 - Reset dibatalkan bila file backup akan melebihi batas impor 20 MiB, agar tindakan tidak meninggalkan cadangan yang tidak dapat dipulihkan. Pemeriksaan otomatis/browser untuk fitur V4.9.0 belum dijalankan pada perubahan ini.
+
+## V4.9.1 — Nama kategori koleksi berbahasa Inggris
+- Migrasi IndexedDB kategori V1→V2 mengubah hanya label bawaan yang cocok persis pada tujuh ID koleksi subject. Uji migrasi memeriksa nama English, kategori khusus bernama sama dengan label lama, metadata Indonesia di record kata, dan kategori IELTS.
+- Menu permainan tetap menampilkan 3.000 kata per koleksi subject; 18.000 kandidat subject masih belum siap latihan karena arti Indonesia kosong. Jumlah seed, arti, CEFR, progres, favorit, XP, riwayat, dan ID kategori tidak berubah.
+- Node syntax check dan smoke test subject/category migration dijalankan setelah patch. Native IndexedDB pada database pengguna yang ada dan origin produksi tidak diuji langsung; kebijakan label bentrok dijelaskan di `docs/CATEGORY_MANAGER.md`.

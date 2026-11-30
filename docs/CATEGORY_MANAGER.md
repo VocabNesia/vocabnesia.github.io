@@ -30,3 +30,7 @@ See `docs/QA.md` for the V3.6 checks and limitations. Automated coverage is in `
 ## Category-scoped data tools
 
 CSV, JSON, and Excel exports are scoped to the selected category. Category imports reuse the validated add-only importer with a locked destination. The populated Excel update workbook uses stable IDs, blank-as-no-change semantics, an explicit __CLEAR__ marker, full-batch validation, and the existing revision-checked atomic save. Learning state and source/provenance fields are protected. See docs/CATEGORY_DATA_TOOLS.md.
+
+## English collection names (V4.9.1)
+
+The seven built-in subject collection labels are Science, Technology, Engineering, Mathematics, Humanities, Arts, and Social Sciences. Existing category IDs are unchanged, so word assignment, filters, imports, exports, and statistics continue to refer to the same collections. The IndexedDB category migration only translates a built-in ID when its current name exactly matches its old default Indonesian label; other custom names are retained. A user rename that is exactly identical to that old label is indistinguishable from the default in saved state and will be translated. Per-word Indonesian topic fields and tags remain as-is. The header and app branding remain VocabNesia.

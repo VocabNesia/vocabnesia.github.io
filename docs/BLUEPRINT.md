@@ -117,3 +117,7 @@ Menu kategori dan level CEFR sekarang membedakan jumlah total di kamus dari juml
 ## V4.9.0 — Mulai dari nol
 
 Pengaturan Data menyediakan reset kamus aktif yang mengosongkan semua kosakata dan kategori, termasuk seed dan entri pribadi. Sebelum transaksi IndexedDB, aplikasi mengunduh backup JSON penuh. Satu save revision-checked mengosongkan words, categories, dan reviews sambil mempertahankan XP/aktivitas, target, riwayat impor, dan setelan akun. `seedVersion` tidak diturunkan agar record bawaan tidak muncul kembali setelah reload. Perubahan mengikuti alur sinkronisasi cloud yang sudah ada. Lihat `docs/FRESH_START.md`.
+
+## V4.9.1 — Nama kategori koleksi berbahasa Inggris
+
+Label kategori utama untuk koleksi bawaan kini ditampilkan sebagai Science, Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences. Migrasi kategori V2 hanya mengganti label lama yang masih sama persis dengan label bawaan pada ID kategori yang sesuai; ID, kata, metadata subtopik Bahasa Indonesia, kategori khusus yang berbeda nama, serta progres dan data belajar tidak ditulis ulang. Jika pengguna sebelumnya memberi nama kategori bawaan sama persis seperti label lama, nama itu tidak dapat dibedakan dari label default dan ikut diterjemahkan. Filter permainan, statistik, formulir kata, serta ekspor/impor tetap memakai ID kategori yang sama. Header dan branding aplikasi tetap VocabNesia.
