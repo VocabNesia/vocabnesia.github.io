@@ -42,9 +42,9 @@ assert.deepEqual(audit.humanities_cefr_audit.evidence_tiers, {
 assert.deepEqual(audit.categories.humanities.cefr_distribution, distribution);
 assert.equal(fs.readFileSync(path.join(root, 'data/category_drafts/humanities/humanities-cefr-review.csv'), 'utf8').trim().split('\n').length, 3001);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
-assert(html.includes('VOCABNESIA 4.22.0') && html.includes('VocabNesia 4.22.0 ·'));
+assert(html.includes('VOCABNESIA 4.23.0') && html.includes('VocabNesia 4.23.0 ·'));
 assert(html.includes('const MASTER_VERSION=15;'));
-assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v422-1'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v423-1'));
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const syncStart = executable.indexOf('function syncMaster(d){');

@@ -35,7 +35,7 @@ assert.equal(science.filter(w => w.usage_en).length, 0);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app header does not use IELTS branding');
 assert(html.includes('Draf mesin · perlu ditinjau'), 'draft translation status is visible on dictionary cards');
 assert(subjects.every(w => !w.meaning_id && w.definition_en && w.source_synset_id && w.source_status === 'subject_candidate_pending'));
-assert(html.includes('VOCABNESIA 4.22.0') && html.includes('VocabNesia 4.22.0 ·'), 'sidebar and footer version labels match');
+assert(html.includes('VOCABNESIA 4.23.0') && html.includes('VocabNesia 4.23.0 ·'), 'sidebar and footer version labels match');
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
