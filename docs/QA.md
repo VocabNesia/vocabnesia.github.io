@@ -155,3 +155,13 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Uji runtime memeriksa Flashcard tetap tersedia untuk 10 prompt yang dikecualikan, target untuk MC/typing/match/scramble/Crossword tidak bocor, tiga mode pilihan ganda aplikasi menyusun empat opsi aman, lima target Daily Challenge baru aman, konteks petunjuk bebas jawaban, serta kisi Crossword berpotongan.
 - Regresi: `node tests/science_games_quality_smoke.js`, `node tests/crossword_smoke.js`, dan `node tests/daily_challenge_smoke.js`; syntax check JavaScript dan `git diff --check`.
 - `python3 tests/indexeddb_games.py` tidak dapat berjalan karena modul Playwright tidak tersedia. Tidak ada klaim uji browser, IndexedDB produksi, atau sinkronisasi nyata. Seluruh 3.000 arti Technology tetap draf mesin dan memerlukan review editor. Lihat `docs/TECHNOLOGY_GAMES_QA_2026-12-01.md`.
+
+
+## V4.18.0 — Audit CEFR Engineering
+
+- Audit otomatis memeriksa tepat 3.000 ID Engineering, konsistensi JSON/CSV/seed aktif, seluruh level CEFR, exact match CEFR-J/Octanove, frekuensi OANC, konflik antarsumber, serta perubahan hanya pada `cefr` dan `cefr_method`.
+- Hasil aktif: A1 78, A2 75, B1 155, B2 375, C1 2.288, C2 29; 1.446 level berubah. Bukti terdiri dari 383 exact lemma+POS, 230 estimasi akademik, 174 estimasi frekuensi tertulis umum, dan 2.213 label sementara C1 tanpa bukti leksikal/frekuensi yang tersedia.
+- Holdout 80/20: academic OANC exact 34,87%, MAE 0,855, 82,04% dalam satu band; total written exact 34,08%, MAE 0,881, 80,19% dalam satu band. Hasil hanya validasi label lema umum, bukan sense bidang Engineering. Konflik sumber dan baris audit tercatat di CSV review.
+- Keterbatasan: 2.213 label C1 belum ditinjau ahli, 3.000 arti Indonesia Engineering masih draf mesin, contoh/usage kosong, dan korpus OANC bukan korpus teknik khusus. Klasifikasi tidak boleh disebut resmi.
+- Lulus: `python3 -m py_compile tools/audit_engineering_cefr.py`, `node tests/engineering_cefr_smoke.js`, `node tests/technology_cefr_smoke.js`, `node tests/science_seed_smoke.js`, `node tests/subject_categories_v9_smoke.js`, `node tests/category_manager_smoke.js`, `node tests/v35_data_smoke.js`, `node tests/daily_challenge_smoke.js`, `node tests/crossword_smoke.js`, `node tests/analytics_dashboard_smoke.js`, `node tests/science_games_quality_smoke.js`, `node tests/technology_games_quality_smoke.js`, dan `git diff --check`.
+- Uji subject migration juga memeriksa snapshot default **20.787.761 byte**, masih di bawah batas **20 MiB**. Uji ini menjalankan logika migrasi/UI lewat Node, bukan browser visual, IndexedDB origin produksi, Supabase nyata, atau sinkronisasi antarperangkat.

@@ -6,6 +6,7 @@ const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const translationAsset = fs.readFileSync(path.join(__dirname, '../data/subject-translation-drafts-v1.js'), 'utf8');
+const gameQuality = require('../game-question-quality.js');
 const translationContext = vm.createContext({ window: {} });
 vm.runInContext(translationAsset, translationContext);
 const translationMap = translationContext.window.VocabNesiaSubjectMeanings;
@@ -31,7 +32,7 @@ const functions = [
   extract('function statsForecast(', 'function statsGroupRows('),
   extract('function statsGroupRows(', 'function statsHardWords('),
 ];
-const context = vm.createContext({ seed, structuredClone, console, window: { VocabNesiaSubjectMeanings: translationMap } });
+const context = vm.createContext({ seed, structuredClone, console, window: { VocabNesiaSubjectMeanings: translationMap, VocabNesiaGameQuality: gameQuality } });
 vm.runInContext(`
 const MASTER_VERSION=9;
 const seedById=new Map(seed.map(w=>[w.id,w]));

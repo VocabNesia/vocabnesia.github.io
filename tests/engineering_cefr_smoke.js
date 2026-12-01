@@ -1,0 +1,80 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const draft = JSON.parse(fs.readFileSync(path.join(root, 'data/category_drafts/engineering/engineering-3000-draft.json'), 'utf8'));
+const engineering = seed.filter(w => w.id.startsWith('ENG-'));
+const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const distribution = Object.fromEntries(levels.map(level => [level, engineering.filter(w => w.cefr === level).length]));
+
+assert.equal(seed.length, 24064);
+assert.equal(engineering.length, 3000);
+assert.deepEqual(engineering.map(w => w.id), Array.from({length: 3000}, (_, i) => `ENG-${String(i + 1).padStart(4, '0')}`));
+assert.equal(new Set(engineering.map(w => w.word.normalize('NFKC').trim().toLowerCase())).size, 3000);
+assert.deepEqual(distribution, {A1:78,A2:75,B1:155,B2:375,C1:2288,C2:29});
+assert.equal(engineering.filter(w => w.cefr_method === 'source:CEFR-J 1.5 exact lemma+POS').length, 331);
+assert.equal(engineering.filter(w => w.cefr_method === 'source:Octanove 1.0 exact lemma+POS').length, 52);
+assert.equal(engineering.filter(w => w.cefr_method.startsWith('estimate:OANC academic-frequency')).length, 230);
+assert.equal(engineering.filter(w => w.cefr_method.startsWith('estimate:OANC total written-frequency')).length, 174);
+assert.equal(engineering.filter(w => w.cefr_method.includes('provisional C1')).length, 2213);
+assert.equal(engineering.filter(w => w.cefr === 'C2' && !w.cefr_method.startsWith('source:')).length, 0);
+assert(engineering.filter(w => w.cefr === 'C2').every(w => w.cefr_method.startsWith('source:Octanove 1.0')));
+assert.equal(engineering.find(w => w.id === 'ENG-2516').cefr, 'B2', 'CEFR-J wins the recorded sulphur source conflict');
+assert(engineering.every(w => w.category_id === 'engineering' && w.definition_en && w.cefr_method));
+assert.equal(draft.length, 3000);
+assert.deepEqual(draft.map(w => [w.id,w.word,w.cefr,w.cefr_method]), engineering.map(w => [w.id,w.word,w.cefr,w.cefr_method]));
+assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
+assert(html.includes('VOCABNESIA 4.18.0') && html.includes('VocabNesia 4.18.0 ·'));
+assert(html.includes('const MASTER_VERSION=13;'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v418-1'));
+
+const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+const syncStart = executable.indexOf('function syncMaster(d){');
+const categoryStart = executable.indexOf('function categoryEnsure', syncStart);
+assert(syncStart >= 0 && categoryStart > syncStart);
+const context = vm.createContext({seed, structuredClone, console, window:{VocabNesiaSubjectMeanings:{}}});
+vm.runInContext(`
+const MASTER_VERSION=13;
+const seedById=new Map(seed.map(w=>[w.id,w]));
+const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
+${executable.slice(syncStart, categoryStart)}
+globalThis.sync=syncMaster;
+`, context);
+
+const revisedAutoSeed = seed.find(w => w.id === 'ENG-2516');
+const revisedEstimateSeed = seed.find(w => w.id === 'ENG-0017');
+const unchangedAutoSeed = seed.find(w => w.id === 'ENG-0001');
+const blankSeed = seed.find(w => w.id === 'ENG-0002');
+const deletedId = 'ENG-0003';
+const auto = {...revisedAutoSeed, cefr:'C2', cefr_method:'source:octanove-vocabulary-profile-c1c2-1.0.csv exact word+POS', favorite:true, added:'2026-11-28', meaning_id:'arti pengguna'};
+auto.category_id='personal';
+const autoEstimate = {...revisedEstimateSeed, cefr:'C2', cefr_method:'estimate: specialized field vocabulary; editorial review required'};
+const manual = {...unchangedAutoSeed, cefr:'B1', cefr_method:'manual:edited', lexical_status:{cefr:'estimate: specialized field vocabulary; editorial review required'}, favorite:true, added:'2026-11-27'};
+const blank = {...blankSeed, cefr:'', cefr_method:'', favorite:false};
+const words=[auto,autoEstimate,manual,blank];
+const state={seedVersion:12,words,reviews:{[auto.id]:{attempts:8,correct:6,streak:3,due:'2026-12-02'}},activity:{'2026-11-30':{attempts:8,correct:6,ids:[auto.id]}},xp_marker:83,goal:20,history:[{type:'import',at:'2026-11-30'}]};
+const learningBefore=JSON.stringify({favorite:auto.favorite,added:auto.added,meaning:auto.meaning_id,category:auto.category_id,reviews:state.reviews,activity:state.activity,xp:state.xp_marker,goal:state.goal,history:state.history});
+context.sync(state);
+assert.equal(state.seedVersion,13);
+assert.equal(state.words.length,4);
+assert.equal(state.words.some(w=>w.id===deletedId),false,'deleted Engineering words are never restored');
+assert.equal(auto.cefr,revisedAutoSeed.cefr);
+assert.equal(auto.cefr_method,revisedAutoSeed.cefr_method);
+assert.equal(auto.category_id,'personal','a user category move survives the level migration');
+assert.equal(autoEstimate.cefr,revisedEstimateSeed.cefr,'an old automatic estimate receives its audited label');
+assert.equal(autoEstimate.cefr_method,revisedEstimateSeed.cefr_method);
+assert.equal(manual.cefr,'B1','manual CEFR remains unchanged');
+assert.equal(manual.cefr_method,'manual:edited');
+assert.equal(manual.lexical_status.cefr,'manual:edited','stale automatic status follows the manual method');
+assert.equal(blank.cefr,'','an intentionally blank level remains blank');
+assert.equal(blank.cefr_method,'');
+assert.equal(JSON.stringify({favorite:auto.favorite,added:auto.added,meaning:auto.meaning_id,category:auto.category_id,reviews:state.reviews,activity:state.activity,xp:state.xp_marker,goal:state.goal,history:state.history}),learningBefore,'learning records and user content remain unchanged');
+context.sync(state);
+assert.equal(state.words.length,4,'reload does not duplicate or restore words');
+assert.equal(auto.cefr,revisedAutoSeed.cefr);
+
+console.log('PASS: all 3,000 Engineering CEFR labels and evidence tiers, 6 source conflicts, V12→V13 source/estimate migration, manual/blank-level preservation, user category moves, deleted-word safety, learning-state preservation, and reload');

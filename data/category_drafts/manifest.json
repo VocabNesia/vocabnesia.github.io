@@ -54,7 +54,24 @@
         "lemma_match": 662,
         "synset_synonym": 369,
         "definition_match": 1969
-      }
+      },
+      "cefr_distribution": {
+        "A1": 78,
+        "A2": 75,
+        "B1": 155,
+        "B2": 375,
+        "C1": 2288,
+        "C2": 29
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact lemma+POS": 331,
+        "Octanove 1.0 exact lemma+POS (CEFR-J fallback)": 52,
+        "OANC academic-frequency estimate": 230,
+        "OANC total written-frequency estimate": 174,
+        "Provisional C1, no exact source/frequency": 2213
+      },
+      "cefr_audit": "docs/ENGINEERING_CEFR_AUDIT_2026-12-01.md",
+      "cefr_changed_level_count": 1446
     },
     "humanities": {
       "category_en": "Humanities",
@@ -173,8 +190,8 @@
   "generated_on": "2026-11-30",
   "status": "active dictionary collections with CEFR and category metadata; Indonesian translation/examples/editorial review remain pending; practice is gated until a meaning is supplied",
   "source_license": "CC BY 4.0; retain attribution and upstream license notices",
-  "app_version": "4.16.0",
-  "master_version": 12,
+  "app_version": "4.18.0",
+  "master_version": 13,
   "active_metadata": {
     "fields": [
       "category",
@@ -187,17 +204,20 @@
       "cefr_method"
     ],
     "cefr_distribution": {
-      "A1": 296,
-      "A2": 449,
-      "B1": 657,
-      "B2": 717,
-      "C1": 10024,
-      "C2": 5857
+      "A1": 302,
+      "A2": 455,
+      "B1": 727,
+      "B2": 1004,
+      "C1": 10727,
+      "C2": 4785
     },
     "cefr_method_distribution": {
-      "CEFR-J 1.5 exact word+POS": 1548,
-      "Octanove C1/C2 exact word+POS": 230,
-      "specialized_field_estimate": 16222
+      "CEFR-J 1.5 exact word+POS": 1565,
+      "Octanove C1/C2 exact word+POS": 232,
+      "OANC total written-frequency estimate with Technology adjustment": 363,
+      "Technology phrase/component estimates": 1354,
+      "Technology unmatched specialist lemma estimates": 1023,
+      "Other-category specialized-field estimates": 13463
     },
     "part_of_speech_distribution": {
       "noun": 17200,
@@ -216,6 +236,14 @@
       "C1": 2184,
       "C2": 15
     },
-    "master_version": 12
+    "master_version": 13,
+    "engineering_cefr_distribution": {
+      "A1": 78,
+      "A2": 75,
+      "B1": 155,
+      "B2": 375,
+      "C1": 2288,
+      "C2": 29
+    }
   }
 }

@@ -77,14 +77,14 @@ Setiap satu dari 18.000 kandidat Technology, Engineering, Mathematics, Humanitie
 | Kategori | A1 | A2 | B1 | B2 | C1 | C2 | Rujukan kata+POS | Estimasi bidang |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Technology | 44 | 167 | 229 | 361 | 2.184 | 15 | 260 | 2.740 |
-| Engineering | 72 | 69 | 85 | 88 | 1.585 | 1.101 | 364 | 2.636 |
+| Engineering | 78 | 75 | 155 | 375 | 2.288 | 29 | 383 | 2.617 |
 | Mathematics | 61 | 76 | 115 | 76 | 1.337 | 1.335 | 363 | 2.637 |
 | Humanities | 54 | 58 | 81 | 73 | 1.832 | 902 | 314 | 2.686 |
 | Arts | 35 | 35 | 62 | 50 | 1.622 | 1.196 | 215 | 2.785 |
 | Social Sciences | 30 | 44 | 85 | 69 | 1.464 | 1.308 | 262 | 2.738 |
-| **Total** | **296** | **449** | **657** | **717** | **10.024** | **5.857** | **1.778** | **16.222** |
+| **Total** | **302** | **455** | **727** | **1.004** | **10.727** | **4.785** | **1.797** | **16.203** |
 
-Dari 1.778 rujukan kata+POS, 1.548 cocok dengan CEFR-J 1.5 dan 230 dengan Octanove C1/C2 1.0. Rujukan tersebut belum memastikan level sense teknis/akademik. Sebanyak 16.222 level lain merupakan estimasi istilah bidang; bukan penilaian resmi. Secara POS, bank saat ini memiliki 17.200 noun, 447 verb, dan 353 adjective; distribusi POS mengikuti hasil seleksi lema, belum diseimbangkan.
+Dari 1.797 rujukan kata+POS, 1.565 cocok dengan CEFR-J 1.5 dan 232 dengan Octanove C1/C2 1.0. Rujukan tersebut belum memastikan level sense teknis/akademik. Sebanyak 16.203 level lain merupakan estimasi atau label sementara istilah bidang; bukan penilaian resmi. Secara POS, bank saat ini memiliki 17.200 noun, 447 verb, dan 353 adjective; distribusi POS mengikuti hasil seleksi lema, belum diseimbangkan.
 
 Arti Indonesia, contoh Inggris, dan terjemahan contoh masih kosong untuk seluruh 18.000 kandidat. Mereka dapat dicari dan dikelola tetapi belum ikut permainan, Tantangan Harian, atau metrik mastery sampai arti tersedia. Detail metode kategorisasi, daftar subtopik, kecocokan sumber, dan kebijakan migrasi ada di `docs/OTHER_CATEGORIES_3000_RESEARCH.md` serta `docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json`. Migrasi V9 mengisi level kandidat yang kosong tanpa menimpa level/kategori yang diatur pengguna dan tidak memulihkan kata yang telah dihapus.
 
@@ -95,14 +95,14 @@ Enam koleksi STEM dan humaniora juga memiliki label CEFR pada semua 18.000 istil
 | Kategori | A1 | A2 | B1 | B2 | C1 | C2 | Rujukan kata+POS | Estimasi bidang |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Technology | 44 | 167 | 229 | 361 | 2.184 | 15 | 260 | 2.740 |
-| Engineering | 72 | 69 | 85 | 88 | 1.585 | 1.101 | 364 | 2.636 |
+| Engineering | 78 | 75 | 155 | 375 | 2.288 | 29 | 383 | 2.617 |
 | Mathematics | 61 | 76 | 115 | 76 | 1.337 | 1.335 | 363 | 2.637 |
 | Humanities | 54 | 58 | 81 | 73 | 1.832 | 902 | 314 | 2.686 |
 | Arts | 35 | 35 | 62 | 50 | 1.622 | 1.196 | 215 | 2.785 |
 | Social Sciences | 30 | 44 | 85 | 69 | 1.464 | 1.308 | 262 | 2.738 |
-| **Total** | **296** | **449** | **657** | **717** | **10.024** | **5.857** | **1.778** | **16.222** |
+| **Total** | **302** | **455** | **727** | **1.004** | **10.727** | **4.785** | **1.797** | **16.203** |
 
-Dari 1.778 level rujukan kata+POS, 1.548 cocok dengan CEFR-J 1.5 dan 230 dengan Octanove C1/C2 1.0. Semua 16.222 level lain adalah estimasi bidang khusus. Daftar rujukan umum tidak mengukur kesulitan sense teknis secara langsung; setiap level perlu ditinjau sebelum menjadi klaim penempatan atau capaian CEFR. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md` dan audit JSON untuk rincian metode.
+Dari 1.797 level rujukan kata+POS, 1.565 cocok dengan CEFR-J 1.5 dan 232 dengan Octanove C1/C2 1.0. Level selebihnya merupakan estimasi atau label sementara bidang khusus. Daftar rujukan umum tidak mengukur kesulitan sense teknis secara langsung; setiap level perlu ditinjau sebelum menjadi klaim penempatan atau capaian CEFR. Lihat `docs/OTHER_CATEGORIES_3000_RESEARCH.md` dan audit JSON untuk rincian metode.
 
 ## Audit ulang CEFR Technology — 1 Desember 2026
 
@@ -116,3 +116,13 @@ Ketiga ribu entri `TEC-0001`–`TEC-3000` diperiksa ulang. Label lama memiliki 1
 Estimasi tidak menghasilkan C2; seluruh 15 label C2 yang tersisa berasal dari kecocokan Octanove langsung. Deskriptor CEFR membahas rentang kemampuan dan konteks penggunaan, bukan menetapkan level resmi per kata. Rujukan dan angka model karena itu tetap merupakan indikasi, khususnya untuk sense teknis. CSV per kata memuat level lama/baru, POS, subtopik, definisi, metode, hitungan frekuensi, komponen frasa, dan alasan: `data/category_drafts/technology/technology-cefr-review.csv`.
 
 Migrasi `MASTER_VERSION` 11→12 hanya menyelaraskan CEFR otomatis lama untuk record Technology yang ID, lema, POS, kategori, dan metode lamanya masih cocok. Level manual dipertahankan dan catatan metode manual yang stale diselaraskan; kategori yang diubah pengguna, level kosong, data belajar, favorit, XP, riwayat, serta penghapusan kata tetap utuh. Tidak ada reset database. Pemeriksaan migrasi ada di `tests/technology_cefr_smoke.js`; detail lengkap dan sumber ada di `docs/TECHNOLOGY_CEFR_AUDIT_2026-12-01.md`.
+
+## Audit ulang CEFR Engineering — 1 Desember 2026
+
+Semua 3.000 ID `ENG-0001`–`ENG-3000` ditinjau ulang. Distribusi berubah dari A1 72/A2 69/B1 85/B2 88/C1 1.585/C2 1.101 menjadi A1 78/A2 75/B1 155/B2 375/C1 2.288/C2 29; sebanyak **1.446 label** berubah. Terdapat 331 kecocokan exact CEFR-J, 52 exact Octanove, 230 estimasi frekuensi akademik OANC, 174 estimasi frekuensi tertulis fallback, dan 2.213 label sementara C1 yang menunggu tinjauan karena tidak ada kecocokan lema+POS/frekuensi.
+
+Pada enam entri yang cocok di kedua daftar dengan perbedaan level, CEFR-J 1.5 diutamakan; satu konflik yang memengaruhi C2 langsung adalah `sulphur` (B2 CEFR-J versus C2 Octanove), sehingga dipilih B2. Semua 29 label C2 tersisa memiliki rujukan Octanove langsung yang tidak bertentangan dengan CEFR-J. Estimasi frekuensi dibatasi sampai C1 dan tidak dipakai sebagai bukti untuk C2.
+
+Holdout deterministik 80/20 menghasilkan akurasi exact/MAE/dalam satu band **34,87% / 0,855 / 82,04%** untuk hitungan akademik dan **34,08% / 0,881 / 80,19%** untuk frekuensi tertulis. Hasil hanya menguji estimasi level lemma umum dan tidak memvalidasi sense Engineering. Sebanyak 2.213 C1 masih label sementara (bukan hasil review ahli); arti Engineering tetap draf terjemahan dan contoh belum tersedia. Audit per kata, konflik sumber, definisi, angka frekuensi dan alasan ada di `docs/ENGINEERING_CEFR_AUDIT_2026-12-01.md` serta `data/category_drafts/engineering/engineering-cefr-review.csv`.
+
+Migrasi `MASTER_VERSION` 12→13 memperbarui `cefr`/`cefr_method` hanya pada ID+lema+POS Engineering yang masih memakai metode otomatis lama. Migrasi menjaga kategori pengguna (termasuk record yang dipindah), label manual/kosong, kata terhapus, arti, sumber, pengayaan, favorit, progres, activity/XP, dan riwayat.

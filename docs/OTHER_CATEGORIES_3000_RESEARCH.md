@@ -68,15 +68,15 @@ Aplikasi hanya menambahkan arti draf di memori bila ID dan lema record yang masi
 | Kategori | A1 | A2 | B1 | B2 | C1 | C2 | Rujukan tepat kata+POS | Perkiraan bidang |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Technology | 44 | 167 | 229 | 361 | 2.184 | 15 | 260 | 2.740 |
-| Engineering | 72 | 69 | 85 | 88 | 1.585 | 1.101 | 364 | 2.636 |
+| Engineering | 78 | 75 | 155 | 375 | 2.288 | 29 | 383 | 2.617 |
 | Mathematics | 61 | 76 | 115 | 76 | 1.337 | 1.335 | 363 | 2.637 |
 | Humanities | 54 | 58 | 81 | 73 | 1.832 | 902 | 314 | 2.686 |
 | Arts | 35 | 35 | 62 | 50 | 1.622 | 1.196 | 215 | 2.785 |
 | Social Sciences | 30 | 44 | 85 | 69 | 1.464 | 1.308 | 262 | 2.738 |
-| **Total** | **296** | **449** | **657** | **717** | **10.024** | **5.857** | **1.778** | **16.222** |
+| **Total** | **302** | **455** | **727** | **1.004** | **10.727** | **4.785** | **1.797** | **16.203** |
 
-Di antara 1.778 kecocokan rujukan, 1.548 berasal dari CEFR-J 1.5 dan 230 dari Octanove C1/C2 1.0. Kelas kata, definisi sumber dan ID synset tetap pada setiap entri. POS saat ini terutama noun: 17.200 noun, 447 verb, dan 353 adjective; pembagian tersebut mencerminkan dataset OEWN yang terpilih, bukan kuota POS yang seimbang. Draf terjemahan definisi Indonesia: 18.000/18.000; contoh Inggris dan terjemahan contoh: 0/18.000. Semua draf arti/CEFR/kategori harus diperiksa sebelum dianggap terverifikasi.
+Di antara 1.797 kecocokan rujukan, 1.565 berasal dari CEFR-J 1.5 dan 232 dari Octanove C1/C2 1.0. Kelas kata, definisi sumber dan ID synset tetap pada setiap entri. POS saat ini terutama noun: 17.200 noun, 447 verb, dan 353 adjective; pembagian tersebut mencerminkan dataset OEWN yang terpilih, bukan kuota POS yang seimbang. Draf terjemahan definisi Indonesia: 18.000/18.000; contoh Inggris dan terjemahan contoh: 0/18.000. Semua draf arti/CEFR/kategori harus diperiksa sebelum dianggap terverifikasi.
 
 **Catatan penggunaan level:** CEFR mengukur kemahiran bahasa umum, bukan kompetensi di bidang STEM/humaniora. Level A1–C2 yang berasal dari daftar umum atau estimasi bidang harus dibaca sebagai petunjuk awal, bukan keputusan final per sense atau prasyarat keahlian. Semua kartu membedakan rujukan dan perkiraan serta menyediakan catatan bahwa sense masih perlu ditinjau.
 
-Technology telah diaudit ulang pada 1 Desember 2026. Distribusi terakhir dan metode estimasinya dijelaskan di `docs/TECHNOLOGY_CEFR_AUDIT_2026-12-01.md`; angka pada tabel di atas sudah diperbarui. Review per 3.000 ID tersedia di `data/category_drafts/technology/technology-cefr-review.csv`. Semua level tanpa rujukan langsung tetap estimasi, bukan klasifikasi resmi per sense.
+Technology dan Engineering telah diaudit ulang pada 1 Desember 2026. Tabel di atas menampilkan hasil terbaru. Rincian Technology ada di `docs/TECHNOLOGY_CEFR_AUDIT_2026-12-01.md` dan CSV review-nya; rincian Engineering ada di `docs/ENGINEERING_CEFR_AUDIT_2026-12-01.md` dan `data/category_drafts/engineering/engineering-cefr-review.csv`. Semua level tanpa rujukan langsung tetap estimasi, bukan klasifikasi resmi per sense.
