@@ -1,0 +1,164 @@
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.VocabNesiaGameQuality = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const normalize = value => String(value ?? '').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+  const aliases = value => [...new Set(String(value ?? '').split(/[;,/|]+/).map(normalize).filter(Boolean))];
+  const sameMeaning = (a, b) => {
+    const right = new Set(aliases(b));
+    return aliases(a).some(item => right.has(item));
+  };
+  function wordAliases(record) {
+    const values = [record?.word, ...(Array.isArray(record?.spelling_variants) ? record.spelling_variants : [])];
+    for (const item of Array.isArray(record?.synonyms_wn) ? record.synonyms_wn : []) values.push(typeof item === 'string' ? item : item?.word);
+    if (typeof record?.synonyms === 'string') values.push(...record.synonyms.split(/[;,/|]+/));
+    return [...new Set(values.map(normalize).filter(Boolean))];
+  }
+  function sameWord(a, b) {
+    const right = new Set(wordAliases(b));
+    return wordAliases(a).some(item => right.has(item));
+  }
+  const sameAnswer = (a, b) => sameMeaning(a?.meaning_id, b?.meaning_id) || sameWord(a, b);
+
+  function uniqueMeaningRows(rows) {
+    const result = [];
+    const seenIds = new Set();
+    const seenMeanings = new Set();
+    const seenWords = new Set();
+    for (const row of rows || []) {
+      if (!row || seenIds.has(row.id)) continue;
+      const meanings = aliases(row.meaning_id);
+      const words = wordAliases(row);
+      if (meanings.some(item => seenMeanings.has(item)) || words.some(item => seenWords.has(item))) continue;
+      result.push(row);
+      if (row.id != null) seenIds.add(row.id);
+      meanings.forEach(item => seenMeanings.add(item));
+      words.forEach(item => seenWords.add(item));
+    }
+    return result;
+  }
+
+  function selectDistractors(target, candidates, field, count = 3, options = {}) {
+    const source = [];
+    const seenIds = new Set();
+    for (const group of [candidates || [], options.fallbackCandidates || []]) {
+      for (const row of group) {
+        if (!row || row.id === target?.id || seenIds.has(row.id)) continue;
+        if (!String(row[field] ?? '').trim()) continue;
+        source.push(row);
+        if (row.id != null) seenIds.add(row.id);
+      }
+    }
+
+    const selectedCategory = options.category;
+    const hasSelectedCategory = selectedCategory != null && selectedCategory !== 'all';
+    const preferredCategory = hasSelectedCategory ? selectedCategory : target?.category_id;
+    const strictCategory = Boolean(options.restrictCategory || target?.category_id === 'science' || hasSelectedCategory);
+    const selectedCefr = options.cefr && options.cefr !== 'all' ? options.cefr : '';
+    const sameCategory = row => {
+      if (preferredCategory === 'all') return true;
+      if (preferredCategory === '' || preferredCategory == null) return !(row.category_id || '');
+      return row.category_id === preferredCategory;
+    };
+    const sameLevel = row => !selectedCefr || row.cefr === selectedCefr;
+    const samePos = row => !target?.part_of_speech || row.part_of_speech === target.part_of_speech;
+    const categoryRows = source.filter(sameCategory);
+    const result = [];
+    const accepted = [target];
+    const valueSeen = new Set([normalize(target?.[field])]);
+
+    const stages = [];
+    if (selectedCefr) stages.push(categoryRows.filter(row => sameLevel(row) && samePos(row)), categoryRows.filter(sameLevel));
+    stages.push(categoryRows.filter(samePos), categoryRows);
+    if (!strictCategory) {
+      stages.push(source.filter(samePos), source);
+    }
+
+    for (const stage of stages) {
+      const offset = stage.length ? ((Number(options.offset) || 0) % stage.length + stage.length) % stage.length : 0;
+      for (let step = 0; step < stage.length; step++) {
+        const row = stage[(offset + step) % stage.length];
+        if (result.length >= count) return result;
+        const value = normalize(row[field]);
+        if (!value || valueSeen.has(value) || accepted.some(item => sameAnswer(row, item))) continue;
+        result.push(row);
+        accepted.push(row);
+        valueSeen.add(value);
+      }
+    }
+    return result;
+  }
+
+  function definitionLeaksAnswer(record, definition) {
+    const text = normalize(definition);
+    if (!text) return false;
+    for (const answer of wordAliases(record)) {
+      if (answer.length < 3) continue;
+      const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+      if (new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i').test(text)) return true;
+    }
+    return false;
+  }
+
+  const POS_LABELS = {
+    adjective: 'kata sifat', adverb: 'kata keterangan', noun: 'kata benda',
+    'noun phrase': 'frasa nomina', verb: 'kata kerja', 'verb phrase': 'frasa verba'
+  };
+  function scienceContext(record) {
+    if (record?.category_id !== 'science') return null;
+    const definition = String(record.definition_en || '').trim();
+    return {
+      topic: (Array.isArray(record.category_tags) ? record.category_tags.find(Boolean) : '') || 'Science',
+      partOfSpeech: POS_LABELS[normalize(record.part_of_speech)] || String(record.part_of_speech || 'kata'),
+      definition: definition && !definitionLeaksAnswer(record, definition) ? definition : ''
+    };
+  }
+
+  function crosswordEligible(record) {
+    return /^[a-z]{5,11}$/i.test(String(record?.word || '')) && Boolean(String(record?.meaning_id || '').trim());
+  }
+
+  function generateCrossword(source, shuffle) {
+    const randomOrder = typeof shuffle === 'function' ? shuffle : rows => [...rows];
+    const candidates = uniqueMeaningRows(randomOrder((source || []).filter(crosswordEligible)));
+    const size = 17, row = 8, startCol = 3;
+    for (const base of candidates) {
+      const word = base.word.toLowerCase();
+      const entries = [{record:base,solution:word,direction:'across',number:1,cells:Array.from(word,(_,i)=>({r:row,c:startCol+i}))}];
+      const columns = new Set();
+      for (const item of randomOrder(candidates)) {
+        if (entries.length >= 6) break;
+        if (entries.some(entry => sameAnswer(item, entry.record)) || !/^[a-z]{3,10}$/i.test(String(item.word || ''))) continue;
+        const down = item.word.toLowerCase(), matches = [];
+        for (let i = 0; i < word.length; i++) for (let j = 1; j < down.length - 1; j++) {
+          if (word[i] === down[j] && row - j >= 0 && row + (down.length - 1 - j) < size) matches.push({i,j});
+        }
+        for (const match of randomOrder(matches)) {
+          const column = startCol + match.i;
+          if ([...columns].some(existing => Math.abs(existing - column) < 2)) continue;
+          const cells = Array.from(down,(_,k)=>({r:row-match.j+k,c:column}));
+          entries.push({record:item,solution:down,direction:'down',number:entries.length+1,cells});
+          columns.add(column);
+          break;
+        }
+      }
+      if (entries.length < 4) continue;
+      const cells = {};
+      let valid = true;
+      for (let i = 0; i < entries.length; i++) for (const pos of entries[i].cells) {
+        const key = pos.r + '-' + pos.c;
+        const letter = entries[i].direction === 'across' ? entries[i].solution[pos.c - entries[i].cells[0].c] : entries[i].solution[pos.r - entries[i].cells[0].r];
+        if (cells[key] && cells[key].letter !== letter) { valid = false; break; }
+        cells[key] ??= {r:pos.r,c:pos.c,letter,entries:[]};
+        cells[key].entries.push(i);
+      }
+      if (valid) return {size,entries,cells};
+    }
+    return null;
+  }
+
+  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, scienceContext, crosswordEligible, generateCrossword };
+});
