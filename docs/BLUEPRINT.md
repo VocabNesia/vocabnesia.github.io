@@ -177,3 +177,10 @@ Migrasi master V15→V16 hanya memperbarui CEFR dan metode pada record Arts deng
 ## V4.25.0 — Audit game dan latihan Arts
 
 Seluruh 3.000 baris Arts dan terjemahan yang cocok berdasarkan ID+lema diperiksa untuk Flashcard, pilihan ganda, tebak kata, ketik jawaban, Cocokkan Kata, Susun Huruf, Crossword, dan Tantangan Harian. Sebanyak 31 prompt yang menyebut jawabannya sendiri dikeluarkan dari latihan berbasis ingatan; semua 3.000 flashcard tetap tersedia. Lima puluh delapan definisi yang memuat jawaban disembunyikan dari petunjuk. Semua 2.969 target aman memperoleh tiga pengecoh unik yang tetap dalam kategori Arts dan level CEFR sasaran; enam target langka memakai fallback kelas kata pada level yang sama. Kartu latihan kini memuat tag topik, kelas kata, dan definisi aman. Tidak ada record kamus, CEFR, atau progres pengguna yang diubah; `MASTER_VERSION=16`. Rincian per kata dan batas audit ada di `docs/ARTS_GAMES_QA_2026-12-02.md` serta `data/category_drafts/arts/arts-games-review.csv`.
+
+
+## V4.26.0 — Pembaruan CEFR Social Sciences (2 Desember 2026)
+
+- Penilaian ulang CEFR untuk 3.000 kata Social Sciences memakai daftar resmi CEFR-J v1.6, Octanove 1.0, serta estimasi OANC yang ditandai sebagai perkiraan. Lihat laporan per lema untuk bukti dan batasan.
+- Migrasi V16→V17 hanya menyelaraskan level otomatis lama pada record SOC yang ID, lemma, dan POS-nya cocok; tidak mengubah kategori pribadi, data belajar, atau memulihkan kata terhapus.
+- Aplikasi menampilkan versi V4.26.0. Sumber, atribusi, dan checksum tercatat di THIRD_PARTY_NOTICES.md dan sources/README.md.

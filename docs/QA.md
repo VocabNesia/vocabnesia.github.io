@@ -224,3 +224,12 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Seluruh 18 smoke test JavaScript yang dapat dijalankan lulus, mencakup dashboard, kategori, Crossword, Daily Challenge, seluruh audit game/CEFR kategori, migrasi, seed, sinkronisasi detail kosakata, serta V3.5. `tests/indexeddb_mock.js` adalah helper, bukan tes mandiri. `node --check` pada helper, audit, dan smoke test Arts serta `git diff --check` juga lulus. Parser JSON membuktikan seed 24.064 kata identik dengan baseline; `MASTER_VERSION=16` tetap.
 - UI/cache offline dinaikkan ke V4.25.0 / `vocabnesia-v425-1`. Tidak ada record kosakata atau state belajar yang ditulis ulang. Laporan rinci: `docs/ARTS_GAMES_QA_2026-12-02.md`.
 - Batas: seluruh 3.000 entri masih `subject_candidate_pending`; tes menilai kebocoran literal, keunikan jawaban, pembatas kategori/CEFR, dan mekanika game, bukan kebenaran semantik terjemahan atau kesesuaian Arts/CEFR. Tantangan Harian tetap mengambil dari kamus lintas kategori, bukan tantangan Arts tersendiri.
+
+
+## V4.26.0 — QA audit CEFR Social Sciences
+
+- Pemeriksaan konsistensi memastikan tepat 3.000 ID SOC-0001–SOC-3000 unik pada JSON, CSV, dan seed aktif; label/metode CEFR sesuai, kategori Social Sciences benar, total seed tetap 24.064, dan kategori/topik/data selain dua kolom CEFR tidak berubah.
+- Klasifikasi: CEFR-J v1.6 exact lemma+POS 238; Octanove fallback 35; OANC academic estimate 227; OANC written estimate 229; provisional C1 2.271. Distribusi sesudah: A1 30, A2 45, B1 129, B2 380, C1 2.396, C2 20.
+- Migrasi IndexedDB V16→V17 diperiksa untuk label otomatis lama, kategori pengguna yang dipindahkan, metode CEFR manual, CEFR kosong, kata yang sudah dihapus, record kategori lain, favorit, review/progres, XP, aktivitas, history, dan pemanggilan ulang.
+- Checksum ZIP CEFR-J v1.6 c837d2c00ab8954ed8db48e79afd8ef37099570295fec36950dbf9322303a37a; workbook e41033a12f92983012a0a6b201d4f1f860b7ba3de700c2c3b89660ea21a390e1.
+- Seluruh 19 smoke test JavaScript yang dapat dijalankan lulus, termasuk migrasi Social Sciences, CEFR, seluruh game kategori, dashboard, kategori, V3.5, Daily Challenge, dan Crossword. Python syntax check, Node syntax check, baseline comparison, dan git diff --check lulus. Helper tests/indexeddb_mock.js tidak dijalankan mandiri. Status commit, Pages Actions dan halaman langsung dicatat setelah deploy.
