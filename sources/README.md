@@ -40,3 +40,10 @@ This directory contains the source snapshots used to build the lexical fields. S
 ## Limitations
 
 These sources enrich only the explicitly identified fields. They do not independently verify the 3,064 Indonesian meanings, older definitions/examples, source bibliography, copyright of pre-existing example sentences, or suitability for every sense. Empty/ambiguous results are retained with status; the pipeline does not infer a missing antonym or select among ambiguous senses.
+
+## CEFR-J Wordlist v1.6 — Social Sciences reassessment
+
+- Official source archive: CEFR-J Wordlist Version 1.6, updated 2020-03-24; compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/download.html on 2026-12-02. The project stores the original ZIP at sources/cefr/CEFRJ_wordlist_ver1.6.zip.
+- SHA-256: ZIP c837d2c00ab8954ed8db48e79afd8ef37099570295fec36950dbf9322303a37a; contained workbook e41033a12f92983012a0a6b201d4f1f860b7ba3de700c2c3b89660ea21a390e1.
+- Social Sciences uses exact normalized headword+POS matches from the workbook ALL sheet, where available. The previous category audits retain the CEFR-J v1.5 CSV snapshot they used; this update does not rewrite their historical evidence.
+- CEFR-J permits research and commercial use with proper acknowledgment. The official page says commercial supervision should be discussed separately with the Tono Laboratory.

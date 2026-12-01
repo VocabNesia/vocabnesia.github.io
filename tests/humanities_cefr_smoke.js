@@ -42,9 +42,9 @@ assert.deepEqual(audit.humanities_cefr_audit.evidence_tiers, {
 assert.deepEqual(audit.categories.humanities.cefr_distribution, distribution);
 assert.equal(fs.readFileSync(path.join(root, 'data/category_drafts/humanities/humanities-cefr-review.csv'), 'utf8').trim().split('\n').length, 3001);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
-assert(html.includes('VOCABNESIA 4.25.0') && html.includes('VocabNesia 4.25.0 ·'));
-assert(html.includes('const MASTER_VERSION=16;'));
-assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v425-1'));
+assert(html.includes('VOCABNESIA 4.26.0') && html.includes('VocabNesia 4.26.0 ·'));
+assert(html.includes('const MASTER_VERSION=17;'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v426-1'));
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const syncStart = executable.indexOf('function syncMaster(d){');
@@ -52,7 +52,7 @@ const categoryStart = executable.indexOf('function categoryEnsure', syncStart);
 assert(syncStart >= 0 && categoryStart > syncStart);
 const context = vm.createContext({seed, structuredClone, console, window:{VocabNesiaSubjectMeanings:{}}});
 vm.runInContext(`
-const MASTER_VERSION=16;
+const MASTER_VERSION=17;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 ${executable.slice(syncStart, categoryStart)}
@@ -79,7 +79,7 @@ const words=[auto,autoEstimate,autoOctanove,manual,blank,unrelated];
 const state={seedVersion:14,words,reviews:{[auto.id]:{attempts:8,correct:6,streak:3,due:'2026-12-03'}},activity:{'2026-12-01':{attempts:8,correct:6,ids:[auto.id]}},xp_marker:83,goal:20,history:[{type:'import',at:'2026-12-01'}]};
 const learningBefore=JSON.stringify({favorite:auto.favorite,added:auto.added,meaning:auto.meaning_id,category:auto.category_id,reviews:state.reviews,activity:state.activity,xp:state.xp_marker,goal:state.goal,history:state.history});
 context.sync(state);
-assert.equal(state.seedVersion,16);
+assert.equal(state.seedVersion,17);
 assert.equal(state.words.length,6);
 assert.equal(state.words.some(w=>w.id===deletedId),false,'deleted Humanities words are never restored');
 assert.equal(auto.cefr,revisedAutoSeed.cefr);
@@ -101,4 +101,4 @@ context.sync(state);
 assert.equal(state.words.length,6,'reload does not duplicate or restore words');
 assert.equal(auto.cefr,revisedAutoSeed.cefr);
 
-console.log('PASS: all 3,000 Humanities CEFR labels/methods, exact distribution, V15→V16 Arts migration plus legacy category upgrades, manual/blank and personal-category preservation, deleted-word safety, unrelated-category and learning-state protection, and reload');
+console.log('PASS: all 3,000 Humanities CEFR labels/methods, exact distribution, V15→V17 (including later guarded updates) Arts migration plus legacy category upgrades, manual/blank and personal-category preservation, deleted-word safety, unrelated-category and learning-state protection, and reload');

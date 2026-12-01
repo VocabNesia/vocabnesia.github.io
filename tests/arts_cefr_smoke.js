@@ -37,9 +37,9 @@ assert.equal(review.length, 3001, 'review ledger has a row for all 3,000 entries
 assert.equal(Object.values(audit.cefr_method_distribution_total).reduce((sum, count) => sum + count, 0), 18000);
 assert.equal(Object.values(audit.cefr_distribution_total).reduce((sum, count) => sum + count, 0), 18000);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
-assert(html.includes('VOCABNESIA 4.25.0') && html.includes('VocabNesia 4.25.0 ·'));
-assert(html.includes('const MASTER_VERSION=16;'));
-assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v425-1'));
+assert(html.includes('VOCABNESIA 4.26.0') && html.includes('VocabNesia 4.26.0 ·'));
+assert(html.includes('const MASTER_VERSION=17;'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v426-1'));
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const syncStart = executable.indexOf('function syncMaster(d){');
@@ -47,7 +47,7 @@ const categoryStart = executable.indexOf('function categoryEnsure', syncStart);
 assert(syncStart >= 0 && categoryStart > syncStart);
 const context = vm.createContext({seed, structuredClone, console, window:{VocabNesiaSubjectMeanings:{}}});
 vm.runInContext(`
-const MASTER_VERSION=16;
+const MASTER_VERSION=17;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 ${executable.slice(syncStart, categoryStart)}
@@ -72,7 +72,7 @@ const words=[moved,estimate,octanove,manual,blank,unrelated];
 const state={seedVersion:15,words,reviews:{[moved.id]:{attempts:8,correct:6,streak:3,due:'2026-12-03'}},activity:{'2026-12-01':{attempts:8,correct:6,ids:[moved.id]}},xp_marker:83,goal:20,history:[{type:'review',at:'2026-12-01'}]};
 const before=JSON.stringify({favorite:moved.favorite,meaning:moved.meaning_id,category:moved.category_id,categoryName:moved.category_en,added:moved.added,reviews:state.reviews,activity:state.activity,xp:state.xp_marker,goal:state.goal,history:state.history});
 context.sync(state);
-assert.equal(state.seedVersion,16);
+assert.equal(state.seedVersion,17);
 assert.equal(state.words.length,6,'migration does not add back seed entries');
 assert.equal(state.words.some(w=>w.id===deletedId),false,'deleted Arts entries stay deleted');
 assert.equal(moved.cefr,revisedSource.cefr);
@@ -91,4 +91,4 @@ context.sync(state);
 assert.equal(state.words.length,6,'repeat sync does not duplicate entries');
 assert.equal(moved.cefr,revisedSource.cefr);
 
-console.log('PASS: all 3,000 Arts CEFR labels and evidence tiers, three source conflicts, 15→16 guarded migration, category/manual/blank preservation, deleted-word safety, learning-state protection, and repeat reload');
+console.log('PASS: all 3,000 Arts CEFR labels and evidence tiers, three source conflicts, 15→17 guarded migrations, category/manual/blank preservation, deleted-word safety, learning-state protection, and repeat reload');

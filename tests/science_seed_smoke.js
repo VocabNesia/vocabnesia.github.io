@@ -35,7 +35,7 @@ assert.equal(science.filter(w => w.usage_en).length, 0);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app header does not use IELTS branding');
 assert(html.includes('Draf mesin · perlu ditinjau'), 'draft translation status is visible on dictionary cards');
 assert(subjects.every(w => !w.meaning_id && w.definition_en && w.source_synset_id && w.source_status === 'subject_candidate_pending'));
-assert(html.includes('VOCABNESIA 4.25.0') && html.includes('VocabNesia 4.25.0 ·'), 'sidebar and footer version labels match');
+assert(html.includes('VOCABNESIA 4.26.0') && html.includes('VocabNesia 4.26.0 ·'), 'sidebar and footer version labels match');
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
@@ -48,7 +48,7 @@ const categoryFunctions = extract('function categoryEnsure', 'function mergeSeed
 const syncFunction = extract('function syncMaster(d)', 'function categoryEnsure');
 const context = vm.createContext({ seed, structuredClone, console, window: { VocabNesiaSubjectMeanings: {} } });
 vm.runInContext(`
-const MASTER_VERSION=16;
+const MASTER_VERSION=17;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const fmt=n=>Number(n).toLocaleString('id-ID');
@@ -72,7 +72,7 @@ const state = {
 const preserved = JSON.stringify({favorite:personal.favorite, added:personal.added, review:state.reviews['U-private'], activity:state.activity, xp:state.xp_marker, goal:state.goal});
 api.syncMaster(state);
 api.categoryMigrate(state);
-assert.equal(state.seedVersion, 16);
+assert.equal(state.seedVersion, 17);
 assert.equal(state.words.length, 24064, 'adds Science and six subject collections without restoring a deleted IELTS record');
 assert.equal(state.words.some(w => w.id === deletedLegacyId), false);
 assert.equal(state.words.filter(w => w.category_id === 'ielts').length, 3063);
@@ -96,7 +96,7 @@ const manual = {...science.find(w => w.id === 'SCI-0005'), cefr:'C1', cefr_metho
 const v9State = {seedVersion:9, words:[oldAuto,manual], reviews:{'SCI-0004':{attempts:9,correct:7,streak:4,due:'2026-12-02'},'SCI-0005':{attempts:3,correct:2,streak:1}}, activity:{'2026-11-30':{attempts:12,correct:9,ids:['SCI-0004']}}, xp_marker:81, goal:20};
 const v9Learning = JSON.stringify({auto:{favorite:oldAuto.favorite,added:oldAuto.added,review:v9State.reviews['SCI-0004']},manual:{cefr:manual.cefr,method:manual.cefr_method,favorite:manual.favorite,added:manual.added,review:v9State.reviews['SCI-0005']},activity:v9State.activity,xp:v9State.xp_marker,goal:v9State.goal});
 api.syncMaster(v9State);
-assert.equal(v9State.seedVersion,16);
+assert.equal(v9State.seedVersion,17);
 assert.equal(oldAuto.cefr,science.find(w=>w.id==='SCI-0004').cefr,'an untouched old Science estimate receives the revised label');
 assert.equal(oldAuto.cefr_method,science.find(w=>w.id==='SCI-0004').cefr_method);
 assert.equal(manual.cefr,'C1','manual CEFR stays unchanged');
@@ -110,7 +110,7 @@ assert.equal(JSON.stringify({auto:{favorite:oldAuto.favorite,added:oldAuto.added
 const oldRubric = {...science.find(w => w.id === 'SCI-0001'), cefr:'C2', cefr_method:'estimate:Science specialist-term rubric; review required', lexical_status:{...(science.find(w => w.id === 'SCI-0001').lexical_status||{}),cefr:'estimate:Science specialist-term rubric; review required'}, favorite:true, added:'2026-11-30'};
 const v10State = {seedVersion:10, words:[oldRubric], reviews:{'SCI-0001':{attempts:6,correct:4,streak:2,due:'2026-12-03'}}, activity:{'2026-11-30':{attempts:6,correct:4,ids:['SCI-0001']}}, xp_marker:51};
 api.syncMaster(v10State);
-assert.equal(v10State.seedVersion,16);
+assert.equal(v10State.seedVersion,17);
 assert.equal(oldRubric.cefr,science.find(w=>w.id==='SCI-0001').cefr);
 assert.equal(oldRubric.cefr,'C1','a V10 length-based C2 is downgraded to the provisional specialist estimate');
 assert.equal(oldRubric.cefr_method,science.find(w=>w.id==='SCI-0001').cefr_method);
@@ -138,7 +138,7 @@ v6Randomization.source_lexfile = '';
 const v6State = {seedVersion:6, words:v6Words, reviews:{'SCI-2479':{attempts:4,correct:3,streak:2}}, activity:{'2026-11-29':{attempts:4,correct:3,ids:['SCI-2479']}}, xp_marker:33};
 const v6Learning = JSON.stringify({favorite:v6Biomedicine.favorite,review:v6State.reviews,activity:v6State.activity,xp:v6State.xp_marker});
 api.syncMaster(v6State);
-assert.equal(v6State.seedVersion, 16)
+assert.equal(v6State.seedVersion, 17)
 assert.equal(v6State.words.some(w => w.id === 'SCI-0001'), false, 'v7 does not restore a deleted Science record');
 assert.equal(JSON.stringify(v6Biomedicine.category_tags), JSON.stringify(['Biologi dan biomedis']));
 assert.equal(JSON.stringify(v6Biometrics.category_tags), JSON.stringify(['Catatan pengguna']), 'a customized thematic tag is not overwritten');

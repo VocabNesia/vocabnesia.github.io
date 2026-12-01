@@ -128,10 +128,10 @@ for (const row of arts) {
   if (quality.definitionLeaksAnswer(row, row.definition_en)) assert.equal(context.definition, '', `${row.id} cannot reveal its answer through a hint`);
 }
 assert.equal(quality.collectionContext(seed.find(row => row.category_id === 'ielts')), null, 'Arts hint changes do not affect IELTS');
-assert(html.includes('VOCABNESIA 4.25.0') && html.includes('VocabNesia 4.25.0 ·'));
+assert(html.includes('VOCABNESIA 4.26.0') && html.includes('VocabNesia 4.26.0 ·'));
 assert(html.includes("['engineering','mathematics','humanities','arts'].includes(targetCategory)"), 'all-level Arts games prefer target-level distractors');
-assert(worker.includes('vocabnesia-v425-1') && worker.includes("'./game-question-quality.js'"));
-assert(html.includes('const MASTER_VERSION=16;'), 'game audit does not introduce vocabulary data migration');
+assert(worker.includes('vocabnesia-v426-1') && worker.includes("'./game-question-quality.js'"));
+assert(html.includes('const MASTER_VERSION=17;'), 'game audit does not introduce vocabulary data migration');
 new vm.Script(inline, { filename: 'index-inline.js' });
 
 console.log(`PASS: ${arts.length} Arts rows; ${safe.length} safe recall targets; ${leaks.length} answer leaks excluded; ${result.metrics.hiddenDefinitionHints} hints withheld; ${result.metrics.uniqueMatchRows} unique match rows; ${result.metrics.uniqueCrosswordCandidates} Crossword candidates; all safe targets get 3 same-category/same-CEFR alternatives; 6 POS fallbacks; 5 safe Daily Challenge questions`);
