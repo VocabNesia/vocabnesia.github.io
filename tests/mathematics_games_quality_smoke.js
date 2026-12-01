@@ -151,10 +151,10 @@ assert(crossword.entries.every(entry => entry.record.category_id === 'mathematic
 assert(crossword.entries.every(entry => quality.practiceQuestionEligible(entry.record)));
 assert(Object.values(crossword.cells).some(cell => cell.entries.length > 1), 'Mathematics Crossword entries really intersect');
 
-assert(html.includes('VocabNesia 4.21.0 ·') && html.includes('VOCABNESIA 4.21.0'));
+assert(html.includes('VocabNesia 4.22.0 ·') && html.includes('VOCABNESIA 4.22.0'));
 assert(html.includes("['engineering','mathematics'].includes(targetCategory)&&(!s.cefr||s.cefr==='all')?w.cefr"), 'all-level Math questions prefer target-level distractors');
-assert(worker.includes("vocabnesia-v421-1") && worker.includes("'./game-question-quality.js'"));
-assert(html.includes('const MASTER_VERSION=14;'), 'game-only audit does not introduce a vocabulary migration');
+assert(worker.includes("vocabnesia-v422-1") && worker.includes("'./game-question-quality.js'"));
+assert(html.includes('const MASTER_VERSION=15;'), 'game-only audit does not introduce a vocabulary migration');
 new vm.Script(inline, { filename: 'index-inline.js' });
 
 console.log(`PASS: ${mathematics.length} Mathematics rows; ${safe.length} safe recall targets; ${leaks.length} answer leaks excluded; ${result.metrics.hiddenDefinitionHints} hints withheld; ${result.metrics.uniqueMatchRows} unique matching rows; ${result.metrics.uniqueCrosswordCandidates} Crossword candidates; all safe targets receive 3 category-safe choices; 5 safe Daily Challenge questions`);

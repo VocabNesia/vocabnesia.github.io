@@ -31,9 +31,9 @@ assert.equal(draft.length, 3000);
 assert.equal(audit.mathematics_cefr_audit.changed_level_count, 1650);
 assert.deepEqual(audit.categories.mathematics.cefr_distribution, distribution);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
-assert(html.includes('VOCABNESIA 4.21.0') && html.includes('VocabNesia 4.21.0 ·'));
-assert(html.includes('const MASTER_VERSION=14;'));
-assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v421-1'));
+assert(html.includes('VOCABNESIA 4.22.0') && html.includes('VocabNesia 4.22.0 ·'));
+assert(html.includes('const MASTER_VERSION=15;'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v422-1'));
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const syncStart = executable.indexOf('function syncMaster(d){');
@@ -41,7 +41,7 @@ const categoryStart = executable.indexOf('function categoryEnsure', syncStart);
 assert(syncStart >= 0 && categoryStart > syncStart);
 const context = vm.createContext({seed, structuredClone, console, window:{VocabNesiaSubjectMeanings:{}}});
 vm.runInContext(`
-const MASTER_VERSION=14;
+const MASTER_VERSION=15;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 ${executable.slice(syncStart, categoryStart)}
@@ -68,7 +68,7 @@ const words=[auto,autoEstimate,autoOctanove,manual,blank,unrelated];
 const state={seedVersion:13,words,reviews:{[auto.id]:{attempts:8,correct:6,streak:3,due:'2026-12-03'}},activity:{'2026-12-01':{attempts:8,correct:6,ids:[auto.id]}},xp_marker:83,goal:20,history:[{type:'import',at:'2026-12-01'}]};
 const learningBefore=JSON.stringify({favorite:auto.favorite,added:auto.added,meaning:auto.meaning_id,category:auto.category_id,reviews:state.reviews,activity:state.activity,xp:state.xp_marker,goal:state.goal,history:state.history});
 context.sync(state);
-assert.equal(state.seedVersion,14);
+assert.equal(state.seedVersion,15);
 assert.equal(state.words.length,6);
 assert.equal(state.words.some(w=>w.id===deletedId),false,'deleted Mathematics words are never restored');
 assert.equal(auto.cefr,revisedAutoSeed.cefr);
