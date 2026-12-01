@@ -1,0 +1,94 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const draft = JSON.parse(fs.readFileSync(path.join(root, 'data/category_drafts/arts/arts-3000-draft.json'), 'utf8'));
+const audit = JSON.parse(fs.readFileSync(path.join(root, 'docs/OTHER_CATEGORIES_INTEGRATION_AUDIT.json'), 'utf8'));
+const review = fs.readFileSync(path.join(root, 'data/category_drafts/arts/arts-cefr-review.csv'), 'utf8').trim().split('\n');
+const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const arts = seed.filter(w => w.id.startsWith('ART-'));
+const draftById = new Map(draft.map(w => [w.id, w]));
+const distribution = Object.fromEntries(levels.map(level => [level, arts.filter(w => w.cefr === level).length]));
+
+assert.equal(seed.length, 24064);
+assert.equal(arts.length, 3000);
+assert.deepEqual(arts.map(w => w.id), Array.from({length: 3000}, (_, i) => `ART-${String(i + 1).padStart(4, '0')}`));
+assert.equal(new Set(arts.map(w => w.word.normalize('NFKC').trim().toLowerCase())).size, 3000);
+assert.deepEqual(distribution, {A1:36,A2:39,B1:103,B2:340,C1:2469,C2:13});
+assert.deepEqual(arts.map(w => [w.id,w.word,w.part_of_speech,w.cefr,w.cefr_method]),
+  draft.map(w => [w.id,w.word,w.part_of_speech,w.cefr,w.cefr_method]));
+assert.equal(arts.filter(w => w.cefr_method === 'source:CEFR-J 1.5').length, 188);
+assert.equal(arts.filter(w => w.cefr_method === 'source:Octanove 1.0').length, 33);
+assert.equal(arts.filter(w => w.cefr_method === 'estimate:OANC academic').length, 219);
+assert.equal(arts.filter(w => w.cefr_method === 'estimate:OANC written').length, 175);
+assert.equal(arts.filter(w => w.cefr_method === 'estimate:provisional C1').length, 2385);
+assert(arts.filter(w => w.cefr === 'C2').every(w => w.cefr_method === 'source:Octanove 1.0'));
+assert.equal(draftById.get('ART-0610').cefr, 'B2', 'CEFR-J takes precedence over conflicting Octanove C2 for vocalist');
+assert.equal(draftById.get('ART-1579').cefr, 'B1', 'CEFR-J takes precedence over conflicting Octanove C2 for diligence');
+assert.equal(draftById.get('ART-2136').cefr, 'B2', 'CEFR-J takes precedence over conflicting Octanove C2 for adorn');
+assert.equal(audit.arts_cefr_audit.changed_level_count, 1516);
+assert.equal(audit.arts_cefr_audit.source_conflict_count, 3);
+assert.deepEqual(audit.categories.arts.cefr_distribution, distribution);
+assert.equal(review.length, 3001, 'review ledger has a row for all 3,000 entries');
+assert.equal(Object.values(audit.cefr_method_distribution_total).reduce((sum, count) => sum + count, 0), 18000);
+assert.equal(Object.values(audit.cefr_distribution_total).reduce((sum, count) => sum + count, 0), 18000);
+assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
+assert(html.includes('VOCABNESIA 4.24.0') && html.includes('VocabNesia 4.24.0 ·'));
+assert(html.includes('const MASTER_VERSION=16;'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v424-1'));
+
+const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+const syncStart = executable.indexOf('function syncMaster(d){');
+const categoryStart = executable.indexOf('function categoryEnsure', syncStart);
+assert(syncStart >= 0 && categoryStart > syncStart);
+const context = vm.createContext({seed, structuredClone, console, window:{VocabNesiaSubjectMeanings:{}}});
+vm.runInContext(`
+const MASTER_VERSION=16;
+const seedById=new Map(seed.map(w=>[w.id,w]));
+const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
+${executable.slice(syncStart, categoryStart)}
+globalThis.sync=syncMaster;
+`, context);
+
+const revisedSource = draft.find(w => w.cefr_method === 'source:CEFR-J 1.5');
+const revisedOctanove = draft.find(w => w.cefr_method === 'source:Octanove 1.0');
+const revisedEstimate = draft.find(w => w.cefr_method === 'estimate:OANC academic');
+const revisedProvisional = draft.find(w => w.cefr_method === 'estimate:provisional C1');
+const occupiedIds = new Set([revisedSource.id,revisedOctanove.id,revisedEstimate.id,revisedProvisional.id]);
+const manual = {...revisedProvisional, cefr:'B1', cefr_method:'manual:edited', lexical_status:{cefr:'estimate: specialized field vocabulary; editorial review required'}};
+const blankSeed = draft.find(w => !occupiedIds.has(w.id));
+const blank = {...blankSeed, cefr:'', cefr_method:'estimate:field vocabulary'};
+const moved = {...revisedSource, cefr:'C2', cefr_method:'source:cefrj-vocabulary-profile-1.5.csv exact word+POS', category_id:'my-art-collection', category_en:'My Art Collection', favorite:true, meaning_id:'arti pribadi', added:'2026-12-01'};
+const estimate = {...revisedEstimate, cefr:'C2', cefr_method:'estimate: specialized field vocabulary; editorial review required'};
+const octanove = {...revisedOctanove, cefr:'B1', cefr_method:'source:octanove-vocabulary-profile-c1c2-1.0.csv exact word+POS'};
+const unrelatedSeed = seed.find(w => w.id.startsWith('TEC-'));
+const unrelated = {...unrelatedSeed, cefr:'A1', cefr_method:'source:CEFR-J 1.5'};
+const deletedId='ART-3000';
+const words=[moved,estimate,octanove,manual,blank,unrelated];
+const state={seedVersion:15,words,reviews:{[moved.id]:{attempts:8,correct:6,streak:3,due:'2026-12-03'}},activity:{'2026-12-01':{attempts:8,correct:6,ids:[moved.id]}},xp_marker:83,goal:20,history:[{type:'review',at:'2026-12-01'}]};
+const before=JSON.stringify({favorite:moved.favorite,meaning:moved.meaning_id,category:moved.category_id,categoryName:moved.category_en,added:moved.added,reviews:state.reviews,activity:state.activity,xp:state.xp_marker,goal:state.goal,history:state.history});
+context.sync(state);
+assert.equal(state.seedVersion,16);
+assert.equal(state.words.length,6,'migration does not add back seed entries');
+assert.equal(state.words.some(w=>w.id===deletedId),false,'deleted Arts entries stay deleted');
+assert.equal(moved.cefr,revisedSource.cefr);
+assert.equal(moved.cefr_method,revisedSource.cefr_method);
+assert.equal(moved.category_id,'my-art-collection','custom category assignment survives');
+assert.equal(estimate.cefr,revisedEstimate.cefr,'known automatic estimate is refreshed');
+assert.equal(octanove.cefr,revisedOctanove.cefr,'known direct-source label is refreshed');
+assert.equal(manual.cefr,'B1','manual CEFR remains unchanged');
+assert.equal(manual.cefr_method,'manual:edited');
+assert.equal(manual.lexical_status.cefr,'manual:edited','manual provenance stays aligned');
+assert.equal(blank.cefr,'','blank CEFR remains blank');
+assert.equal(blank.cefr_method,'estimate:field vocabulary');
+assert.equal(unrelated.cefr,'A1','migration only updates Arts IDs');
+assert.equal(JSON.stringify({favorite:moved.favorite,meaning:moved.meaning_id,category:moved.category_id,categoryName:moved.category_en,added:moved.added,reviews:state.reviews,activity:state.activity,xp:state.xp_marker,goal:state.goal,history:state.history}),before,'learning progress and personal word data remain unchanged');
+context.sync(state);
+assert.equal(state.words.length,6,'repeat sync does not duplicate entries');
+assert.equal(moved.cefr,revisedSource.cefr);
+
+console.log('PASS: all 3,000 Arts CEFR labels and evidence tiers, three source conflicts, 15→16 guarded migration, category/manual/blank preservation, deleted-word safety, learning-state protection, and repeat reload');

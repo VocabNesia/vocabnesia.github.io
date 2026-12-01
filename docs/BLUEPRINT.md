@@ -167,3 +167,9 @@ Seluruh 3.000 entri Humanities dikalibrasi ulang: distribusi A1 57, A2 69, B1 16
 ## V4.23.0 — Audit game dan latihan Humanities
 
 Seluruh 3.000 entri Humanities diperiksa pada mode flashcard, pilihan ganda, tebak kata, ketik jawaban, Cocokkan Kata, Susun Huruf, Crossword, dan Tantangan Harian. Lima terjemahan yang membocorkan lema jawaban tidak dipakai untuk soal berbasis ingatan; flashcard tetap tersedia. Dua puluh delapan definisi yang memuat lema/alias disembunyikan dari petunjuk. Pengecoh untuk kategori Humanities selalu berasal dari kategori dan level CEFR sasaran. Delapan sasaran dengan kelompok kelas kata kecil menggunakan fallback POS, tetap pada CEFR yang sama. Kualitas isi terjemahan/kandidat masih perlu review editor; hasil audit mekanika dan data per kata ada di `docs/HUMANITIES_GAMES_QA_2026-12-02.md` dan `data/category_drafts/humanities/humanities-games-review.csv`.
+
+## V4.24.0 — Audit CEFR Arts
+
+Audit ulang klasifikasi semua 3.000 entri `ART-0001`–`ART-3000`. Aturan memilih kecocokan exact lemma+POS CEFR-J 1.5 lebih dulu, Octanove 1.0 sebagai pelengkap, lalu estimasi k-nearest-neighbours dari profil dan frekuensi OANC. Estimasi dibatasi sampai C1; C2 hanya dipakai untuk kecocokan langsung Octanove tanpa konflik CEFR-J. Laporan dan CSV review merekam klasifikasi lama/baru, sumber, konflik, subtopik, bukti frekuensi, dan batasan untuk setiap kata.
+
+Migrasi master V15→V16 hanya memperbarui CEFR dan metode pada record Arts dengan ID, lema, POS, dan metode otomatis lama yang cocok. Kategori pribadi, label CEFR manual/kosong, kata terhapus, arti, data sumber, favorit, progres, XP, aktivitas, dan riwayat dipertahankan. Header dan identitas aplikasi tetap VocabNesia; cache offline diperbarui ke `vocabnesia-v424-1`. Rincian di `docs/ARTS_CEFR_AUDIT_2026-12-02.md`.

@@ -194,7 +194,24 @@
         "lemma_match": 585,
         "synset_synonym": 237,
         "definition_match": 2178
-      }
+      },
+      "cefr_distribution": {
+        "A1": 36,
+        "A2": 39,
+        "B1": 103,
+        "B2": 340,
+        "C1": 2469,
+        "C2": 13
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact lemma+POS": 188,
+        "Octanove 1.0 exact lemma+POS (CEFR-J fallback)": 33,
+        "OANC academic-frequency estimate": 219,
+        "OANC total written-frequency estimate": 175,
+        "Provisional C1, no exact source/frequency": 2385
+      },
+      "cefr_audit": "docs/ARTS_CEFR_AUDIT_2026-12-02.md",
+      "cefr_changed_level_count": 1516
     },
     "social_sciences": {
       "category_en": "Social Sciences",
@@ -224,8 +241,8 @@
   "generated_on": "2026-11-30",
   "status": "active dictionary collections with CEFR and category metadata; Indonesian translation/examples/editorial review remain pending; practice is gated until a meaning is supplied",
   "source_license": "CC BY 4.0; retain attribution and upstream license notices",
-  "app_version": "4.22.0",
-  "master_version": 15,
+  "app_version": "4.24.0",
+  "master_version": 16,
   "active_metadata": {
     "fields": [
       "category",
@@ -238,20 +255,20 @@
       "cefr_method"
     ],
     "cefr_distribution": {
-      "A1": 308,
-      "A2": 474,
-      "B1": 885,
-      "B2": 1574,
-      "C1": 12172,
-      "C2": 2587
+      "A1": 309,
+      "A2": 478,
+      "B1": 926,
+      "B2": 1864,
+      "C1": 13019,
+      "C2": 1404
     },
     "cefr_method_distribution": {
-      "CEFR-J 1.5 exact word+POS": 1598,
+      "CEFR-J 1.5 exact word+POS": 1604,
       "Octanove C1/C2 exact word+POS": 234,
       "OANC total written-frequency estimate with Technology adjustment": 363,
       "Technology phrase/component estimates": 1354,
       "Technology unmatched specialist lemma estimates": 1023,
-      "Other-category OANC/provisional estimates": 13428
+      "Other-category OANC/provisional estimates": 13422
     },
     "part_of_speech_distribution": {
       "noun": 17200,
@@ -270,7 +287,7 @@
       "C1": 2184,
       "C2": 15
     },
-    "master_version": 15,
+    "master_version": 16,
     "engineering_cefr_distribution": {
       "A1": 78,
       "A2": 75,
@@ -294,6 +311,14 @@
       "B2": 392,
       "C1": 2292,
       "C2": 24
+    },
+    "arts_cefr_distribution": {
+      "A1": 36,
+      "A2": 39,
+      "B1": 103,
+      "B2": 340,
+      "C1": 2469,
+      "C2": 13
     }
   }
 }
