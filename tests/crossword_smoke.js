@@ -4,6 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const gameQuality = require('../game-question-quality.js');
 const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
@@ -12,7 +13,7 @@ function extract(startText, endText) {
   assert(start >= 0 && end > start, 'extract ' + startText);
   return executable.slice(start, end).trim();
 }
-const context = vm.createContext({ console });
+const context = vm.createContext({ console, window:{VocabNesiaGameQuality:gameQuality} });
 vm.runInContext(`
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

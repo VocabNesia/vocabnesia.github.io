@@ -37,7 +37,7 @@ Pengguna dapat memilih **Mulai dari nol** di Data & pengaturan untuk mengosongka
 
 Daily Challenge menyajikan lima soal pilihan ganda dari kosakata yang tersedia, memprioritaskan kata yang jatuh tempo, menghindari soal tujuh hari terakhir bila pilihan cukup, dan menyimpan tantangan serta jawaban agar sesi dapat dilanjutkan. Penyelesaian memberi bonus 25 XP satu kali per hari. Lihat docs/DAILY_CHALLENGE.md.
 
-Crossword Puzzle membuat satu kisi dari satu kata mendatar dan hingga lima kata menurun yang benar-benar berpotongan. Petunjuk menampilkan arti Indonesia; jawaban memperbarui progres dan SRS biasa. Kisi hanya memakai kata satu kata berhuruf Latin yang dapat disilangkan dan terdiri atas minimal empat entri. Lihat docs/CROSSWORD_PUZZLE.md.
+Crossword Puzzle membuat satu kisi dari satu kata mendatar dan hingga lima kata menurun yang benar-benar berpotongan. Petunjuk menampilkan arti Indonesia; untuk Science tersedia kelas kata, topik, dan definisi tambahan yang disaring dari bocoran jawaban. Terjemahan dan lema ambigu tidak dipakai berulang. Jawaban memperbarui progres dan SRS biasa. Lihat docs/CROSSWORD_PUZZLE.md.
 Semua 3.064 entri seed lama menampilkan label CEFR A1â€“C2 dan bisa difilter di kamus; 3.000 entri Science memakai estimasi bertanda jelas dan juga bisa difilter. Level yang cocok dengan CEFR-J/Octanove ditandai sebagai rujukan; entri lainnya ditandai sebagai perkiraan dan tidak diklaim sebagai penilaian resmi. ID, arti, kategori, dan progres kosakata tidak berubah. Metode, atribusi, sumber, serta keterbatasan: `docs/CEFR_CLASSIFICATION.md`.
 Menu Permainan memfilter kumpulan, kategori, dan CEFR. Seluruh 24.064 kata kini siap masuk ke latihan: 3.064 entri lama, 3.000 Science, dan 18.000 draf terjemahan untuk enam koleksi baru. Status total dan siap latihan tetap dihitung terpisah; draf mesin diberi penanda tinjauan pada kartu kamus. Lihat `docs/GAME_FILTERS.md` dan `docs/OTHER_CATEGORIES_3000_RESEARCH.md`.
 Menu Permainan menyediakan pilihan jumlah kata per sesi: 5, 10, 20, lalu kelipatan 10 sampai 2.560. Pilihan terakhir disimpan di browser; jika kumpulan lebih kecil, sesi hanya mengambil kata yang tersedia. Crossword Puzzle tetap memakai ukuran kisi sendiri.
@@ -62,6 +62,7 @@ Kamus aktif memuat 3.000 kandidat untuk setiap koleksi: Technology (`TEC-0001`â€
 - Timer dan stopwatch permainan: `docs/GAME_TIMERS.md`
 - Klasifikasi CEFR: `docs/CEFR_CLASSIFICATION.md`
 - Filter kategori dan level untuk permainan: `docs/GAME_FILTERS.md`
+- Audit kualitas latihan Science: `docs/SCIENCE_GAMES_QA_2026-12-01.md`
 - Dashboard statistik: `docs/STATISTICS_DASHBOARD.md`
 - Akun & sinkronisasi cloud: `docs/CLOUD_SYNC.md` dan `supabase/schema.sql`
 - Kebijakan kategori dan migrasi: `docs/CATEGORY_MANAGER.md`
