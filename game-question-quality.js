@@ -6,16 +6,32 @@
   'use strict';
 
   const normalize = value => String(value ?? '').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
-  const aliases = value => [...new Set(String(value ?? '').split(/[;,/|]+/).map(normalize).filter(Boolean))];
+  const aliasCache = new Map();
+  const wordAliasCache = new WeakMap();
+  const definitionLeakCache = new WeakMap();
+  const practiceEligibilityCache = new WeakMap();
+  const aliases = value => {
+    const source = String(value ?? '');
+    if (aliasCache.has(source)) return aliasCache.get(source);
+    const result = [...new Set(source.split(/[;,/|]+/).map(normalize).filter(Boolean))];
+    aliasCache.set(source, result);
+    return result;
+  };
+  const wordAliasSignature = record => JSON.stringify([record?.word, record?.spelling_variants, Array.isArray(record?.synonyms_wn) ? record.synonyms_wn.map(item => typeof item === 'string' ? item : item?.word) : [], record?.synonyms]);
   const sameMeaning = (a, b) => {
     const right = new Set(aliases(b));
     return aliases(a).some(item => right.has(item));
   };
   function wordAliases(record) {
+    const signature = wordAliasSignature(record);
+    const cached = record && typeof record === 'object' ? wordAliasCache.get(record) : null;
+    if (cached?.signature === signature) return cached.values;
     const values = [record?.word, ...(Array.isArray(record?.spelling_variants) ? record.spelling_variants : [])];
     for (const item of Array.isArray(record?.synonyms_wn) ? record.synonyms_wn : []) values.push(typeof item === 'string' ? item : item?.word);
     if (typeof record?.synonyms === 'string') values.push(...record.synonyms.split(/[;,/|]+/));
-    return [...new Set(values.map(normalize).filter(Boolean))];
+    const result = [...new Set(values.map(normalize).filter(Boolean))];
+    if (record && typeof record === 'object') wordAliasCache.set(record, { signature, values: result });
+    return result;
   }
   function sameWord(a, b) {
     const right = new Set(wordAliases(b));
@@ -25,7 +41,12 @@
   const meaningLeaksAnswer = (record, meaning = record?.meaning_id) => definitionLeaksAnswer(record, meaning);
   function practiceQuestionEligible(record) {
     if (!record || !String(record.meaning_id || '').trim()) return false;
-    return record.category_id !== 'technology' || !meaningLeaksAnswer(record, record.meaning_id);
+    const key = `${record.category_id || ''}\u0000${record.meaning_id}\u0000${wordAliasSignature(record)}`;
+    const cached = practiceEligibilityCache.get(record);
+    if (cached?.key === key) return cached.value;
+    const value = !['technology', 'engineering'].includes(record.category_id) || !meaningLeaksAnswer(record, record.meaning_id);
+    practiceEligibilityCache.set(record, { key, value });
+    return value;
   }
 
   function uniqueMeaningRows(rows) {
@@ -62,7 +83,7 @@
     const selectedCategory = options.category;
     const hasSelectedCategory = selectedCategory != null && selectedCategory !== 'all';
     const preferredCategory = hasSelectedCategory ? selectedCategory : target?.category_id;
-    const strictCategory = Boolean(options.restrictCategory || target?.category_id === 'science' || target?.category_id === 'technology' || hasSelectedCategory);
+    const strictCategory = Boolean(options.restrictCategory || ['science', 'technology', 'engineering'].includes(target?.category_id) || hasSelectedCategory);
     const selectedCefr = options.cefr && options.cefr !== 'all' ? options.cefr : '';
     const sameCategory = row => {
       if (preferredCategory === 'all') return true;
@@ -104,12 +125,21 @@
   function definitionLeaksAnswer(record, definition) {
     const text = normalize(definition);
     if (!text) return false;
+    const signature = wordAliasSignature(record);
+    const cache = record && typeof record === 'object' ? definitionLeakCache.get(record) : null;
+    if (cache?.signature === signature && cache.values.has(text)) return cache.values.get(text);
+    let leaks = false;
     for (const answer of wordAliases(record)) {
       if (answer.length < 3) continue;
       const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
-      if (new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i').test(text)) return true;
+      if (new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i').test(text)) { leaks = true; break; }
     }
-    return false;
+    if (record && typeof record === 'object') {
+      const values = cache?.signature === signature ? cache.values : new Map();
+      values.set(text, leaks);
+      definitionLeakCache.set(record, { signature, values });
+    }
+    return leaks;
   }
 
   const POS_LABELS = {
@@ -136,8 +166,18 @@
     };
   }
 
+  function engineeringContext(record) {
+    if (record?.category_id !== 'engineering') return null;
+    const definition = String(record.definition_en || '').trim();
+    return {
+      topic: (Array.isArray(record.category_tags) ? record.category_tags.find(Boolean) : '') || 'Engineering',
+      partOfSpeech: POS_LABELS[normalize(record.part_of_speech)] || String(record.part_of_speech || 'kata'),
+      definition: definition && !definitionLeaksAnswer(record, definition) ? definition : ''
+    };
+  }
+
   function collectionContext(record) {
-    return scienceContext(record) || technologyContext(record);
+    return scienceContext(record) || technologyContext(record) || engineeringContext(record);
   }
 
   function crosswordEligible(record) {
@@ -183,5 +223,5 @@
     return null;
   }
 
-  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, meaningLeaksAnswer, practiceQuestionEligible, scienceContext, technologyContext, collectionContext, crosswordEligible, generateCrossword };
+  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, meaningLeaksAnswer, practiceQuestionEligible, scienceContext, technologyContext, engineeringContext, collectionContext, crosswordEligible, generateCrossword };
 });
