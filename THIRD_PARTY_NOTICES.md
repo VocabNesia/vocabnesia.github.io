@@ -76,3 +76,9 @@ When adding a dataset, library, font, icon, image, or other external material,
 record its exact version or source, license, required attribution, and any
 modifications here. Keep full upstream license texts where their terms require
 redistribution of the notice.
+
+### CEFR-J Wordlist Version 1.6
+
+The Social Sciences CEFR reassessment uses CEFR-J Wordlist Version 1.6 (updated 2020-03-24), compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/download.html on 2026-12-02. Original archive: sources/cefr/CEFRJ_wordlist_ver1.6.zip; SHA-256 c837d2c00ab8954ed8db48e79afd8ef37099570295fec36950dbf9322303a37a. The workbook contained in the archive has SHA-256 e41033a12f92983012a0a6b201d4f1f860b7ba3de700c2c3b89660ea21a390e1.
+
+The official CEFR-J page permits research and commercial use with proper acknowledgment. It says that commercial use involving supervision by the source team should be discussed separately and may incur a fee. Cite: “The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/download.html on 02/12/2026.” Social Sciences classifications are derived exact headword+part-of-speech selections; they do not make the source's general word-level labels specialist sense ratings.
