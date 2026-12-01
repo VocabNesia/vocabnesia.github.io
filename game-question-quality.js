@@ -44,7 +44,7 @@
     const key = `${record.category_id || ''}\u0000${record.meaning_id}\u0000${wordAliasSignature(record)}`;
     const cached = practiceEligibilityCache.get(record);
     if (cached?.key === key) return cached.value;
-    const value = !['technology', 'engineering'].includes(record.category_id) || !meaningLeaksAnswer(record, record.meaning_id);
+    const value = !['technology', 'engineering', 'mathematics'].includes(record.category_id) || !meaningLeaksAnswer(record, record.meaning_id);
     practiceEligibilityCache.set(record, { key, value });
     return value;
   }
@@ -83,7 +83,7 @@
     const selectedCategory = options.category;
     const hasSelectedCategory = selectedCategory != null && selectedCategory !== 'all';
     const preferredCategory = hasSelectedCategory ? selectedCategory : target?.category_id;
-    const strictCategory = Boolean(options.restrictCategory || ['science', 'technology', 'engineering'].includes(target?.category_id) || hasSelectedCategory);
+    const strictCategory = Boolean(options.restrictCategory || ['science', 'technology', 'engineering', 'mathematics'].includes(target?.category_id) || hasSelectedCategory);
     const selectedCefr = options.cefr && options.cefr !== 'all' ? options.cefr : '';
     const sameCategory = row => {
       if (preferredCategory === 'all') return true;
@@ -176,8 +176,18 @@
     };
   }
 
+  function mathematicsContext(record) {
+    if (record?.category_id !== 'mathematics') return null;
+    const definition = String(record.definition_en || '').trim();
+    return {
+      topic: (Array.isArray(record.category_tags) ? record.category_tags.find(Boolean) : '') || 'Mathematics',
+      partOfSpeech: POS_LABELS[normalize(record.part_of_speech)] || String(record.part_of_speech || 'kata'),
+      definition: definition && !definitionLeaksAnswer(record, definition) ? definition : ''
+    };
+  }
+
   function collectionContext(record) {
-    return scienceContext(record) || technologyContext(record) || engineeringContext(record);
+    return scienceContext(record) || technologyContext(record) || engineeringContext(record) || mathematicsContext(record);
   }
 
   function crosswordEligible(record) {
@@ -223,5 +233,5 @@
     return null;
   }
 
-  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, meaningLeaksAnswer, practiceQuestionEligible, scienceContext, technologyContext, engineeringContext, collectionContext, crosswordEligible, generateCrossword };
+  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, meaningLeaksAnswer, practiceQuestionEligible, scienceContext, technologyContext, engineeringContext, mathematicsContext, collectionContext, crosswordEligible, generateCrossword };
 });
