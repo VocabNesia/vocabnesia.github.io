@@ -103,7 +103,24 @@
         "lemma_match": 721,
         "synset_synonym": 237,
         "definition_match": 2042
-      }
+      },
+      "cefr_distribution": {
+        "A1": 44,
+        "A2": 167,
+        "B1": 229,
+        "B2": 361,
+        "C1": 2184,
+        "C2": 15
+      },
+      "cefr_method_distribution": {
+        "CEFR-J 1.5 exact word+POS": 230,
+        "Octanove C1/C2 exact word+POS": 30,
+        "OANC total written-frequency neighbours + one Technology band": 363,
+        "Technology phrase components + one band": 694,
+        "Technology specialist phrase, provisional C1": 660,
+        "Technology unmatched specialist lemma, provisional C1": 1023
+      },
+      "cefr_audit": "docs/TECHNOLOGY_CEFR_AUDIT_2026-12-01.md"
     },
     "arts": {
       "category_en": "Arts",
@@ -156,8 +173,8 @@
   "generated_on": "2026-11-30",
   "status": "active dictionary collections with CEFR and category metadata; Indonesian translation/examples/editorial review remain pending; practice is gated until a meaning is supplied",
   "source_license": "CC BY 4.0; retain attribution and upstream license notices",
-  "app_version": "4.8",
-  "master_version": 9,
+  "app_version": "4.16.0",
+  "master_version": 12,
   "active_metadata": {
     "fields": [
       "category",
@@ -171,11 +188,11 @@
     ],
     "cefr_distribution": {
       "A1": 296,
-      "A2": 332,
-      "B1": 497,
-      "B2": 423,
-      "C1": 9209,
-      "C2": 7243
+      "A2": 449,
+      "B1": 657,
+      "B2": 717,
+      "C1": 10024,
+      "C2": 5857
     },
     "cefr_method_distribution": {
       "CEFR-J 1.5 exact word+POS": 1548,
@@ -190,6 +207,15 @@
     "meaning_translated": 0,
     "examples_written": 0,
     "translation_examples_id": 0,
-    "review_note": "CEFR-J/Octanove word+POS matches still need sense review; specialized-field levels are estimates. Indonesian meanings and examples remain pending."
+    "review_note": "CEFR-J/Octanove word+POS matches still need sense review; specialized-field levels are estimates. Indonesian meanings and examples remain pending.",
+    "technology_cefr_distribution": {
+      "A1": 44,
+      "A2": 167,
+      "B1": 229,
+      "B2": 361,
+      "C1": 2184,
+      "C2": 15
+    },
+    "master_version": 12
   }
 }

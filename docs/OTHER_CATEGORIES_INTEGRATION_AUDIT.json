@@ -1,6 +1,6 @@
 {
-  "app_version": "4.12.0",
-  "master_version": 9,
+  "app_version": "4.16.0",
+  "master_version": 12,
   "base_seed_count": 6064,
   "new_subject_count": 18000,
   "total_seed_count": 24064,
@@ -19,16 +19,19 @@
       },
       "cefr_distribution": {
         "A1": 44,
-        "A2": 50,
-        "B1": 69,
-        "B2": 67,
-        "C1": 1369,
-        "C2": 1401
+        "A2": 167,
+        "B1": 229,
+        "B2": 361,
+        "C1": 2184,
+        "C2": 15
       },
       "cefr_method_distribution": {
         "CEFR-J 1.5 exact word+POS": 230,
         "Octanove C1/C2 exact word+POS": 30,
-        "estimate": 2740
+        "OANC total written-frequency neighbours + one Technology band": 363,
+        "Technology phrase components + one band": 694,
+        "Technology specialist phrase, provisional C1": 660,
+        "Technology unmatched specialist lemma, provisional C1": 1023
       },
       "subtopics": {
         "Data dan kecerdasan buatan": 39,
@@ -274,16 +277,19 @@
   "source_dataset_sha256": "e5b579050b7538e6d301489bf050c83814e25fb6785c55004172bee7de19e5a4",
   "cefr_distribution_total": {
     "A1": 296,
-    "A2": 332,
-    "B1": 497,
-    "B2": 423,
-    "C1": 9209,
-    "C2": 7243
+    "A2": 449,
+    "B1": 657,
+    "B2": 717,
+    "C1": 10024,
+    "C2": 5857
   },
   "cefr_method_distribution_total": {
     "CEFR-J 1.5 exact word+POS": 1548,
     "Octanove C1/C2 exact word+POS": 230,
-    "estimate": 16222
+    "OANC total written-frequency estimate with Technology adjustment": 363,
+    "Technology phrase/component estimates": 1354,
+    "Technology unmatched specialist lemma estimates": 1023,
+    "Other-category specialized-field estimates": 13482
   },
   "cefr_policy": "CEFR-J 1.5 and Octanove matches require exact word+POS but still need sense-specific review; all other levels are estimates for specialized field vocabulary. Every card marks source vs estimate and provides the review caveat.",
   "metadata_policy": "Seed V9 CEFR, category, topic, POS, English definition, source, and IDs remain unchanged. No MASTER_VERSION migration is run. The static translation sidecar overlays only missing meaning_id values in memory on an ID+lemma match; it does not change personal meaning values, CEFR/category choices, learning records, favorites, XP, activity, or deleted entries.",
@@ -306,5 +312,20 @@
   "meaning_field_semantics": "For these six categories, runtime meaning_id is a machine-translated Indonesian definition of the English gloss, not necessarily a concise headword translation.",
   "default_snapshot_bytes_tested": 20514680,
   "cloud_snapshot_limit_bytes": 20971520,
-  "snapshot_limit_margin_bytes": 456840
+  "snapshot_limit_margin_bytes": 456840,
+  "technology_cefr_audit": {
+    "date": "2026-12-01",
+    "report": "docs/TECHNOLOGY_CEFR_AUDIT_2026-12-01.md",
+    "review_csv": "data/category_drafts/technology/technology-cefr-review.csv",
+    "validation": {
+      "method": "random 80/20 holdout, seed 20261201; OANC total written count; exact POS neighbours, k=25, length weight 0.04",
+      "training_rows": 6647,
+      "held_out_rows": 1661,
+      "exact_accuracy": 0.3462,
+      "mean_absolute_error_bands": 0.8573,
+      "within_one_cefr_band": 0.8206,
+      "caveat": "Validation predicts general-profile levels from general written frequency; it does not validate a Technology sense or the +1 specialist adjustment."
+    },
+    "changed_level_count": 1444
+  }
 }
