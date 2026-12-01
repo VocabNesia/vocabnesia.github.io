@@ -1,6 +1,6 @@
 {
-  "app_version": "4.18.0",
-  "master_version": 13,
+  "app_version": "4.20.0",
+  "master_version": 14,
   "base_seed_count": 6064,
   "new_subject_count": 18000,
   "total_seed_count": 24064,
@@ -110,17 +110,19 @@
         "verb": 116
       },
       "cefr_distribution": {
-        "A1": 61,
-        "A2": 76,
-        "B1": 115,
-        "B2": 76,
-        "C1": 1337,
-        "C2": 1335
+        "A1": 64,
+        "A2": 84,
+        "B1": 188,
+        "B2": 327,
+        "C1": 2322,
+        "C2": 15
       },
       "cefr_method_distribution": {
-        "CEFR-J 1.5 exact word+POS": 328,
-        "Octanove C1/C2 exact word+POS": 35,
-        "estimate": 2637
+        "CEFR-J 1.5 exact word+POS": 340,
+        "Octanove C1/C2 exact word+POS (fallback)": 37,
+        "OANC academic-frequency estimate": 240,
+        "OANC total written-frequency estimate": 138,
+        "provisional C1 without exact source/frequency": 2245
       },
       "subtopics": {
         "Aljabar dan teori bilangan": 400,
@@ -278,23 +280,23 @@
   "source": "Open English WordNet 2025; CC BY 4.0; subject matching automated and unverified",
   "source_dataset_sha256": "e5b579050b7538e6d301489bf050c83814e25fb6785c55004172bee7de19e5a4",
   "cefr_distribution_total": {
-    "A1": 302,
-    "A2": 455,
-    "B1": 727,
-    "B2": 1004,
-    "C1": 10727,
-    "C2": 4785
+    "A1": 305,
+    "A2": 463,
+    "B1": 800,
+    "B2": 1255,
+    "C1": 11712,
+    "C2": 3465
   },
   "cefr_method_distribution_total": {
-    "CEFR-J 1.5 exact word+POS": 1565,
-    "Octanove C1/C2 exact word+POS": 232,
+    "CEFR-J 1.5 exact word+POS": 1577,
+    "Octanove C1/C2 exact word+POS": 234,
     "OANC total written-frequency estimate with Technology adjustment": 363,
     "Technology phrase/component estimates": 1354,
     "Technology unmatched specialist lemma estimates": 1023,
-    "Other-category specialized-field estimates": 13463
+    "Other-category specialized-field estimates": 13449
   },
   "cefr_policy": "CEFR-J 1.5 exact lemma+POS has priority, with Octanove 1.0 as fallback; direct matches still need sense review. OANC academic/written-frequency neighbour labels are indicative; unmatched terms keep provisional C1 pending expert review. Estimated labels are not official per-word CEFR classifications.",
-  "metadata_policy": "MASTER_VERSION V12->V13 changes only cefr/cefr_method for existing ENG records matching ID, lemma, POS and a known old automatic method. User category, manual/blank CEFR, deleted words, meanings, source/provenance, enrichment and learning state are preserved. Static translation overlays only missing meanings on ID+lemma matches and does not restore deleted entries.",
+  "metadata_policy": "MASTER_VERSION V12->V13 updates known old automatic CEFR labels for existing ENG records; V13->V14 updates only cefr/cefr_method for existing MAT records matching ID, lemma, POS and a known old automatic method. User category, manual/blank CEFR, deleted words, meanings, source/provenance, enrichment and learning state are preserved. Static translation overlays only missing meanings on ID+lemma matches and does not restore deleted entries.",
   "examples_complete": false,
   "part_of_speech_complete": true,
   "subcategory_complete": true,
@@ -375,6 +377,53 @@
     "reference_provider_counts": {
       "CEFR-J 1.5": 331,
       "Octanove 1.0": 52
+    }
+  },
+  "mathematics_cefr_audit": {
+    "date": "2026-12-02",
+    "report": "docs/MATHEMATICS_CEFR_AUDIT_2026-12-02.md",
+    "review_csv": "data/category_drafts/mathematics/mathematics-cefr-review.csv",
+    "validation": {
+      "academic": {
+        "feature": "academic",
+        "split": "deterministic random 80/20 holdout, seed 20261202; exact POS; k=25; log-frequency distance plus 0.04 word-length distance; capped at C1",
+        "training_rows": 5724,
+        "held_out_rows": 1431,
+        "exact_accuracy": 0.3494,
+        "mean_absolute_error_bands": 0.8532,
+        "within_one_cefr_band": 0.8204,
+        "caveat": "Validates prediction against general CEFR profile labels only; it does not validate a Mathematics-specific sense or represent official word-level CEFR labels."
+      },
+      "count": {
+        "feature": "count",
+        "split": "deterministic random 80/20 holdout, seed 20261202; exact POS; k=25; log-frequency distance plus 0.04 word-length distance; capped at C1",
+        "training_rows": 6647,
+        "held_out_rows": 1661,
+        "exact_accuracy": 0.3498,
+        "mean_absolute_error_bands": 0.8519,
+        "within_one_cefr_band": 0.8236,
+        "caveat": "Validates prediction against general CEFR profile labels only; it does not validate a Mathematics-specific sense or represent official word-level CEFR labels."
+      }
+    },
+    "changed_level_count": 1650,
+    "source_conflict_count": 6,
+    "distribution": {
+      "A1": 64,
+      "A2": 84,
+      "B1": 188,
+      "B2": 327,
+      "C1": 2322,
+      "C2": 15
+    },
+    "evidence_tiers": {
+      "provisional_specialist_C1_no_reference_frequency": 2245,
+      "estimate_oanc_academic_frequency": 240,
+      "exact_reference_lemma_pos": 377,
+      "estimate_oanc_total_written_frequency": 138
+    },
+    "reference_provider_counts": {
+      "CEFR-J 1.5": 340,
+      "Octanove 1.0": 37
     }
   }
 }

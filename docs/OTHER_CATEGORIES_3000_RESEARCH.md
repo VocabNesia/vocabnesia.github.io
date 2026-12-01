@@ -1,6 +1,6 @@
 # Draf kosakata 18.000 untuk Technology, Engineering, Mathematics, Humanities, Arts, dan Social Sciences
 
-Tanggal pembaruan: 1 Desember 2026
+Tanggal pembaruan: 2 Desember 2026
 Status: **18.000 kandidat kini dapat dilatih menggunakan draf terjemahan definisi Indonesia. Terjemahan, level estimasi, dan pengelompokan kategori tetap memerlukan tinjauan editor.**
 
 ## Cakupan dan jumlah
@@ -38,7 +38,7 @@ Penetapan subtopik dibuat otomatis dari pola lema, definisi, dan kelas lexfile W
 
 Label tersebut adalah jejak metode, **bukan tingkat validasi**. Pengambilan sampai 3.000 membuat 11.202 dari 18.000 entri berada pada jalur `definition_match`; pemeriksaan bidang dan sense individual masih menjadi pekerjaan penting. Beberapa subtopik juga jauh di bawah kuota rencana dan sisanya dialihkan oleh generator ke subtopik lain. Periksa distribusi lengkap di `data/category_drafts/manifest.json`.
 
-CEFR pada draft kini dipublikasikan di kartu kamus beserta status rujukan/perkiraan: 1.548 cocok kata+kelas kata dengan CEFR-J 1.5, 230 cocok dengan Octanove C1/C2 1.0, dan 16.222 merupakan estimasi kosakata bidang khusus. Kecocokan terhadap daftar level umum belum memastikan tingkat kesulitan sense akademik/teknis; label level tetap memerlukan tinjauan. Seluruh 18.000 definisi Inggris kini memiliki draf terjemahan Indonesia yang disediakan oleh model offline OPUS-MT en→id. Terjemahan tersebut bukan hasil penyuntingan manusia dan tidak dianggap sebagai padanan kamus final. Contoh Inggris/Indonesia belum tersedia.
+CEFR pada draft tampil beserta status rujukan/perkiraan. Setelah audit Mathematics tanggal 2 Desember, sumber lintas kategori berisi 1.577 kecocokan CEFR-J 1.5, 234 Octanove C1/C2 1.0, dan 16.189 estimasi/perkiraan bidang (termasuk kategori yang diaudit dengan metode berbeda). Kecocokan daftar umum tidak membuktikan tingkat kesulitan sense akademik/teknis. Seluruh 18.000 definisi Inggris memiliki draf terjemahan Indonesia OPUS-MT; terjemahan belum ditinjau editor dan bukan padanan lema final. Contoh Inggris/Indonesia belum tersedia.
 
 ## Status penggunaan di aplikasi dan pekerjaan review
 
@@ -69,14 +69,14 @@ Aplikasi hanya menambahkan arti draf di memori bila ID dan lema record yang masi
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Technology | 44 | 167 | 229 | 361 | 2.184 | 15 | 260 | 2.740 |
 | Engineering | 78 | 75 | 155 | 375 | 2.288 | 29 | 383 | 2.617 |
-| Mathematics | 61 | 76 | 115 | 76 | 1.337 | 1.335 | 363 | 2.637 |
+| Mathematics | 64 | 84 | 188 | 327 | 2.322 | 15 | 377 | 2.623 |
 | Humanities | 54 | 58 | 81 | 73 | 1.832 | 902 | 314 | 2.686 |
 | Arts | 35 | 35 | 62 | 50 | 1.622 | 1.196 | 215 | 2.785 |
 | Social Sciences | 30 | 44 | 85 | 69 | 1.464 | 1.308 | 262 | 2.738 |
-| **Total** | **302** | **455** | **727** | **1.004** | **10.727** | **4.785** | **1.797** | **16.203** |
+| **Total** | **305** | **463** | **800** | **1.255** | **11.712** | **3.465** | **1.811** | **16.189** |
 
-Di antara 1.797 kecocokan rujukan, 1.565 berasal dari CEFR-J 1.5 dan 232 dari Octanove C1/C2 1.0. Kelas kata, definisi sumber dan ID synset tetap pada setiap entri. POS saat ini terutama noun: 17.200 noun, 447 verb, dan 353 adjective; pembagian tersebut mencerminkan dataset OEWN yang terpilih, bukan kuota POS yang seimbang. Draf terjemahan definisi Indonesia: 18.000/18.000; contoh Inggris dan terjemahan contoh: 0/18.000. Semua draf arti/CEFR/kategori harus diperiksa sebelum dianggap terverifikasi.
+Di antara 1.811 kecocokan rujukan, 1.577 berasal dari CEFR-J 1.5 dan 234 dari Octanove C1/C2 1.0. Kelas kata, definisi sumber dan ID synset tetap pada setiap entri. POS saat ini terutama noun: 17.200 noun, 447 verb, dan 353 adjective; pembagian tersebut mencerminkan dataset OEWN yang terpilih, bukan kuota POS yang seimbang. Draf terjemahan definisi Indonesia: 18.000/18.000; contoh Inggris dan terjemahan contoh: 0/18.000. Semua draf arti/CEFR/kategori harus diperiksa sebelum dianggap terverifikasi.
 
 **Catatan penggunaan level:** CEFR mengukur kemahiran bahasa umum, bukan kompetensi di bidang STEM/humaniora. Level A1–C2 yang berasal dari daftar umum atau estimasi bidang harus dibaca sebagai petunjuk awal, bukan keputusan final per sense atau prasyarat keahlian. Semua kartu membedakan rujukan dan perkiraan serta menyediakan catatan bahwa sense masih perlu ditinjau.
 
-Technology dan Engineering telah diaudit ulang pada 1 Desember 2026. Tabel di atas menampilkan hasil terbaru. Rincian Technology ada di `docs/TECHNOLOGY_CEFR_AUDIT_2026-12-01.md` dan CSV review-nya; rincian Engineering ada di `docs/ENGINEERING_CEFR_AUDIT_2026-12-01.md` dan `data/category_drafts/engineering/engineering-cefr-review.csv`. Semua level tanpa rujukan langsung tetap estimasi, bukan klasifikasi resmi per sense.
+Technology dan Engineering telah diaudit ulang pada 1 Desember 2026, disusul Mathematics pada 2 Desember. Rincian Technology ada di `docs/TECHNOLOGY_CEFR_AUDIT_2026-12-01.md` dan CSV review-nya; Engineering di `docs/ENGINEERING_CEFR_AUDIT_2026-12-01.md` dan CSV review-nya; Mathematics di `docs/MATHEMATICS_CEFR_AUDIT_2026-12-02.md` dan `data/category_drafts/mathematics/mathematics-cefr-review.csv`. Untuk Mathematics, 377 label cocok exact lemma+POS, 378 memakai estimasi korpus OANC, dan 2.245 tetap label C1 sementara karena tidak ditemukan rujukan/frekuensi yang cukup. Semua kecocokan exact masih perlu diperiksa terhadap sense khusus; seluruh level estimasi bukan klasifikasi resmi per sense.

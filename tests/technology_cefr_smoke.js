@@ -23,9 +23,9 @@ assert.equal(tech.filter(w => w.cefr_method.includes('provisional C1')).length, 
 assert.equal(tech.filter(w => w.cefr === 'C2' && !w.cefr_method.startsWith('source:')).length, 0);
 assert(tech.every(w => w.category_id === 'technology' && w.meaning_id === '' && w.definition_en && w.cefr_method));
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
-assert(html.includes('VOCABNESIA 4.19.0') && html.includes('VocabNesia 4.19.0 ·'));
-assert(html.includes('const MASTER_VERSION=13;'));
-assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v419-1'));
+assert(html.includes('VOCABNESIA 4.20.0') && html.includes('VocabNesia 4.20.0 ·'));
+assert(html.includes('const MASTER_VERSION=14;'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v420-1'));
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const syncStart = executable.indexOf('function syncMaster(d){');
@@ -33,7 +33,7 @@ const categoryStart = executable.indexOf('function categoryEnsure', syncStart);
 assert(syncStart >= 0 && categoryStart > syncStart);
 const context = vm.createContext({seed, structuredClone, console, window:{VocabNesiaSubjectMeanings:{}}});
 vm.runInContext(`
-const MASTER_VERSION=13;
+const MASTER_VERSION=14;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 ${executable.slice(syncStart, categoryStart)}
@@ -71,7 +71,7 @@ const state = {
 };
 const learningBefore = JSON.stringify({favorite:auto.favorite,meaning:auto.meaning_id,review:state.reviews,activity:state.activity,xp:state.xp_marker,goal:state.goal,history:state.history});
 context.sync(state);
-assert.equal(state.seedVersion,13);
+assert.equal(state.seedVersion,14);
 assert.equal(state.words.length,24063);
 assert.equal(state.words.some(w => w.id === deletedId),false,'a deleted Technology word is not restored');
 assert.equal(auto.cefr,seed.find(w => w.id === auto.id).cefr);
@@ -91,4 +91,4 @@ context.sync(state);
 assert.equal(state.words.length,24063,'reloading does not duplicate or restore words');
 assert.equal(auto.cefr,seed.find(w => w.id === auto.id).cefr);
 
-console.log('PASS: 3,000 Technology CEFR labels, evidence tiers, conservative C2, V11→V13 migration, deleted-word safety, manual/category overrides, and learning-state preservation');
+console.log('PASS: 3,000 Technology CEFR labels, evidence tiers, conservative C2, V11→V14 migration, deleted-word safety, manual/category overrides, and learning-state preservation');

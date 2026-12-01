@@ -153,3 +153,9 @@ Pembaruan seed hanya mengubah `cefr` dan `cefr_method` pada Engineering. Migrasi
 ## V4.19.0 — Audit game Engineering
 
 Aturan latihan Engineering menolak sepuluh arti yang menyebut jawaban sendiri, menyembunyikan 42 definisi Inggris yang membocorkan lema, menjaga pengecoh di kategori Engineering, dan menyamakan CEFR pengecoh dengan kata sasaran pada sesi semua level. Enam sasaran langka memakai fallback kelas kata, tetapi tetap mendapat tiga opsi unik dari Engineering pada level yang sama. Mode Cocokkan memakai 1.989 pasangan yang tidak ambigu; Crossword memiliki 1.212 kandidat unik. Flashcard tetap dapat memakai semua 3.000 entri. Perubahan ini tidak mengedit isi kamus atau data progres pengguna dan tidak membutuhkan migrasi database. Seluruh hasil per kata dan batas editorial tercatat di `docs/ENGINEERING_GAMES_QA_2026-12-01.md` dan `data/category_drafts/engineering/engineering-games-review.csv`.
+
+## V4.20.0 — Audit CEFR Mathematics
+
+Semua 3.000 record `MAT-0001`–`MAT-3000` dinilai ulang tanpa mengubah ID, kata, kelas kata, definisi, kategori, subtopik, sumber, arti, maupun data latihan. Distribusi terbaru: A1 64, A2 84, B1 188, B2 327, C1 2.322, C2 15; 1.650 level berbeda dari klasifikasi lama. Metode: kecocokan exact lemma+POS CEFR-J 1.5 (340) atau Octanove 1.0 (37), estimasi tetangga frekuensi OANC (378), dan label C1 sementara untuk 2.245 istilah tanpa bukti sumber/frekuensi.
+
+Migrasi `MASTER_VERSION` 13→14 hanya memperbarui label otomatis lama pada record Mathematics dengan ID, kata, dan kelas kata yang tetap cocok; pilihan CEFR manual/kosong, kategori pengguna, kata terhapus, favorit, progres, XP, dan riwayat tetap dipertahankan. Kecocokan kamus umum belum memvalidasi sense matematika, mayoritas record masih C1 sementara, dan label C2 hanya dari sumber langsung. Laporan per kata serta validasi model ada di `docs/MATHEMATICS_CEFR_AUDIT_2026-12-02.md` dan `data/category_drafts/mathematics/mathematics-cefr-review.csv`.
