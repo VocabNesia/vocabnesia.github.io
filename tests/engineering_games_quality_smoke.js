@@ -139,9 +139,9 @@ assert(crossword.entries.every(entry => entry.record.category_id === 'engineerin
 assert(crossword.entries.every(entry => quality.practiceQuestionEligible(entry.record)));
 assert(Object.values(crossword.cells).some(cell => cell.entries.length > 1), 'Engineering crossword answers really intersect');
 
-assert(html.includes('VOCABNESIA 4.24.0') && html.includes('VocabNesia 4.24.0 ·'));
-assert(html.includes("['engineering','mathematics','humanities'].includes(targetCategory)&&(!s.cefr||s.cefr==='all')?w.cefr"), 'all-level Engineering sessions use target-level distractors');
-assert(worker.includes("vocabnesia-v424-1") && worker.includes("'./game-question-quality.js'"));
+assert(html.includes('VOCABNESIA 4.25.0') && html.includes('VocabNesia 4.25.0 ·'));
+assert(html.includes("['engineering','mathematics','humanities','arts'].includes(targetCategory)&&(!s.cefr||s.cefr==='all')?w.cefr"), 'all-level Engineering sessions use target-level distractors');
+assert(worker.includes("vocabnesia-v425-1") && worker.includes("'./game-question-quality.js'"));
 assert(html.includes('const MASTER_VERSION=16;'), 'the current Mathematics metadata migration is present');
 new vm.Script(inline, { filename: 'index-inline.js' });
 

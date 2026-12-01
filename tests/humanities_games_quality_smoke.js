@@ -128,9 +128,9 @@ for (const row of humanities) {
   if (quality.definitionLeaksAnswer(row, row.definition_en)) assert.equal(context.definition, '', `${row.id} cannot reveal its answer through a hint`);
 }
 assert.equal(quality.collectionContext(seed.find(row => row.category_id === 'ielts')), null, 'Humanities hint changes do not affect IELTS');
-assert(html.includes('VOCABNESIA 4.24.0') && html.includes('VocabNesia 4.24.0 ·'));
-assert(html.includes("['engineering','mathematics','humanities'].includes(targetCategory)"), 'all-level Humanities games prefer target-level distractors');
-assert(worker.includes('vocabnesia-v424-1') && worker.includes("'./game-question-quality.js'"));
+assert(html.includes('VOCABNESIA 4.25.0') && html.includes('VocabNesia 4.25.0 ·'));
+assert(html.includes("['engineering','mathematics','humanities','arts'].includes(targetCategory)"), 'all-level Humanities games prefer target-level distractors');
+assert(worker.includes('vocabnesia-v425-1') && worker.includes("'./game-question-quality.js'"));
 assert(html.includes('const MASTER_VERSION=16;'), 'game audit does not introduce vocabulary data migration');
 new vm.Script(inline, { filename: 'index-inline.js' });
 
