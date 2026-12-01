@@ -22,6 +22,11 @@
     return wordAliases(a).some(item => right.has(item));
   }
   const sameAnswer = (a, b) => sameMeaning(a?.meaning_id, b?.meaning_id) || sameWord(a, b);
+  const meaningLeaksAnswer = (record, meaning = record?.meaning_id) => definitionLeaksAnswer(record, meaning);
+  function practiceQuestionEligible(record) {
+    if (!record || !String(record.meaning_id || '').trim()) return false;
+    return record.category_id !== 'technology' || !meaningLeaksAnswer(record, record.meaning_id);
+  }
 
   function uniqueMeaningRows(rows) {
     const result = [];
@@ -48,6 +53,7 @@
       for (const row of group) {
         if (!row || row.id === target?.id || seenIds.has(row.id)) continue;
         if (!String(row[field] ?? '').trim()) continue;
+        if (!practiceQuestionEligible(row)) continue;
         source.push(row);
         if (row.id != null) seenIds.add(row.id);
       }
@@ -56,7 +62,7 @@
     const selectedCategory = options.category;
     const hasSelectedCategory = selectedCategory != null && selectedCategory !== 'all';
     const preferredCategory = hasSelectedCategory ? selectedCategory : target?.category_id;
-    const strictCategory = Boolean(options.restrictCategory || target?.category_id === 'science' || hasSelectedCategory);
+    const strictCategory = Boolean(options.restrictCategory || target?.category_id === 'science' || target?.category_id === 'technology' || hasSelectedCategory);
     const selectedCefr = options.cefr && options.cefr !== 'all' ? options.cefr : '';
     const sameCategory = row => {
       if (preferredCategory === 'all') return true;
@@ -66,13 +72,16 @@
     const sameLevel = row => !selectedCefr || row.cefr === selectedCefr;
     const samePos = row => !target?.part_of_speech || row.part_of_speech === target.part_of_speech;
     const categoryRows = source.filter(sameCategory);
+    const targetTopics = new Set((Array.isArray(target?.category_tags) ? target.category_tags : []).map(normalize).filter(Boolean));
+    const sameTopic = row => (Array.isArray(row?.category_tags) ? row.category_tags : []).some(tag => targetTopics.has(normalize(tag)));
+    const topicRows = targetTopics.size ? categoryRows.filter(sameTopic) : categoryRows;
     const result = [];
     const accepted = [target];
     const valueSeen = new Set([normalize(target?.[field])]);
 
     const stages = [];
-    if (selectedCefr) stages.push(categoryRows.filter(row => sameLevel(row) && samePos(row)), categoryRows.filter(sameLevel));
-    stages.push(categoryRows.filter(samePos), categoryRows);
+    if (selectedCefr) stages.push(topicRows.filter(row => sameLevel(row) && samePos(row)), categoryRows.filter(row => sameLevel(row) && samePos(row)), topicRows.filter(sameLevel), categoryRows.filter(sameLevel));
+    stages.push(topicRows.filter(samePos), categoryRows.filter(samePos), topicRows, categoryRows);
     if (!strictCategory) {
       stages.push(source.filter(samePos), source);
     }
@@ -117,8 +126,22 @@
     };
   }
 
+  function technologyContext(record) {
+    if (record?.category_id !== 'technology') return null;
+    const definition = String(record.definition_en || '').trim();
+    return {
+      topic: (Array.isArray(record.category_tags) ? record.category_tags.find(Boolean) : '') || 'Technology',
+      partOfSpeech: POS_LABELS[normalize(record.part_of_speech)] || String(record.part_of_speech || 'kata'),
+      definition: definition && !definitionLeaksAnswer(record, definition) ? definition : ''
+    };
+  }
+
+  function collectionContext(record) {
+    return scienceContext(record) || technologyContext(record);
+  }
+
   function crosswordEligible(record) {
-    return /^[a-z]{5,11}$/i.test(String(record?.word || '')) && Boolean(String(record?.meaning_id || '').trim());
+    return /^[a-z]{5,11}$/i.test(String(record?.word || '')) && practiceQuestionEligible(record);
   }
 
   function generateCrossword(source, shuffle) {
@@ -160,5 +183,5 @@
     return null;
   }
 
-  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, scienceContext, crosswordEligible, generateCrossword };
+  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, meaningLeaksAnswer, practiceQuestionEligible, scienceContext, technologyContext, collectionContext, crosswordEligible, generateCrossword };
 });

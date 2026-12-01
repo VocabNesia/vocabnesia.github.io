@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const quality = require('../game-question-quality.js');
 
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
@@ -17,7 +18,7 @@ const functions = [
   extract('async function record(w,ok)', 'function dailyChallengeRecord()'),
   extract('function dailyChallengeRecord()', 'function pool(s)')
 ];
-const context = vm.createContext({ seed, structuredClone, console });
+const context = vm.createContext({ seed, structuredClone, console, VocabNesiaGameQuality:quality });
 const setup = [
   "const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\\\s+/g,' ');",
   "const translationPending=w=>/^subject_candidate_(?:pending|translation_pending)$/.test(w?.source_status||'')&&!String(w?.meaning_id||'').trim();",
@@ -29,7 +30,7 @@ const setup = [
   "const statsTimeBucket=()=> 'morning';",
   "const review=w=>data.reviews[w.id]||{attempts:0,correct:0,streak:0,due:day(),last:day()};",
   "const save=async()=>true,notify=()=>{},render=()=>{},prepare=()=>{};",
-  "const window={scrollTo:()=>{}};",
+  "const window={scrollTo:()=>{},VocabNesiaGameQuality};",
   "function go(s){screen=s;session=null}"
 ].join('\n');
 const apiCode = [

@@ -84,13 +84,13 @@ assert.equal(quality.scienceContext(seed.find(word => word.category_id !== 'scie
 
 // The browser loads the quality rules before the embedded app and offline cache includes them.
 assert(html.indexOf('<script src="./game-question-quality.js"></script>') < html.indexOf('<script id="seed"'), 'quality rules load before app startup');
-assert(html.includes('selectDistractors') && html.includes('generateCrossword') && html.includes('scienceHint(w)'), 'all game UI paths use the quality helpers');
-assert(html.includes('scienceHint(w,s.reveal)') && html.includes('scienceHintInline(x)'), 'Science hints appear in flashcard and match modes');
+assert(html.includes('selectDistractors') && html.includes('generateCrossword') && html.includes('topicHint(w)'), 'all game UI paths use the collection-quality helpers');
+assert(html.includes('topicHint(w,s.reveal)') && html.includes('topicHintInline(x)'), 'collection hints appear in flashcard and match modes');
 assert(html.includes('Isi kata bahasa Inggris dari arti Indonesia.'), 'crossword instructions stay category-neutral');
-assert(html.includes('VOCABNESIA 4.16.0') && html.includes('VocabNesia 4.16.0 ·'), 'app version labels match');
+assert(html.includes('VOCABNESIA 4.17.0') && html.includes('VocabNesia 4.17.0 ·'), 'app version labels match');
 const worker = fs.readFileSync(require('node:path').join(__dirname, '..', 'sw.js'), 'utf8');
 assert(worker.includes("'./game-question-quality.js'"));
-assert(worker.includes("vocabnesia-v416-1"));
+assert(worker.includes("vocabnesia-v417-1"));
 const inline = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 new vm.Script(inline, {filename:'index-inline.js'});
 const prepareStart = inline.indexOf('function prepare(){');

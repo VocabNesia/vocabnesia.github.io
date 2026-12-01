@@ -23,9 +23,9 @@ assert.equal(tech.filter(w => w.cefr_method.includes('provisional C1')).length, 
 assert.equal(tech.filter(w => w.cefr === 'C2' && !w.cefr_method.startsWith('source:')).length, 0);
 assert(tech.every(w => w.category_id === 'technology' && w.meaning_id === '' && w.definition_en && w.cefr_method));
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
-assert(html.includes('VOCABNESIA 4.16.0') && html.includes('VocabNesia 4.16.0 ·'));
+assert(html.includes('VOCABNESIA 4.17.0') && html.includes('VocabNesia 4.17.0 ·'));
 assert(html.includes('const MASTER_VERSION=12;'));
-assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v416-1'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v417-1'));
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const syncStart = executable.indexOf('function syncMaster(d){');
