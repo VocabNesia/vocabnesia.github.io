@@ -28,9 +28,9 @@ assert(engineering.every(w => w.category_id === 'engineering' && w.definition_en
 assert.equal(draft.length, 3000);
 assert.deepEqual(draft.map(w => [w.id,w.word,w.cefr,w.cefr_method]), engineering.map(w => [w.id,w.word,w.cefr,w.cefr_method]));
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding remains VocabNesia');
-assert(html.includes('VOCABNESIA 4.26.0') && html.includes('VocabNesia 4.26.0 ·'));
+assert(html.includes('VOCABNESIA 4.27.0') && html.includes('VocabNesia 4.27.0 ·'));
 assert(html.includes('const MASTER_VERSION=17;'));
-assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v426-1'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v427-1'));
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const syncStart = executable.indexOf('function syncMaster(d){');

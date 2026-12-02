@@ -184,3 +184,10 @@ Seluruh 3.000 baris Arts dan terjemahan yang cocok berdasarkan ID+lema diperiksa
 - Penilaian ulang CEFR untuk 3.000 kata Social Sciences memakai daftar resmi CEFR-J v1.6, Octanove 1.0, serta estimasi OANC yang ditandai sebagai perkiraan. Lihat laporan per lema untuk bukti dan batasan.
 - Migrasi V16→V17 hanya menyelaraskan level otomatis lama pada record SOC yang ID, lemma, dan POS-nya cocok; tidak mengubah kategori pribadi, data belajar, atau memulihkan kata terhapus.
 - Aplikasi menampilkan versi V4.26.0. Sumber, atribusi, dan checksum tercatat di THIRD_PARTY_NOTICES.md dan sources/README.md.
+
+## V4.27.0 — Audit game Social Sciences (2 Desember 2026)
+
+- Seluruh 3.000 target Social Sciences diperiksa untuk arti bocor, arti duplikat, distraktor, Crossword, Tantangan Harian, dan hint. Kategori Social Sciences kini memakai pembatas kategori serta CEFR yang sama dengan level jawaban pada sesi semua-level.
+- Petunjuk kartu menampilkan subtopik, kelas kata, dan definisi Inggris yang aman. Definisi yang menyebut lema jawabannya disembunyikan. Cocokkan Kata/Crossword hanya memakai jawaban unik; arti yang membocorkan lema tidak dipakai dalam soal recall.
+- Empat kelompok terjemahan yang keliru atau membocorkan jawaban diperbaiki pada sidecar dengan ID dan lema tetap. Seed, CEFR, IndexedDB, progres, XP, favorit, dan history tidak berubah; `MASTER_VERSION=17`.
+- Aplikasi dan cache offline dinaikkan ke V4.27.0 / `vocabnesia-v427-1`. Rincian per ID dan batas penerjemahan tercatat di `docs/SOCIAL_SCIENCES_GAMES_QA_2026-12-02.md` dan `data/category_drafts/social_sciences/social_sciences-games-review.csv`.
