@@ -59,7 +59,7 @@ assert.deepEqual(audit.categories.social_sciences.cefr_distribution, expected);
 assert.deepEqual(manifest.categories.social_sciences.cefr_distribution, expected);
 assert.equal(audit.master_version, 17);
 assert.equal(manifest.master_version, 17);
-assert.equal(audit.app_version, '4.27.0');
+assert.equal(audit.app_version, '4.28.0');
 assert.equal(Object.values(audit.cefr_distribution_total).reduce((sum, n) => sum + n, 0), 18000);
 assert.equal(Object.values(audit.cefr_method_distribution_total).reduce((sum, n) => sum + n, 0), 18000);
 
@@ -83,9 +83,9 @@ assert.equal(sourceSha, 'c837d2c00ab8954ed8db48e79afd8ef37099570295fec36950dbf93
 assert(fs.existsSync(path.join(root, 'docs/SOCIAL_SCIENCES_CEFR_AUDIT_2026-12-02.md')));
 assert(fs.existsSync(path.join(root, 'tools/audit_social_sciences_cefr.py')));
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app branding is unchanged');
-assert(html.includes('VOCABNESIA 4.27.0') && html.includes('VocabNesia 4.27.0 ·'));
+assert(html.includes('VOCABNESIA 4.28.0') && html.includes('VocabNesia 4.28.0 ·'));
 assert(html.includes('const MASTER_VERSION=17;'));
-assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v427-1'));
+assert(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('vocabnesia-v428-1'));
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 const syncStart = executable.indexOf('function syncMaster(d){');

@@ -242,3 +242,12 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Seluruh 20 smoke test JavaScript yang dapat dijalankan lulus pada versi ini, termasuk audit game kategori sebelumnya, migrasi CEFR, kategori, dashboard, Crossword, Tantangan Harian, dan data V3.5.
 - Perubahan menambahkan konteks Social Sciences, pemeriksaan answer leak, distraktor dengan batas kategori dan CEFR, koreksi arti per ID pada sidecar, review CSV 3.000 baris, dan laporan audit. `MASTER_VERSION=17` tetap; tidak ada ID, CEFR, kategori, progres, XP, favorit, atau riwayat yang diubah.
 - Seluruh kandidat makna masih membutuhkan telaah editorial; smoke test memastikan keamanan dan konsistensi mekanika game, bukan terjemahan profesional atas semua 3.000 lema. Rincian di `docs/SOCIAL_SCIENCES_GAMES_QA_2026-12-02.md` dan `data/category_drafts/social_sciences/social_sciences-games-review.csv`.
+
+
+## V4.28.0 — Pemeriksaan jumlah koleksi IELTS
+
+- Parser seed memeriksa 24.064 ID unik: 3.000 record `ielts`, 64 `general_vocabulary`, 3.000 Science, dan enam koleksi subject lain masing-masing 3.000. Ke-64 record yang dipindahkan seluruhnya berstatus `unverified` dan mempertahankan ID, lema, arti, CEFR, sumber, serta metadata tema.
+- Migrasi `categoryVersion` 2→3 mencocokkan 64 ID dan lema, menjaga pilihan kategori yang ditandai `user`, tidak menambahkan kembali kata yang dihapus, dan idempoten saat reload. Uji juga memastikan favorites, review, aktivitas, XP, target, serta tag lama tidak berubah.
+- Seluruh 21 smoke test JavaScript lulus, termasuk game/CEFR kategori, dashboard, Crossword, Daily Challenge, Category Manager, migrasi, dan V3.5. `git diff --check` lulus.
+- Instalasi baru dan akun default tanpa pengubahan kategori: IELTS 3.000, General Vocabulary 64. Pengguna yang menambah kata IELTS atau memilih kategori secara manual tetap mempertahankan pilihannya; jumlah aktual mereka dapat berbeda.
+- Cache Service Worker dinaikkan ke `vocabnesia-v428-1`; master seed tetap 17, versi kategori menjadi 3.

@@ -66,7 +66,7 @@ api.categoryMigrate(oldState);
 api.setData(oldState);
 assert.equal(oldState.words.length, seed.length, 'migration does not restore a deleted seed word');
 assert.equal(oldState.words.some(w=>w.id===deletedId), false, 'deleted seed ID remains deleted');
-assert.equal(oldState.words.filter(w=>w.category_id==='ielts').length, 3062, 'all unchanged seed words move to IELTS, excluding deleted and personal overrides');
+assert.equal(oldState.words.filter(w=>w.category_id==='ielts').length, 2998, 'all unchanged seed words move to IELTS, excluding deleted and personal overrides');
 const migratedFirst = oldState.words.find(w=>w.id===seed[1].id);
 assert.equal(oldState.words.filter(w=>w.category_id==='science').length, 3000, 'new seed records retain Science category');
 assert.equal(migratedFirst.category_id, 'ielts');

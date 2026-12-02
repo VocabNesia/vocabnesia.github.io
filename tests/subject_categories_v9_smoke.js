@@ -19,7 +19,7 @@ function extract(startText, endText) {
 }
 
 const functions = [
-  extract('function syncMaster(d)', 'function mergeSeed'),
+  extract('function syncMaster(d)', 'function categoryEnsure'),
   extract('function translationPending(w)', 'function sourceLabel(w)'),
   extract('function categoryEnsure', 'function mergeSeed'),
   extract('function validBackup(d)', 'function speak'),
@@ -97,7 +97,7 @@ assert.equal(state.words.some(w=>w.id===removed),false,'removed IELTS words are 
 assert.equal(state.words.find(w=>w.id==='U-collision').meaning_id,'arti milik pengguna');
 assert.equal(state.words.filter(w=>prefixes.some(p=>w.id.startsWith(p+'-'))).length,17999,'one seed collision is skipped without replacing the personal entry');
 for(const [id,name] of Object.entries({science:'Science',technology:'Technology',engineering:'Engineering',mathematics:'Mathematics',humanities:'Humanities',arts:'Arts',social_sciences:'Social Sciences'})) assert.equal(state.categories.find(c=>c.id===id)?.name,name,`${id} uses its English collection name`);
-assert.equal(state.categoryVersion,2,'category label migration is recorded');
+assert.equal(state.categoryVersion,3,'category label and IELTS collection migration is recorded');
 assert.equal(state.categories.find(c=>c.id==='custom-topic')?.name,'Teknologi','custom category names are not translated');
 assert.equal(state.words.find(w=>w.id==='SCI-0001')?.category_idn,'Sains','Indonesian word metadata remains intact');
 assert.equal(state.words.find(w=>w.id===overridden.id).category_id,"custom-my-course","a user's explicit category remains intact");
@@ -152,7 +152,8 @@ api.setData(fresh);
 const categoriesUi=api.categoryOptions();
 assert(categoriesUi.includes('Semua kategori (24.064 total · 24.064 siap latihan)'), 'all category counts include the static gloss overlay');
 for(const name of ['Technology','Engineering','Mathematics','Humanities','Arts','Social Sciences']) assert(categoriesUi.includes(`${name} (3.000 total · 3.000 siap latihan)`),`${name} is fully ready for practice`);
-assert(categoriesUi.includes('IELTS (3.064 total · 3.064 siap latihan)'));
+assert(categoriesUi.includes('IELTS (3.000 total · 3.000 siap latihan)'));
+assert(categoriesUi.includes('General Vocabulary (64 total · 64 siap latihan)'));
 assert(categoriesUi.includes('Science (3.000 total · 3.000 siap latihan)'));
 const levelUi=api.cefrOptions();
 const levelRows=[...levelUi.matchAll(/<option value="(A1|A2|B1|B2|C1|C2)"[^>]*>.*?\((\d[\d.]*) total · (\d[\d.]*) siap latihan\)<\/option>/g)];
