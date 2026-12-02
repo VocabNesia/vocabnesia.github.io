@@ -129,9 +129,9 @@ for (const row of arts) {
 }
 const ieltsContext = quality.collectionContext(seed.find(row => row.category_id === 'ielts'));
 assert(ieltsContext?.topic && !/^IELTS$/i.test(ieltsContext.topic), 'IELTS hint stays generic and collection-specific');
-assert(html.includes('VOCABNESIA 4.29.0') && html.includes('VocabNesia 4.29.0 ·'));
+assert(html.includes('VOCABNESIA 4.30.0') && html.includes('VocabNesia 4.30.0 ·'));
 assert(html.includes("['ielts','engineering','mathematics','humanities','arts','social_sciences'].includes(targetCategory)"), 'all-level Arts games prefer target-level distractors');
-assert(worker.includes('vocabnesia-v429-1') && worker.includes("'./game-question-quality.js'"));
+assert(worker.includes('vocabnesia-v430-1') && worker.includes("'./game-question-quality.js'"));
 assert(html.includes('const MASTER_VERSION=17;'), 'game audit does not introduce vocabulary data migration');
 new vm.Script(inline, { filename: 'index-inline.js' });
 

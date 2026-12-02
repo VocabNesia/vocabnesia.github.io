@@ -260,3 +260,9 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - `node tests/ielts_games_quality_smoke.js` memeriksa semua 3.000 baris dan kesiapan tiap mode, setiap distraktor semua target aman, enam CEFR pada fungsi persiapan pilihan aplikasi, varian ejaan, hint, Crossword, dan Tantangan Harian.
 - Semua 22 JavaScript smoke test (`for f in tests/*_smoke.js; do node "$f"; done`) lulus; `node -c game-question-quality.js`, `node -c tools/audit_ielts_games.js`, dan `git diff --check` lulus.
 - Tidak ada seed, arti, level CEFR, ID, favorit, progres, XP, atau riwayat yang diubah; `MASTER_VERSION=17` tetap. Header/branding umum tetap VocabNesia. Status sumber IELTS (2.640 `provided_unverified`, 360 `unverified`) tidak diklaim sebagai validasi editorial; audit memastikan mekanika game dan keamanan prompt/jawaban.
+
+## V4.30.0 — Google Sign-In dan penyimpanan lokal
+
+- Menambahkan alur OAuth Google memakai Supabase Auth; tidak ada Google Client ID/secret yang ditanam pada aplikasi. UI menjelaskan bahwa database belajar IndexedDB tetap tersimpan di perangkat setelah login maupun logout.
+- Cache service worker diperbarui agar client menerima perubahan. Email/password dan penanganan konflik cloud tetap tersedia.
+- Batas verifikasi: Google OAuth belum bisa dites end-to-end karena kredensial provider Google dan proyek Supabase milik pemilik aplikasi tidak tersedia di repo. Pemilik harus mengaktifkan provider dan menambahkan callback sesuai `docs/CLOUD_SYNC.md`; login Google tidak aktif sebelum konfigurasi itu selesai.

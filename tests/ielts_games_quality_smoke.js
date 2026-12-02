@@ -120,8 +120,8 @@ assert(variantRow, 'IELTS has a spelling variant to exercise');
 for (const variant of variantRow.spelling_variants) {
   assert([variantRow.word, ...variantRow.spelling_variants].some(value => String(value).normalize('NFKC').trim().toLowerCase() === variant.normalize('NFKC').trim().toLowerCase()), `${variantRow.id} accepts spelling variant ${variant}`);
 }
-assert(html.includes('VOCABNESIA 4.29.0') && html.includes('VocabNesia 4.29.0 ·'), 'the displayed app version is current and generic');
-assert(worker.includes('vocabnesia-v429-1') && worker.includes("'./game-question-quality.js'"));
+assert(html.includes('VOCABNESIA 4.30.0') && html.includes('VocabNesia 4.30.0 ·'), 'the displayed app version is current and generic');
+assert(worker.includes('vocabnesia-v430-1') && worker.includes("'./game-question-quality.js'"));
 assert(html.includes('const MASTER_VERSION=17;'), 'game-only improvements do not reset stored learning data');
 new vm.Script(inline, { filename: 'index-inline.js' });
 

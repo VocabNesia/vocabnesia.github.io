@@ -126,6 +126,18 @@
     }
     refresh();
   }
+  async function signInWithGoogle() {
+    const c = await ensureClient();
+    const redirect = new URL(location.href);
+    redirect.search = '';
+    redirect.hash = '';
+    status = 'Membuka Google Sign-In…'; refresh();
+    const { error } = await c.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: redirect.href, queryParams: { prompt: 'select_account' } }
+    });
+    if (error) throw error;
+  }
   async function updatePassword(form) {
     const password = String(new FormData(form).get('newPassword') || '');
     if (password.length < 8) throw new Error('Kata sandi minimal 8 karakter.');
@@ -221,6 +233,10 @@
         if (pendingChoice?.remote) window.VocabNesiaApp.exportBackup('vocabnesia-cloud-before-local-choice-rev-' + pendingChoice.remoteRevision + '.json', pendingChoice.remote);
         return await resolveChoice('local');
       }
+      if (action === 'google-signin') {
+        await signInWithGoogle();
+        return;
+      }
       if (action === 'reset-password') {
         const email = document.querySelector('#cloudAuthForm [name="email"]')?.value.trim();
         if (!email) throw new Error('Masukkan email agar tautan pemulihan dapat dikirim.');
@@ -239,10 +255,10 @@
     const hasConfig = !!config;
     const account = user
       ? `<p>Akun: <b>${esc(user.email)}</b></p><div class="subnav"><button type="button" data-cloud-action="sync" ${busy ? 'disabled' : ''}>Sinkronkan sekarang</button><button type="button" class="secondary" data-cloud-action="signout">Keluar</button></div>`
-      : `<form id="cloudAuthForm" class="cloud-form"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Kata sandi<input name="password" type="password" minlength="8" autocomplete="current-password" required></label><div class="subnav"><button name="action" value="signin" data-cloud-auth="signin">Masuk</button><button type="submit" name="action" value="signup" data-cloud-auth="signup" class="secondary">Buat akun</button><button type="button" class="ghost" data-cloud-action="reset-password">Lupa kata sandi?</button></div></form>`;
+      : `<div class="subnav"><button type="button" class="secondary" data-cloud-action="google-signin" ${busy ? 'disabled' : ''}>Masuk dengan Google</button></div><p class="help">atau masuk menggunakan email</p><form id="cloudAuthForm" class="cloud-form"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Kata sandi<input name="password" type="password" minlength="8" autocomplete="current-password" required></label><div class="subnav"><button name="action" value="signin" data-cloud-auth="signin">Masuk</button><button type="submit" name="action" value="signup" data-cloud-auth="signup" class="secondary">Buat akun</button><button type="button" class="ghost" data-cloud-action="reset-password">Lupa kata sandi?</button></div></form>`;
     const recovery = recoveryMode ? `<form id="cloudPasswordUpdateForm" class="cloud-form"><label>Kata sandi baru<input name="newPassword" type="password" minlength="8" autocomplete="new-password" required></label><button>Perbarui kata sandi</button></form>` : '';
     const choice = pendingChoice ? `<div class="cloud-conflict" role="alert"><h3>Pilih data yang akan dipakai</h3><p>Perangkat ini dan cloud sama-sama berubah sejak sinkronisasi terakhir. Keduanya belum ditimpa. Memulihkan cloud akan mengunduh cadangan lokal; memakai perangkat ini akan mengunduh salinan cloud terlebih dahulu.</p><div class="subnav"><button type="button" data-cloud-action="restore-cloud" ${busy ? 'disabled' : ''}>Pulihkan dari cloud</button><button type="button" class="secondary" data-cloud-action="use-local" ${busy ? 'disabled' : ''}>Pakai data perangkat ini</button></div></div>` : '';
-    return `<div class="panel section cloud-panel"><div class="sectionhead"><h2>Akun & sinkronisasi cloud</h2><span class="tag">Opsional</span></div><p>Masuk dengan email agar kosakata, kategori, favorit, progres, dan riwayat tersimpan untuk akun Anda. Data lokal tetap ada saat keluar dari akun.</p>${hasConfig ? account : '<p class="help">Hubungkan proyek Supabase Anda untuk mengaktifkan akun dan cloud.</p>'}${recovery}<p class="cloud-status" role="status" aria-live="polite">${esc(lastError || status)}</p>${choice}<details class="cloud-config" ${hasConfig ? '' : 'open'}><summary>Pengaturan proyek cloud</summary><form id="cloudConfigForm" class="cloud-form"><label>URL proyek Supabase<input name="url" type="url" inputmode="url" placeholder="https://project-ref.supabase.co" value="${esc(config?.url || '')}" required></label><label>Publishable key<input name="key" type="password" autocomplete="new-password" value="${esc(config?.key || '')}" required></label><button type="submit">Simpan konfigurasi</button></form><p class="help">Gunakan publishable key (atau anon key lama), bukan secret/service_role. Kunci konfigurasi hanya disimpan di browser ini. Jalankan <code>supabase/schema.sql</code> di SQL Editor proyek dan ikuti <code>docs/CLOUD_SYNC.md</code>.</p></details><p class="help">Pengiriman data memakai koneksi HTTPS dan akses akun dibatasi oleh Row Level Security. Untuk perlindungan tambahan, ekspor cadangan secara berkala.</p></div>`;
+    return `<div class="panel section cloud-panel"><div class="sectionhead"><h2>Akun & sinkronisasi cloud</h2><span class="tag">Opsional</span></div><p>Kosakata dan progres tetap tersimpan di perangkat ini. Login Google memverifikasi akun; jika sinkronisasi cloud aktif, salinan juga dikirim ke akun Anda. Saat ada konflik, aplikasi meminta pilihan Anda.</p>${hasConfig ? account : '<div class="subnav"><button type="button" class="secondary" disabled>Masuk dengan Google</button></div><p class="help">Untuk mengaktifkan Google Sign-In atau akun email, hubungkan proyek Supabase. Aktifkan provider Google di Supabase terlebih dahulu.</p>'}${recovery}<p class="cloud-status" role="status" aria-live="polite">${esc(lastError || status)}</p>${choice}<details class="cloud-config" ${hasConfig ? '' : 'open'}><summary>Pengaturan proyek cloud</summary><form id="cloudConfigForm" class="cloud-form"><label>URL proyek Supabase<input name="url" type="url" inputmode="url" placeholder="https://project-ref.supabase.co" value="${esc(config?.url || '')}" required></label><label>Publishable key<input name="key" type="password" autocomplete="new-password" value="${esc(config?.key || '')}" required></label><button type="submit">Simpan konfigurasi</button></form><p class="help">Gunakan publishable key (atau anon key lama), bukan secret/service_role. Kunci konfigurasi hanya disimpan di browser ini. Jalankan <code>supabase/schema.sql</code> di SQL Editor proyek dan ikuti <code>docs/CLOUD_SYNC.md</code>.</p></details><p class="help">Pengiriman data memakai koneksi HTTPS dan akses akun dibatasi oleh Row Level Security. Untuk perlindungan tambahan, ekspor cadangan secara berkala.</p></div>`;
   }
   function scheduleSync() {
     if (!user || !config || busy) return;
