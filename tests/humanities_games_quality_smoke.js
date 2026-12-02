@@ -127,10 +127,11 @@ for (const row of humanities) {
   assert(context && context.topic && context.partOfSpeech, `${row.id} shows a topic and part-of-speech hint`);
   if (quality.definitionLeaksAnswer(row, row.definition_en)) assert.equal(context.definition, '', `${row.id} cannot reveal its answer through a hint`);
 }
-assert.equal(quality.collectionContext(seed.find(row => row.category_id === 'ielts')), null, 'Humanities hint changes do not affect IELTS');
-assert(html.includes('VOCABNESIA 4.28.0') && html.includes('VocabNesia 4.28.0 ·'));
-assert(html.includes("['engineering','mathematics','humanities','arts','social_sciences'].includes(targetCategory)"), 'all-level Humanities games prefer target-level distractors');
-assert(worker.includes('vocabnesia-v428-1') && worker.includes("'./game-question-quality.js'"));
+const ieltsContext = quality.collectionContext(seed.find(row => row.category_id === 'ielts'));
+assert(ieltsContext?.topic && !/^IELTS$/i.test(ieltsContext.topic), 'IELTS hint stays generic and collection-specific');
+assert(html.includes('VOCABNESIA 4.29.0') && html.includes('VocabNesia 4.29.0 ·'));
+assert(html.includes("['ielts','engineering','mathematics','humanities','arts','social_sciences'].includes(targetCategory)"), 'all-level Humanities games prefer target-level distractors');
+assert(worker.includes('vocabnesia-v429-1') && worker.includes("'./game-question-quality.js'"));
 assert(html.includes('const MASTER_VERSION=17;'), 'game audit does not introduce vocabulary data migration');
 new vm.Script(inline, { filename: 'index-inline.js' });
 

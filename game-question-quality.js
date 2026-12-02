@@ -10,7 +10,7 @@
   const wordAliasCache = new WeakMap();
   const definitionLeakCache = new WeakMap();
   const practiceEligibilityCache = new WeakMap();
-  const answerLeakGuardedCategories = new Set(['technology', 'engineering', 'mathematics', 'humanities', 'arts', 'social_sciences']);
+  const answerLeakGuardedCategories = new Set(['ielts', 'technology', 'engineering', 'mathematics', 'humanities', 'arts', 'social_sciences']);
   const aliases = value => {
     const source = String(value ?? '');
     if (aliasCache.has(source)) return aliasCache.get(source);
@@ -217,8 +217,24 @@
     };
   }
 
+  function ieltsContext(record) {
+    if (record?.category_id !== 'ielts') return null;
+    const isSourceLabel = value => /^(?:cambridge\s+ielts\s+\d+|sumber belum terverifikasi)$/i.test(String(value || '').trim());
+    const tags = Array.isArray(record.category_tags) ? record.category_tags : [];
+    const tag = tags.find(value => String(value || '').trim() && !isSourceLabel(value));
+    const legacy = record.category_legacy && typeof record.category_legacy === 'object' ? record.category_legacy.en : '';
+    const legacyTopic = String(legacy || '').trim();
+    const topic = tag || (!isSourceLabel(legacyTopic) && legacyTopic) || 'Academic Vocabulary';
+    const definition = String(record.definition_en || '').trim();
+    return {
+      topic,
+      partOfSpeech: POS_LABELS[normalize(record.part_of_speech)] || String(record.part_of_speech || 'kata'),
+      definition: definition && !definitionLeaksAnswer(record, definition) ? definition : ''
+    };
+  }
+
   function collectionContext(record) {
-    return scienceContext(record) || technologyContext(record) || engineeringContext(record) || mathematicsContext(record) || humanitiesContext(record) || artsContext(record) || socialSciencesContext(record);
+    return scienceContext(record) || technologyContext(record) || engineeringContext(record) || mathematicsContext(record) || humanitiesContext(record) || artsContext(record) || socialSciencesContext(record) || ieltsContext(record);
   }
 
   function crosswordEligible(record) {
@@ -264,5 +280,5 @@
     return null;
   }
 
-  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, meaningLeaksAnswer, practiceQuestionEligible, scienceContext, technologyContext, engineeringContext, mathematicsContext, humanitiesContext, artsContext, socialSciencesContext, collectionContext, crosswordEligible, generateCrossword };
+  return { aliases, wordAliases, sameMeaning, sameWord, sameAnswer, uniqueMeaningRows, selectDistractors, definitionLeaksAnswer, meaningLeaksAnswer, practiceQuestionEligible, scienceContext, technologyContext, engineeringContext, mathematicsContext, humanitiesContext, artsContext, socialSciencesContext, ieltsContext, collectionContext, crosswordEligible, generateCrossword };
 });

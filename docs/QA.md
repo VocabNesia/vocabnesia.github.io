@@ -251,3 +251,12 @@ Node syntax check lulus. Chromium dedicated Blob Worker asli dengan simulator In
 - Seluruh 21 smoke test JavaScript lulus, termasuk game/CEFR kategori, dashboard, Crossword, Daily Challenge, Category Manager, migrasi, dan V3.5. `git diff --check` lulus.
 - Instalasi baru dan akun default tanpa pengubahan kategori: IELTS 3.000, General Vocabulary 64. Pengguna yang menambah kata IELTS atau memilih kategori secara manual tetap mempertahankan pilihannya; jumlah aktual mereka dapat berbeda.
 - Cache Service Worker dinaikkan ke `vocabnesia-v428-1`; master seed tetap 17, versi kategori menjadi 3.
+
+
+## V4.29.0 — QA audit game dan latihan IELTS
+
+- `node tools/audit_ielts_games.js` memeriksa seluruh 3.000 entri. Ada 58 arti yang menyebut jawaban sendiri dan 62 definisi Inggris yang menyebut target; soal recall mengecualikan arti yang bocor dan hint menyembunyikan definisi yang membocorkan jawaban. Semua 2.942 target aman memperoleh tiga pilihan arti dan tiga pilihan kata dari IELTS pada CEFR yang sama, tanpa opsi lintas kategori/level.
+- Cocokkan Kata memiliki 2.327 arti/alias unik; Crossword memiliki 1.895 kandidat unik dan kisi deterministic empat entri dengan persilangan huruf nyata. Mode Susun Huruf siap untuk 2.809 entri; Tantangan Harian memiliki sekurangnya lima entri aman. Semua 3.000 tetap tersedia dalam Flashcard.
+- `node tests/ielts_games_quality_smoke.js` memeriksa semua 3.000 baris dan kesiapan tiap mode, setiap distraktor semua target aman, enam CEFR pada fungsi persiapan pilihan aplikasi, varian ejaan, hint, Crossword, dan Tantangan Harian.
+- Semua 22 JavaScript smoke test (`for f in tests/*_smoke.js; do node "$f"; done`) lulus; `node -c game-question-quality.js`, `node -c tools/audit_ielts_games.js`, dan `git diff --check` lulus.
+- Tidak ada seed, arti, level CEFR, ID, favorit, progres, XP, atau riwayat yang diubah; `MASTER_VERSION=17` tetap. Header/branding umum tetap VocabNesia. Status sumber IELTS (2.640 `provided_unverified`, 360 `unverified`) tidak diklaim sebagai validasi editorial; audit memastikan mekanika game dan keamanan prompt/jawaban.

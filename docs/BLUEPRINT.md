@@ -199,3 +199,12 @@ Seluruh 3.000 baris Arts dan terjemahan yang cocok berdasarkan ID+lema diperiksa
 - 64 record dipilih dari ekor seed IELTS yang berstatus `unverified`; kata, arti, ID, CEFR, source, enrichment, favorite, dan tema lama tidak dihapus. `category_legacy`/`category_tags` tetap ada.
 - Migrasi kategori V2→V3 hanya memindahkan ID+lema yang cocok dan belum memiliki penanda pilihan kategori pengguna. Pilihan kategori manual tetap menang; kata yang pernah dihapus tidak dipulihkan. Dengan begitu instalasi baru dan akun tanpa perubahan kategori menampilkan tepat 3.000 IELTS. Akun dengan kata IELTS tambahan atau pemindahan manual dapat menampilkan jumlah berbeda.
 - `MASTER_VERSION=17` tetap; `categoryVersion=3`. Versi UI/cache offline menjadi V4.28.0 / `vocabnesia-v428-1`; header umum tetap VocabNesia.
+
+
+## V4.29.0 — Audit game dan latihan IELTS (2 Desember 2026)
+
+- IELTS kini memakai perlindungan kebocoran jawaban pada semua mode recall. Dari 3.000 entri, 58 arti yang mengulang lema/alias target tidak dijadikan soal recall; semua entri tetap tersedia sebagai flashcard.
+- Semua 2.942 target recall aman mempunyai tiga distraktor yang tetap pada kategori IELTS dan level CEFR target. Mode semua-level kini memilih distraktor IELTS pada CEFR yang sama.
+- Hint IELTS memakai topik tematik/kelas kata, menghindari label buku dan status sumber sebagai topik, serta menyembunyikan definisi Inggris yang menyebut jawaban. Cocokkan Kata memakai 2.327 jawaban unik; Crossword memiliki 1.895 kandidat unik dan kisi uji dengan empat entri berpotongan.
+- Seed, arti, CEFR, ID, favorit, progres, XP, dan riwayat tidak diubah. `MASTER_VERSION=17` tetap; header dan identitas aplikasi tetap VocabNesia. UI/cache offline menjadi V4.29.0 / `vocabnesia-v429-1`.
+- Laporan audit dan review per-ID ada di `docs/IELTS_GAMES_QA_2026-12-02.md` dan `data/category_drafts/ielts/ielts-games-review.csv`. Status editorial sumber tetap seperti sebelumnya.

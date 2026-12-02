@@ -142,13 +142,14 @@ for (const row of tech) {
 }
 assert.equal(leakingDefinitions, 36);
 assert(quality.collectionContext(seed.find(row => row.category_id === 'science')).topic, 'Science keeps its existing collection hint');
-assert(quality.collectionContext(seed.find(row => row.category_id === 'ielts')) === null, 'collection hints are limited to subject collections');
+const ieltsContext = quality.collectionContext(seed.find(row => row.category_id === 'ielts'));
+assert(ieltsContext?.topic && !/^IELTS$/i.test(ieltsContext.topic), 'IELTS hint stays generic and collection-specific');
 
 // Application release and offline-cache wiring.
 assert(html.includes('topicHint(w)') && html.includes('topicHintInline(x)'), 'collection context is rendered in game modes');
 assert(!html.includes('scienceHint('), 'the renamed hint function has no stale calls');
-assert(html.includes('VOCABNESIA 4.28.0') && html.includes('VocabNesia 4.28.0 ·'));
-assert(worker.includes("vocabnesia-v428-1") && worker.includes("'./game-question-quality.js'"));
+assert(html.includes('VOCABNESIA 4.29.0') && html.includes('VocabNesia 4.29.0 ·'));
+assert(worker.includes("vocabnesia-v429-1") && worker.includes("'./game-question-quality.js'"));
 new vm.Script(inline, { filename: 'index-inline.js' });
 
 console.log(`PASS: ${tech.length} Technology rows; ${safe.length} safe quiz targets; ${unsafe.length} answer-leaking prompts excluded; 3× unique in-category options per safe target in both MC directions; ${result.metrics.uniqueMatchRows} unique matching targets; ${result.metrics.uniqueCrosswordCandidates} unique crossword entries; ${crossword.entries.length}-word intersecting puzzle; 5 safe daily questions; 8 POS and 48 topic fallbacks documented`);
