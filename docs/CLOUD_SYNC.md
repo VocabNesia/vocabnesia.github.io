@@ -8,9 +8,21 @@ VocabNesia tetap berjalan sebagai aplikasi lokal. Fitur akun memakai Supabase Au
 2. Buka **SQL Editor** proyek, lalu jalankan seluruh isi `supabase/schema.sql`. Ini membuat tabel dengan Row Level Security aktif, kebijakan baca per akun, serta fungsi tulis atomik yang hanya bisa dipanggil pengguna terautentikasi.
 3. Di pengaturan **Authentication → URL Configuration**, tetapkan Site URL ke URL VocabNesia yang dipakai pengguna (misalnya `https://vocabnesia.github.io`) dan tambahkan alamat itu ke Redirect URLs. Tambahkan juga URL pengembangan yang Anda gunakan bila perlu.
 4. Periksa pengaturan email confirmation. Bila konfirmasi email aktif, pengguna perlu membuka email konfirmasi sebelum masuk. Supabase perlu konfigurasi pengiriman email yang memadai untuk penggunaan publik.
-5. Buka **Data & pengaturan → Akun & sinkronisasi cloud**, masukkan Project URL dan publishable key lalu simpan. Setelah itu, buat akun atau masuk.
+5. Buka **Data & pengaturan → Akun & sinkronisasi cloud**, masukkan Project URL dan publishable key lalu simpan. Setelah itu, buat akun atau masuk dengan email. Untuk Google Sign-In, aktifkan provider Google sesuai bagian di bawah.
 
 URL dan publishable key tersimpan di localStorage browser untuk situs ini. Jangan gunakan nilai secret. Tabel cloud hanya memberi izin baca untuk baris milik `auth.uid()`; penulisan harus melewati RPC yang memeriksa revisi. Kunci publishable memang dapat dibaca dari frontend, sehingga RLS dan hak minimum database adalah batas keamanan utamanya. Untuk detail kunci dan RLS, lihat [Supabase: Securing your data](https://supabase.com/docs/guides/database/secure-data) dan [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
+## Google Sign-In
+
+Google Sign-In memakai **Supabase Auth**, jadi login tidak membutuhkan Google Client ID di dalam kode aplikasi. Pemilik proyek perlu mengaktifkan provider Google pada proyek Supabase:
+
+1. Di [Google Auth Platform](https://console.cloud.google.com/auth/overview), pilih/buat proyek dan lengkapi konfigurasi audiens serta branding aplikasi. Buat OAuth Client ID bertipe **Web application**.
+2. Tambahkan origin situs (contoh `https://vocabnesia.github.io`) ke **Authorized JavaScript origins**. Salin **Authorized redirect URI** yang ditampilkan pada provider Google di Supabase—umumnya `https://<project-ref>.supabase.co/auth/v1/callback`—ke Google Auth Platform sebagai redirect URI.
+3. Di Supabase, buka **Authentication → Sign In / Providers → Google**, aktifkan provider, lalu isi Client ID dan Client Secret dari Google. Secret hanya disimpan di Supabase, jangan di repo, aplikasi, atau field publishable key. Ikuti [panduan resmi Supabase untuk Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+4. Di Supabase **Authentication → URL Configuration**, atur Site URL dan Redirect URLs ke URL aplikasi yang digunakan, misalnya `https://vocabnesia.github.io/`. URL `redirectTo` harus cocok dengan daftar allowlist; lihat [panduan redirect URL Supabase](https://supabase.com/docs/guides/auth/redirect-urls). Tambahkan URL lokal/dev hanya jika memang dipakai.
+5. Di aplikasi, simpan Project URL dan publishable key seperti langkah persiapan Supabase di atas. Buka **Data & pengaturan → Akun & sinkronisasi cloud → Masuk dengan Google**.
+
+Setelah Google mengembalikan pengguna ke aplikasi, Supabase memulihkan sesi login. Database belajar tetap di IndexedDB pada browser ini, termasuk saat keluar. Login Google sendiri tidak menghapus database lokal. Jika proyek sinkronisasi sudah dikonfigurasi, sesi login memulai perilaku sinkronisasi yang dijelaskan di bawah; untuk akun cloud yang sudah berisi data tanpa baseline lokal, aplikasi meminta pilihan sebelum mengganti snapshot. Tanpa konfigurasi proyek Supabase dan provider Google, login Google belum dapat digunakan.
 
 ## Perilaku sinkronisasi
 
