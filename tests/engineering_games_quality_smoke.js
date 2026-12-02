@@ -132,16 +132,17 @@ for (const row of engineering) {
   assert(context && context.topic && context.partOfSpeech, `${row.id} gets a useful topic/POS context`);
   if (quality.definitionLeaksAnswer(row, row.definition_en)) assert.equal(context.definition, '', `${row.id} cannot reveal itself in the hint`);
 }
-assert.equal(quality.collectionContext(seed.find(row => row.category_id === 'ielts')), null, 'Engineering hints remain collection-specific');
+const ieltsContext = quality.collectionContext(seed.find(row => row.category_id === 'ielts'));
+assert(ieltsContext?.topic && !/^IELTS$/i.test(ieltsContext.topic), 'IELTS hint stays generic and collection-specific');
 const crossword = quality.generateCrossword(safe, rows => [...rows].reverse());
 assert(crossword && crossword.entries.length >= 4 && crossword.entries.length <= 6);
 assert(crossword.entries.every(entry => entry.record.category_id === 'engineering'));
 assert(crossword.entries.every(entry => quality.practiceQuestionEligible(entry.record)));
 assert(Object.values(crossword.cells).some(cell => cell.entries.length > 1), 'Engineering crossword answers really intersect');
 
-assert(html.includes('VOCABNESIA 4.28.0') && html.includes('VocabNesia 4.28.0 ·'));
-assert(html.includes("['engineering','mathematics','humanities','arts','social_sciences'].includes(targetCategory)&&(!s.cefr||s.cefr==='all')?w.cefr"), 'all-level Engineering sessions use target-level distractors');
-assert(worker.includes("vocabnesia-v428-1") && worker.includes("'./game-question-quality.js'"));
+assert(html.includes('VOCABNESIA 4.29.0') && html.includes('VocabNesia 4.29.0 ·'));
+assert(html.includes("['ielts','engineering','mathematics','humanities','arts','social_sciences'].includes(targetCategory)&&(!s.cefr||s.cefr==='all')?w.cefr"), 'all-level Engineering sessions use target-level distractors');
+assert(worker.includes("vocabnesia-v429-1") && worker.includes("'./game-question-quality.js'"));
 assert(html.includes('const MASTER_VERSION=17;'), 'the current Mathematics metadata migration is present');
 new vm.Script(inline, { filename: 'index-inline.js' });
 

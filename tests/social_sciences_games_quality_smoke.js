@@ -118,10 +118,11 @@ for (const row of rows) {
   assert(context && context.topic && context.partOfSpeech, `${row.id} has a subject and POS hint`);
   if (quality.definitionLeaksAnswer(row, row.definition_en)) assert.equal(context.definition, '', `${row.id} hides an answer-revealing definition`);
 }
-assert.equal(quality.collectionContext({ category_id: 'ielts' }), null, 'Social Sciences hints do not brand or change IELTS');
-assert(html.includes('VOCABNESIA 4.28.0') && html.includes('VocabNesia 4.28.0 ·'));
-assert(html.includes("['engineering','mathematics','humanities','arts','social_sciences'].includes(targetCategory)"));
-assert(worker.includes('vocabnesia-v428-1') && worker.includes("'./game-question-quality.js'"));
+const ieltsContext = quality.collectionContext({ category_id: 'ielts' });
+assert(ieltsContext?.topic && !/^IELTS$/i.test(ieltsContext.topic), 'IELTS hints use a generic learning topic');
+assert(html.includes('VOCABNESIA 4.29.0') && html.includes('VocabNesia 4.29.0 ·'));
+assert(html.includes("['ielts','engineering','mathematics','humanities','arts','social_sciences'].includes(targetCategory)"));
+assert(worker.includes('vocabnesia-v429-1') && worker.includes("'./game-question-quality.js'"));
 assert(html.includes('const MASTER_VERSION=17;'), 'game safety fixes do not change stored learning data');
 new vm.Script(inline, { filename: 'index-inline.js' });
 

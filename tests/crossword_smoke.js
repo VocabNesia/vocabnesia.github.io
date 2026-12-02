@@ -26,10 +26,10 @@ globalThis.api={crosswordGenerate,crosswordBoard,answer,setSession:s=>session=s,
 `, context);
 const api = context.api;
 const fixture = [
-  {id:'across-1',word:'planet',meaning_id:'planet (a world)',category_id:'ielts'},
+  {id:'across-1',word:'planet',meaning_id:'benda langit yang mengorbit bintang',category_id:'ielts'},
   {id:'down-1',word:'spare',meaning_id:'cadangan'},
   {id:'down-2',word:'cabin',meaning_id:'kabin'},
-  {id:'down-3',word:'lemon',meaning_id:'lemon'},
+  {id:'down-3',word:'lemon',meaning_id:'buah sitrus kuning yang rasanya asam'},
 ];
 const puzzle = api.crosswordGenerate(fixture);
 assert(puzzle, 'a valid crossword can be generated');
