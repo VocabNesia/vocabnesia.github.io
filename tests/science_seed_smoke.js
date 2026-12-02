@@ -35,7 +35,7 @@ assert.equal(science.filter(w => w.usage_en).length, 0);
 assert(!/IELTS/i.test(html.slice(0, html.indexOf('<script id="seed"'))), 'general app header does not use IELTS branding');
 assert(html.includes('Draf mesin · perlu ditinjau'), 'draft translation status is visible on dictionary cards');
 assert(subjects.every(w => !w.meaning_id && w.definition_en && w.source_synset_id && w.source_status === 'subject_candidate_pending'));
-assert(html.includes('VOCABNESIA 4.27.0') && html.includes('VocabNesia 4.27.0 ·'), 'sidebar and footer version labels match');
+assert(html.includes('VOCABNESIA 4.28.0') && html.includes('VocabNesia 4.28.0 ·'), 'sidebar and footer version labels match');
 
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
@@ -75,7 +75,7 @@ api.categoryMigrate(state);
 assert.equal(state.seedVersion, 17);
 assert.equal(state.words.length, 24064, 'adds Science and six subject collections without restoring a deleted IELTS record');
 assert.equal(state.words.some(w => w.id === deletedLegacyId), false);
-assert.equal(state.words.filter(w => w.category_id === 'ielts').length, 3063);
+assert.equal(state.words.filter(w => w.category_id === 'ielts').length, 2999);
 assert.equal(state.words.filter(w => w.category_id === 'science').length, 3000);
 for (const category of ['technology','engineering','mathematics','humanities','arts','social_sciences']) assert.equal(state.words.filter(w => w.category_id === category).length, 3000);
 assert.equal(state.categories.find(c => c.id === 'science')?.name, 'Science');
@@ -148,10 +148,10 @@ assert.equal(v6Variance.translation_method, 'Editorial terminology correction; r
 assert.equal(v6Randomization.source_lexfile, 'noun.act', 'a blank source lexfile is backfilled from the verified master');
 assert.equal(JSON.stringify({favorite:v6Biomedicine.favorite,review:v6State.reviews,activity:v6State.activity,xp:v6State.xp_marker}), v6Learning, 'favorite, review, activity, and XP remain intact');
 
-// A fresh install registers Science separately while all old seed rows become IELTS.
+// A fresh install registers Science separately; 64 unverified overflow rows stay in General Vocabulary.
 const fresh = {version:1, seedVersion:11, categoryVersion:0, categories:[], defaultCategory:'personal', words:seed.map(w => ({...w, favorite:false, added:''})), reviews:{}, activity:{}, goal:10};
 api.categoryMigrate(fresh);
-assert.equal(fresh.words.filter(w => w.category_id === 'ielts').length, 3064);
+assert.equal(fresh.words.filter(w => w.category_id === 'ielts').length, 3000);
 assert.equal(fresh.words.filter(w => w.category_id === 'science').length, 3000);
 assert.equal(fresh.categories.find(c => c.id === 'science')?.name, 'Science');
 assert.equal(fresh.words.length, 24064);
