@@ -258,7 +258,7 @@
   "generated_on": "2026-11-30",
   "status": "active dictionary collections with CEFR and category metadata; Indonesian translation/examples/editorial review remain pending; practice is gated until a meaning is supplied",
   "source_license": "CC BY 4.0; retain attribution and upstream license notices",
-  "app_version": "4.26.0",
+  "app_version": "4.27.0",
   "master_version": 17,
   "active_metadata": {
     "fields": [

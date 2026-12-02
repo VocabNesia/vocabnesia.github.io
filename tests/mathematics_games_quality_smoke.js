@@ -151,9 +151,9 @@ assert(crossword.entries.every(entry => entry.record.category_id === 'mathematic
 assert(crossword.entries.every(entry => quality.practiceQuestionEligible(entry.record)));
 assert(Object.values(crossword.cells).some(cell => cell.entries.length > 1), 'Mathematics Crossword entries really intersect');
 
-assert(html.includes('VocabNesia 4.26.0 ·') && html.includes('VOCABNESIA 4.26.0'));
-assert(html.includes("['engineering','mathematics','humanities','arts'].includes(targetCategory)&&(!s.cefr||s.cefr==='all')?w.cefr"), 'all-level Math questions prefer target-level distractors');
-assert(worker.includes("vocabnesia-v426-1") && worker.includes("'./game-question-quality.js'"));
+assert(html.includes('VocabNesia 4.27.0 ·') && html.includes('VOCABNESIA 4.27.0'));
+assert(html.includes("['engineering','mathematics','humanities','arts','social_sciences'].includes(targetCategory)&&(!s.cefr||s.cefr==='all')?w.cefr"), 'all-level Math questions prefer target-level distractors');
+assert(worker.includes("vocabnesia-v427-1") && worker.includes("'./game-question-quality.js'"));
 assert(html.includes('const MASTER_VERSION=17;'), 'game-only audit does not introduce a vocabulary migration');
 new vm.Script(inline, { filename: 'index-inline.js' });
 
