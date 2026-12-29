@@ -53,7 +53,7 @@
     sdkPromise = new Promise((resolve, reject) => {
       const tag = document.createElement('script'); tag.src = SDK_URL; tag.async = true;
       tag.onload = () => window.supabase?.createClient ? resolve(window.supabase) : reject(new Error('Pustaka Supabase tidak dapat dimuat. Periksa koneksi jaringan.'));
-      tag.onerror = () => reject(new Error('Pustaka Supabase tidak dapat dimuat. Periksa koneksi jaringan.'));
+      tag.onerror = () => { sdkPromise = null; tag.remove(); reject(new Error('Pustaka Supabase tidak dapat dimuat. Periksa koneksi jaringan.')); };
       document.head.appendChild(tag);
     });
     return sdkPromise;
@@ -64,7 +64,9 @@
     const sdk = await loadSdk();
     client = sdk.createClient(config.url, config.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     client.auth.onAuthStateChange((event, session) => {
+      const previousUser = user?.id;
       user = session?.user || null;
+      if (previousUser !== user?.id) window.dispatchEvent(new Event('vn:account'));
       recoveryMode = event === 'PASSWORD_RECOVERY' || recoveryMode && !!session;
       if (!user) pendingChoice = null;
       status = user ? 'Masuk sebagai ' + user.email + '.' : 'Belum masuk.';
@@ -280,6 +282,29 @@
   window.addEventListener('online', () => scheduleSync());
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && user) syncNow().catch(showError); });
   window.addEventListener('vocabnesia:storage-ready', () => { if (user) syncNow().catch(showError); });
-  window.VocabNesiaCloud = { panel, scheduleSync, handleAction };
+  async function competition(action, payload = {}) {
+    if (!config) throw new Error('Hubungkan Supabase di Data → Akun & sinkronisasi cloud terlebih dahulu.');
+    const c = await ensureClient();
+    const { data: auth, error: sessionError } = await c.auth.getSession();
+    const uid = auth?.session?.user?.id;
+    if (sessionError || !uid || auth.session.user.is_anonymous) throw new Error('Masuk dengan akun terverifikasi di menu Data.');
+    const { data: result, error } = await c.rpc('vn_competition', { action, payload });
+    if (c !== client || uid !== user?.id) throw new Error('Akun telah berubah. Buka kembali kompetisi.');
+    if (error?.code === 'PGRST202') throw new Error('Kompetisi resmi belum diaktifkan pada proyek ini.');
+    if (error || result?.error) throw new Error(error?.message || result.error);
+    return result;
+  }
+  window.VocabNesiaCloud = { panel, scheduleSync, handleAction, competition, configured: () => !!config };
   if (config) ensureClient().then(() => { if (user) syncNow().catch(showError); }).catch(showError);
 })();
+
+// Loaded once after the existing application, including on upgraded installations.
+if (typeof document !== 'undefined' && document.getElementById('nav')) {
+  import('./competition/app.js').then(module => module.mount()).catch(error => {
+    console.error('VocabNesia competition', error);
+    const button = document.createElement('button');
+    button.textContent = 'Muat ulang kompetisi';
+    button.onclick = () => location.reload();
+    document.getElementById('nav').append(button);
+  });
+}

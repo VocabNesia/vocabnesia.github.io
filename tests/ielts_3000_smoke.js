@@ -20,6 +20,7 @@ const end = executable.indexOf('function mergeSeed', start);
 assert(start >= 0 && end > start, 'category migration functions are present');
 const context = vm.createContext({ seed, structuredClone });
 vm.runInContext(`
+${html.match(/const IELTS_GENERAL_SEED_IDS=[^;]+;/)[0]}
 const seedById = new Map(seed.map(w => [w.id, w]));
 const norm = s => String(s ?? '').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g, ' ');
 ${executable.slice(start, end)}
