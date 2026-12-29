@@ -48,6 +48,7 @@ const categoryFunctions = extract('function categoryEnsure', 'function mergeSeed
 const syncFunction = extract('function syncMaster(d)', 'function categoryEnsure');
 const context = vm.createContext({ seed, structuredClone, console, window: { VocabNesiaSubjectMeanings: {} } });
 vm.runInContext(`
+${html.match(/const IELTS_GENERAL_SEED_IDS=[^;]+;/)[0]}
 const MASTER_VERSION=17;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');

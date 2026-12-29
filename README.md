@@ -1,4 +1,12 @@
-# VocabNesia V4.12.0 — Learn. Play. Remember.
+# VocabNesia — Learn. Play. Remember.
+
+## Kompetisi dan Android 1.1.0
+
+Buka [Kompetisi](https://vocabnesia.github.io/#kompetisi) dari navigasi atau halaman Permainan. Modul ini melengkapi aplikasi web 4.30.0. Dari 3.064 entri lama, 3.000 berada di IELTS dan 64 di General Vocabulary.
+
+[Laporan implementasi dan pengujian](docs/COMPETITION_RELEASE.md) · [Mode demo](docs/COMPETITION_DEMO.md) · [API](docs/COMPETITION_API.md) · [Pemasangan Supabase](docs/COMPETITION_BACKEND.md)
+
+Mode demo dapat digunakan tanpa akun. Kompetisi resmi membutuhkan konfigurasi server dan autentikasi terverifikasi.
 
 Kamus dan platform belajar kosakata Inggris–Indonesia independen dengan 24.064 entri: 3.064 entri lama, 3.000 Science, dan masing-masing 3.000 untuk Technology, Engineering, Mathematics, Humanities, Arts, serta Social Sciences. Seluruh 18.000 istilah baru kini memiliki draf definisi Indonesia hasil terjemahan mesin dan dapat dipakai untuk latihan. Draf tetap perlu diperiksa; semua CEFR, definisi bidang, dan penempatan kategori belum disetujui editor. Aplikasi memiliki tujuh permainan, progres lokal, pencarian berindeks, bulk import, pengelola kategori, level pengguna Beginner–Proficient, dan antarmuka dalam 14 bahasa. Aplikasi tersedia di https://vocabnesia.github.io/.
 

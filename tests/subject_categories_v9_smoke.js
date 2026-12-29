@@ -34,6 +34,7 @@ const functions = [
 ];
 const context = vm.createContext({ seed, structuredClone, console, window: { VocabNesiaSubjectMeanings: translationMap, VocabNesiaGameQuality: gameQuality } });
 vm.runInContext(`
+${html.match(/const IELTS_GENERAL_SEED_IDS=[^;]+;/)[0]}
 const MASTER_VERSION=9;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');

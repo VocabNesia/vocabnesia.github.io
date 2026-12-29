@@ -6,6 +6,9 @@ const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 assert.equal(seed.length, 24064);
+assert.equal(seed.filter(w => w.category_id === 'ielts').length, 3000);
+const generalIds = seed.filter(w => w.category_id === 'general_vocabulary').map(w => w.id).sort();
+assert.equal(generalIds.length, 64);
 const executable = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
 function extract(startText, endText) {
   const start = executable.indexOf(startText);
@@ -34,7 +37,9 @@ const funcs = [
 ];
 const context = vm.createContext({ seed, structuredClone, console });
 vm.runInContext(`
-const MASTER_VERSION=9, BI_MAX=10000, BI_BYTES=20*1024*1024;
+${extract('const MASTER_VERSION=', ';')};
+${extract('const IELTS_GENERAL_SEED_IDS=', ';')};
+const BI_MAX=10000, BI_BYTES=20*1024*1024;
 const seedById=new Map(seed.map(w=>[w.id,w]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\\s+/g,' ');
 const day=()=>'2026-11-28';
@@ -66,7 +71,8 @@ api.categoryMigrate(oldState);
 api.setData(oldState);
 assert.equal(oldState.words.length, seed.length, 'migration does not restore a deleted seed word');
 assert.equal(oldState.words.some(w=>w.id===deletedId), false, 'deleted seed ID remains deleted');
-assert.equal(oldState.words.filter(w=>w.category_id==='ielts').length, 2998, 'all unchanged seed words move to IELTS, excluding deleted and personal overrides');
+assert.equal(oldState.words.filter(w=>w.category_id==='ielts').length, 2998, '3,000 IELTS words minus one deletion and one personal override');
+assert.deepEqual(oldState.words.filter(w=>w.category_id==='general_vocabulary').map(w=>w.id).sort(), generalIds, 'the 64 rebalanced IDs remain in General Vocabulary');
 const migratedFirst = oldState.words.find(w=>w.id===seed[1].id);
 assert.equal(oldState.words.filter(w=>w.category_id==='science').length, 3000, 'new seed records retain Science category');
 assert.equal(migratedFirst.category_id, 'ielts');
